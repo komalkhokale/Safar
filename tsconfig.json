@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-, "app/flights/page.jsx"  ],
+, "app/flights/page.tsx", "components/layout/Sidebar.jsx", "components/layout/Navbar.jsx", "components/layout/Footer.jsx"  ],
   "exclude": ["node_modules"]
 }
