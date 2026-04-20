@@ -1,9 +1,14 @@
+import React from "react";
 
+type ButtonProps = {
+  size?: "sm" | "md" | "lg";
+  children: React.ReactNode;
+};
 
-function Button() {
+export default function Button({ size = "md", children }: ButtonProps) {
   return (
-    <div className='btn-primary'>button</div>
-  )
+    <button className={`btn btn-primary btn-${size}`}>
+      {children}
+    </button>
+  );
 }
-
-export default Button
