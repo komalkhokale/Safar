@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";import React from 'react'
+import { useState } from "react"; import React from 'react'
 import Button from "@/components/ui/Button";
 
 function page() {
@@ -11,9 +11,9 @@ function page() {
   const [signupEmail, setSignupEmail] = useState("");
   const [signupPassword, setSignupPassword] = useState("");
   const [signupPhone, setSignupPhone] = useState("");
- 
+
   const isPhone = /^[0-9]{10}$/.test(loginInput.replace(/\s/g, ""));
- 
+
   const handleSendOtp = () => {
     if (isPhone) setOtpSent(true);
   };
@@ -56,10 +56,10 @@ function page() {
       desc: "Your transactions are safe with our bank-grade security",
     },
   ];
-const [slide, setSlide] = useState(0);
+  const [slide, setSlide] = useState(0);
 
   return (
-     <div className="auth-page">
+    <div className="auth-page">
       <div className="auth-card">
         {/* LEFT PANEL */}
         <div className="auth-left">
@@ -84,7 +84,7 @@ const [slide, setSlide] = useState(0);
         <div className="auth-right">
           {/* Logo */}
           <div className="auth-logo-row">
-            <span className="logo-text">           
+            <span className="logo-text">
             </span>
           </div>
           {/* Tabs */}
@@ -106,7 +106,7 @@ const [slide, setSlide] = useState(0);
           <div className="auth-form-area">
             {activeTab === "login" ? (
               <div className="auth-form">
- 
+
                 <div>
                   <label className="label">Email or Phone Number</label>
                   <input
@@ -117,7 +117,7 @@ const [slide, setSlide] = useState(0);
                     onChange={(e) => { setLoginInput(e.target.value); setOtpSent(false); }}
                   />
                 </div>
- 
+
                 {loginInput.length > 0 && !isPhone && (
                   <div>
                     <label className="label">Password</label>
@@ -133,7 +133,7 @@ const [slide, setSlide] = useState(0);
                     </div>
                   </div>
                 )}
- 
+
                 {/* OTP box - only show after Send OTP is clicked */}
                 {otpSent && (
                   <div>
@@ -153,8 +153,8 @@ const [slide, setSlide] = useState(0);
                   </div>
                 )}
 
-                
-                 <button
+
+                <button
                   className="auth-btn primary"
                   onClick={isPhone && !otpSent ? handleSendOtp : undefined}
                 >
