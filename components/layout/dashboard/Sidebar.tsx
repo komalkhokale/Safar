@@ -8,16 +8,22 @@ import {
   Users,
   Briefcase,
   Wallet,
-  ChevronRight
+  ChevronRight,
+  ChevronDown,
+  HeadphonesIcon,
+  MessageCircle,
+  HelpCircle
 } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Sidebar() {
   const pathname = usePathname();
   const [isProfileOpen, setIsProfileOpen] = useState(true);
+  const [isSupportOpen, setIsSupportOpen] = useState(false);
 
   const isActive = (path: string) => pathname === path;
   const isProfileActive = pathname.startsWith('/dashboard/profile');
+  const isSupportActive = pathname.startsWith('/dashboard/support');
 
   return (
     <aside className="w-64 bg-white border-r border-gray-200 fixed left-0 h-screen overflow-y-auto">
@@ -39,88 +45,122 @@ export default function Sidebar() {
         {/* Dashboard */}
         <Link
           href="/dashboard"
-          className={`flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-colors ${isActive('/dashboard')
+          className={`flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-colors ${
+            pathname === '/dashboard'
               ? 'bg-green-50 text-green-600'
               : 'text-gray-700 hover:bg-gray-50'
-            }`}
+          }`}
         >
           <LayoutDashboard size={20} />
           <span className="font-medium">Dashboard</span>
           <ChevronRight size={16} className="ml-auto" />
         </Link>
 
-        {/* My Profile */}
+        {/* Bookings */}
+        <Link
+          href="/dashboard/bookings"
+          className={`flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-colors ${
+            isActive('/dashboard/bookings')
+              ? 'bg-green-50 text-green-600'
+              : 'text-gray-700 hover:bg-gray-50'
+          }`}
+        >
+          <Briefcase size={20} />
+          <span className="font-medium">Bookings</span>
+          <ChevronRight size={16} className="ml-auto" />
+        </Link>
+
+        {/* Profile (Collapsible) */}
         <div className="mb-2">
           <button
             onClick={() => setIsProfileOpen(!isProfileOpen)}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${isProfileActive
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+              isProfileActive
                 ? 'bg-green-50 text-green-600'
                 : 'text-gray-700 hover:bg-gray-50'
-              }`}
+            }`}
           >
             <User size={20} />
-            <span className="font-medium">My Profile</span>
+            <span className="font-medium">Profile</span>
+            {isProfileOpen ? (
+              <ChevronDown size={16} className="ml-auto" />
+            ) : (
+              <ChevronRight size={16} className="ml-auto" />
+            )}
           </button>
 
           {isProfileOpen && (
             <div className="ml-6 mt-1 space-y-1">
               <Link
-                href="/dashboard/profile/personal-info"
-                className={`block px-4 py-2 rounded-lg text-sm transition-colors ${isActive('/dashboard/profile/personal-info')
-                    ? 'text-green-600 bg-green-50'
+                href="/dashboard/profile/personal"
+                className={`block px-4 py-2 rounded-lg text-sm transition-colors ${
+                  isActive('/dashboard/profile/personal')
+                    ? 'text-green-600 bg-green-50 font-medium'
                     : 'text-gray-600 hover:bg-gray-50'
-                  }`}
+                }`}
               >
-                My Personal Info
+                Personal
               </Link>
               <Link
-                href="/dashboard/profile/payment-method"
-                className={`block px-4 py-2 rounded-lg text-sm transition-colors ${isActive('/dashboard/profile/payment-method')
-                    ? 'text-green-600 bg-green-50'
+                href="/dashboard/profile/payment"
+                className={`block px-4 py-2 rounded-lg text-sm transition-colors ${
+                  isActive('/dashboard/profile/payment')
+                    ? 'text-green-600 bg-green-50 font-medium'
                     : 'text-gray-600 hover:bg-gray-50'
-                  }`}
+                }`}
               >
-                Preferred Payment Method
+                Payment
               </Link>
             </div>
           )}
         </div>
 
-        {/* Add/Edit Traveller */}
-        <Link
-          href="/dashboard/traveller"
-          className={`flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-colors ${isActive('/dashboard/traveller')
-              ? 'bg-green-50 text-green-600'
-              : 'text-gray-700 hover:bg-gray-50'
+        {/* Support (Collapsible) */}
+        <div className="mb-2">
+          <button
+            onClick={() => setIsSupportOpen(!isSupportOpen)}
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+              isSupportActive
+                ? 'bg-green-50 text-green-600'
+                : 'text-gray-700 hover:bg-gray-50'
             }`}
-        >
-          <Users size={20} />
-          <span className="font-medium">Add/Edit Traveller</span>
-        </Link>
+          >
+            <HeadphonesIcon size={20} />
+            <span className="font-medium">Support</span>
+            {isSupportOpen ? (
+              <ChevronDown size={16} className="ml-auto" />
+            ) : (
+              <ChevronRight size={16} className="ml-auto" />
+            )}
+          </button>
 
-        {/* My Trips */}
-        <Link
-          href="/dashboard/my-trips"
-          className={`flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-colors ${isActive('/dashboard/my-trips')
-              ? 'bg-green-50 text-green-600'
-              : 'text-gray-700 hover:bg-gray-50'
-            }`}
-        >
-          <Briefcase size={20} />
-          <span className="font-medium">My Trips</span>
-        </Link>
-
-        {/* Wallet */}
-        <Link
-          href="/dashboard/wallet"
-          className={`flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-colors ${isActive('/dashboard/wallet')
-              ? 'bg-green-50 text-green-600'
-              : 'text-gray-700 hover:bg-gray-50'
-            }`}
-        >
-          <Wallet size={20} />
-          <span className="font-medium">Wallet</span>
-        </Link>
+          {isSupportOpen && (
+            <div className="ml-6 mt-1 space-y-1">
+              <Link
+                href="/dashboard/support/contact"
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-colors ${
+                  isActive('/dashboard/support/contact')
+                    ? 'text-green-600 bg-green-50 font-medium'
+                    : 'text-gray-600 hover:bg-gray-50'
+                }`}
+              >
+                <MessageCircle size={16} />
+                Contact
+              </Link>
+              <Link
+                href="/dashboard/support/faq"
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-colors ${
+                  isActive('/dashboard/support/faq')
+                    ? 'text-green-600 bg-green-50 font-medium'
+                    : 'text-gray-600 hover:bg-gray-50'
+                }`}
+              >
+                <HelpCircle size={16} />
+                FAQ
+              </Link>
+            </div>
+          )}
+        </div>
       </nav>
     </aside>
   );
