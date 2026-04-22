@@ -102,7 +102,7 @@ function page() {
               Sign Up
             </button>
           </div>
-          {/* Form Area */}
+          {/* Form Area */}  
           <div className="auth-form-area">
             {activeTab === "login" ? (
               <div className="auth-form">
