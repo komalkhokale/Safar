@@ -7,7 +7,7 @@ import {
   User,
   Users,
   Briefcase,
-  Wallet,
+  Wallet, 
   ChevronRight,
   ChevronDown,
   HeadphonesIcon,
