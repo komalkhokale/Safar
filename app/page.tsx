@@ -4,11 +4,19 @@ import ProfilePage from "./dashboard/profile/page";
 import BookingPage from "./dashboard/bookings/page";
 import Auth from "@/app/auth/page";
 
+import DealsOffers from "@/components/home/DealsOffers ";
+import WhyChooseUs from "@/components/home/WhyUs";
+import App from "@/components/layout/App";
+import TravelSlider from "@/components/home/TravelSlider";
+
 
 export default function Home() {
   return (
     <>
-      <p>ssss</p>
+      <TravelSlider />
+      <DealsOffers />
+      <WhyChooseUs />
+      <App />
     </>
   );
 }
