@@ -1,3 +1,4 @@
+
 // 'use client';
 
 // import { useEffect, useRef, useState } from 'react';
@@ -370,7 +371,7 @@ export default function Navbar() {
     if (!mounted) return null;
 
     return (
-        <nav className="fixed top-0 z-50 w-full py-1.5 backdrop-blur-xl bg-white/70 border-b border-white/20 shadow-sm">
+        <nav className="fixed  z-50 w-full py-1.5 backdrop-blur-xl bg-white/70 border-b border-white/20 shadow-sm">
             <div className="max-w-[1400px] mx-auto px-6 h-[70px] flex items-center justify-between">
 
                 {/* LOGO */}

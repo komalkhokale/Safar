@@ -8,7 +8,7 @@ interface TripsterHeroProps {
 
 export default function TripsterHero({
   title = "Book your stay with Tripster",
-  subtitle = "1,480,086 rooms around the world are waiting for you!",
+  subtitle = "",
   backgroundImage = "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1400&q=80",
 }: TripsterHeroProps) {
   return (

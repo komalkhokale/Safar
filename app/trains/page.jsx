@@ -7,9 +7,9 @@ function page() {
     <>
      
 <TripsterHero
-  title="Travel by bus, travel smart"
+  title="Travel by train, travel smart"
   subtitle="Comfortable rides across hundreds of routes"
-  backgroundImage="/images/bus-bg.jpg"
+  backgroundImage="./media/trains/trains-hero-banner.jpg"
 />
     </>
   )
