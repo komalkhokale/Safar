@@ -4,7 +4,7 @@ import TabButton from '@/components/flight/TabButton';
 interface Tab {
   id: string;
   label: string;
-}
+} 
 
 interface TabsProps {
   tabs: Tab[];
