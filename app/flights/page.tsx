@@ -1,14 +1,9 @@
-
-
-
-
-
-// app/flights/page.tsx
 'use client';
 
-
 import { useState } from 'react';
-import Tabs from '@/components/flight/Tabs';
+
+import TripsterHero from '@/components/layout/TripsterHero';
+import Flightsearch from '@/components/flight/FlightSearch';
 
 export default function FlightsPage() {
   
@@ -21,18 +16,25 @@ export default function FlightsPage() {
   ];
 
   return (
-    <div className="p-8">
-      <Tabs 
-        tabs={flightTabs}
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-      />
-      
-      {/* Tab content based on activeTab */}
-      {activeTab === 'one-way' && <div>One-way form</div>}
-      {activeTab === 'round-trip' && <div>Round-trip form</div>}
-      {activeTab === 'multi-city' && <div>Multi-city form</div>}
-    </div>
+
+    <>
+
+    <div className="relative">
+  <TripsterHero
+    title="Travel by train, travel smart"
+    backgroundImage="./media/flights/flight-banner.jpg"
+  />
+  
+  {/* Search box - hero च्या bottom वर overlap */}
+  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-full max-w-4xl px-4 z-10">
+    <Flightsearch />
+  </div>
+</div>
+
+{/* Search box ची जागा भरण्यासाठी spacer */}
+<div className="mt-16" />
+    </>
+    
   );
 }
 
