@@ -88,7 +88,7 @@
 //   const [wishlisted, setWishlisted] = useState(false);
 //   const [imgIdx, setImgIdx] = useState(0);
 //   const totalPrice = hotel.pricePerNight * nights;
-//   const ratingColor = hotel.userRating >= 4.5 ? "bg-emerald-600" : hotel.userRating >= 4.0 ? "bg-green-500" : hotel.userRating >= 3.5 ? "bg-yellow-500" : "bg-orange-500";
+//   const ratingColor = hotel.userRating >= 4.5 ? "bg-emerald-600" : hotel.userRating >= 4.0 ? "bg-blue-500" : hotel.userRating >= 3.5 ? "bg-yellow-500" : "bg-orange-500";
 
 //   return (
 //     <div
@@ -118,7 +118,7 @@
 //             </svg>
 //           </button>
 //           {hotel.discountPercent > 0 && (
-//             <div className="absolute top-3 left-3 bg-green-500 text-white text-xs font-bold px-2.5 py-1 rounded-lg shadow">
+//             <div className="absolute top-3 left-3 bg-blue-500 text-white text-xs font-bold px-2.5 py-1 rounded-lg shadow">
 //               {hotel.discountPercent}% OFF
 //             </div>
 //           )}
@@ -558,7 +558,7 @@ const MOCK_HOTELS: Hotel[] = [
 
 // ── Rating color ─────────────────────────────────────────────────────────────
 function getRatingColor(r: number) {
-  if (r >= 9) return "bg-green-500";
+  if (r >= 9) return "bg-blue-500";
   if (r >= 8) return "bg-lime-500";
   if (r >= 7) return "bg-yellow-400";
   return "bg-orange-400";
@@ -610,10 +610,10 @@ function HotelResultCard({ hotel }: { hotel: Hotel }) {
             {/* Perks */}
             <div className="flex flex-wrap gap-1.5">
               {hotel.freeCancellation && (
-                <span className="text-xs text-green-600 font-medium">Free cancellation</span>
+                <span className="text-xs text-blue-600 font-medium">Free cancellation</span>
               )}
               {hotel.breakfastIncluded && (
-                <span className="text-xs text-green-600 font-medium">· Breakfast included</span>
+                <span className="text-xs text-blue-600 font-medium">· Breakfast included</span>
               )}
             </div>
 

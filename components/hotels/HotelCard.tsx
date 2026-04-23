@@ -30,8 +30,8 @@
 //   const totalPrice = hotel.pricePerNight * nights;
 
 //   const ratingColor =
-//     hotel.userRating >= 4.5 ? "bg-green-600" :
-//       hotel.userRating >= 4.0 ? "bg-green-500" :
+//     hotel.userRating >= 4.5 ? "bg-blue-600" :
+//       hotel.userRating >= 4.0 ? "bg-blue-500" :
 //         hotel.userRating >= 3.5 ? "bg-yellow-500" : "bg-orange-500";
 
 //   return (
@@ -74,7 +74,7 @@
 
 //           {/* Discount badge */}
 //           {hotel.discountPercent > 0 && (
-//             <div className="absolute top-3 left-3 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-lg">
+//             <div className="absolute top-3 left-3 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-lg">
 //               {hotel.discountPercent}% OFF
 //             </div>
 //           )}
@@ -134,7 +134,7 @@
 //             {/* Tags */}
 //             <div className="flex flex-wrap gap-2">
 //               {hotel.tags.map((tag) => (
-//                 <span key={tag} className="text-xs text-green-600 font-semibold flex items-center gap-1">
+//                 <span key={tag} className="text-xs text-blue-600 font-semibold flex items-center gap-1">
 //                   <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 //                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
 //                   </svg>
@@ -202,7 +202,7 @@ export interface Hotel {
 }
 
 function getRatingColor(r: number) {
-  if (r >= 9) return "bg-green-500";
+  if (r >= 9) return "bg-blue-500";
   if (r >= 8) return "bg-lime-500";
   if (r >= 7) return "bg-yellow-400";
   return "bg-orange-400";
@@ -273,10 +273,10 @@ export default function HotelCard({ hotel }: { hotel: Hotel }) {
             {/* Perks */}
             <div className="flex flex-wrap items-center gap-2 mb-2">
               {hotel.freeCancellation && (
-                <span className="text-xs text-green-600 font-medium">Free cancellation</span>
+                <span className="text-xs text-blue-600 font-medium">Free cancellation</span>
               )}
               {hotel.breakfastIncluded && (
-                <span className="text-xs text-green-600 font-medium">
+                <span className="text-xs text-blue-600 font-medium">
                   {hotel.freeCancellation && "· "}Breakfast included
                 </span>
               )}

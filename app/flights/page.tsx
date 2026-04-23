@@ -1,0 +1,30 @@
+// app/flights/page.tsx
+'use client';
+
+import { useState } from 'react';
+import Tabs from '@/components/flight/Tabs';
+
+export default function FlightsPage() {
+  const [activeTab, setActiveTab] = useState('one-way');
+
+  const flightTabs = [
+    { id: 'one-way', label: 'One-way' },
+    { id: 'round-trip', label: 'Round-trip' },
+    { id: 'multi-city', label: 'Multi-city' },
+  ];
+
+  return (
+    <div className="p-8">
+      <Tabs 
+        tabs={flightTabs}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+      />
+      
+      {/* Tab content based on activeTab */}
+      {activeTab === 'one-way' && <div>One-way form</div>}
+      {activeTab === 'round-trip' && <div>Round-trip form</div>}
+      {activeTab === 'multi-city' && <div>Multi-city form</div>}
+    </div>
+  );
+}

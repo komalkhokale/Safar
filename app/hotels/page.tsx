@@ -15,7 +15,7 @@
 // const DEALS = [
 //     { tag: "COUPLE SPECIAL", title: "Romantic Getaways", desc: "Handpicked hotels for couples", color: "from-pink-500 to-rose-600", icon: "❤️" },
 //     { tag: "WEEKEND DEAL", title: "Last Minute Deals", desc: "Up to 50% off on weekend stays", color: "from-orange-500 to-amber-600", icon: "⚡" },
-//     { tag: "FAMILY FUN", title: "Family Packages", desc: "Free breakfast & kids stay free", color: "from-green-500 to-teal-600", icon: "👨‍👩‍👧" },
+//     { tag: "FAMILY FUN", title: "Family Packages", desc: "Free breakfast & kids stay free", color: "from-blue-500 to-teal-600", icon: "👨‍👩‍👧" },
 //     { tag: "LUXURY STAYS", title: "5 Star at 3 Star Price", desc: "Premium hotels at unbeatable rates", color: "from-purple-500 to-indigo-600", icon: "✨" },
 // ];
 
@@ -314,7 +314,7 @@ function FeaturedHotels() {
                         <div className="relative rounded-2xl overflow-hidden mb-2.5 aspect-[4/3]">
                             <img src={hotel.image} alt={hotel.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                             {hotel.discount > 0 && (
-                                <div className="absolute top-2 left-2 bg-green-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                                <div className="absolute top-2 left-2 bg-blue-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
                                     -{hotel.discount}%
                                 </div>
                             )}

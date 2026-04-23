@@ -39,7 +39,7 @@ const COUNTRY_CODES = [
 function CheckIcon() {
     return (
         <svg
-            className="w-5 h-5 text-green-500"
+            className="w-5 h-5 text-blue-500"
             viewBox="0 0 20 20"
             fill="currentColor"
         >
@@ -132,7 +132,7 @@ function page() {
                                                 name="firstName"
                                                 value={form.firstName}
                                                 onChange={handleChange}
-                                                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent pr-9"
+                                                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent pr-9"
                                             />
                                             {firstNameValid && (
                                                 <span className="absolute right-2.5 top-1/2 -translate-y-1/2">
@@ -153,7 +153,7 @@ function page() {
                                                 name="surname"
                                                 value={form.surname}
                                                 onChange={handleChange}
-                                                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent pr-9"
+                                                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent pr-9"
                                             />
                                             {surnameValid && (
                                                 <span className="absolute right-2.5 top-1/2 -translate-y-1/2">
@@ -176,12 +176,12 @@ function page() {
                                                 type="button"
                                                 onClick={() => handleGender("male")}
                                                 className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${form.gender === "male"
-                                                    ? "border-green-500"
+                                                    ? "border-blue-500"
                                                     : "border-gray-400"
                                                     }`}
                                             >
                                                 {form.gender === "male" && (
-                                                    <span className="w-2.5 h-2.5 rounded-full bg-green-500 block" />
+                                                    <span className="w-2.5 h-2.5 rounded-full bg-blue-500 block" />
                                                 )}
                                             </button>
                                             <span className="text-sm text-gray-800">Male</span>
@@ -193,12 +193,12 @@ function page() {
                                                 type="button"
                                                 onClick={() => handleGender("female")}
                                                 className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${form.gender === "female"
-                                                    ? "border-green-500"
+                                                    ? "border-blue-500"
                                                     : "border-gray-400"
                                                     }`}
                                             >
                                                 {form.gender === "female" && (
-                                                    <span className="w-2.5 h-2.5 rounded-full bg-green-500 block" />
+                                                    <span className="w-2.5 h-2.5 rounded-full bg-blue-500 block" />
                                                 )}
                                             </button>
                                             <span className="text-sm text-gray-800">Female</span>
@@ -218,7 +218,7 @@ function page() {
                                                 name="nationality"
                                                 value={form.nationality}
                                                 onChange={handleChange}
-                                                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent appearance-none pr-8 bg-white"
+                                                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent appearance-none pr-8 bg-white"
                                             >
                                                 {NATIONALITIES.map((n) => (
                                                     <option key={n} value={n}>
@@ -257,7 +257,7 @@ function page() {
                                                 value={form.dateOfBirth}
                                                 onChange={handleChange}
                                                 placeholder="DD/MM/YYYY"
-                                                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent pr-9"
+                                                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent pr-9"
                                             />
                                             {dobValid && (
                                                 <span className="absolute right-2.5 top-1/2 -translate-y-1/2">
@@ -295,7 +295,7 @@ function page() {
                                                 name="emailAddress"
                                                 value={form.emailAddress}
                                                 onChange={handleChange}
-                                                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent pr-9"
+                                                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent pr-9"
                                             />
                                             {emailValid && (
                                                 <span className="absolute right-2.5 top-1/2 -translate-y-1/2">
@@ -315,7 +315,7 @@ function page() {
                                                 name="countryCode"
                                                 value={form.countryCode}
                                                 onChange={handleChange}
-                                                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent appearance-none pr-8 bg-white"
+                                                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent appearance-none pr-8 bg-white"
                                             >
                                                 {COUNTRY_CODES.map((c) => (
                                                     <option key={c.code} value={c.code}>
@@ -352,7 +352,7 @@ function page() {
                                                 name="phoneNumber"
                                                 value={form.phoneNumber}
                                                 onChange={handleChange}
-                                                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent pr-9"
+                                                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent pr-9"
                                             />
                                             {phoneValid && (
                                                 <span className="absolute right-2.5 top-1/2 -translate-y-1/2">
@@ -368,7 +368,7 @@ function page() {
                             <div className="px-6 py-4 border-t border-gray-100 flex justify-end">
                                 <button
                                     type="submit"
-                                    className="bg-green-500 hover:bg-green-600 active:bg-green-700 text-white font-semibold text-sm px-6 py-2.5 rounded-lg transition-colors duration-150 shadow-sm"
+                                    className="bg-blue-500 hover:bg-blue-600 active:bg-blue-700 text-white font-semibold text-sm px-6 py-2.5 rounded-lg transition-colors duration-150 shadow-sm"
                                 >
                                     {saved ? "Saved!" : "Save Changes"}
                                 </button>

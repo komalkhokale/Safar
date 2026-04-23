@@ -79,7 +79,7 @@
 //     const [activeTab, setActiveTab] = useState("overview");
 //     const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
 
-//     const ratingColor = hotel.userRating >= 4.5 ? "bg-emerald-600" : hotel.userRating >= 4.0 ? "bg-green-500" : "bg-yellow-500";
+//     const ratingColor = hotel.userRating >= 4.5 ? "bg-emerald-600" : hotel.userRating >= 4.0 ? "bg-blue-500" : "bg-yellow-500";
 
 //     return (
 //         <div className="min-h-screen bg-gray-50">
@@ -108,7 +108,7 @@
 //                             <div className="flex items-center gap-2 mb-1">
 //                                 <span className="text-xs bg-blue-50 text-blue-600 font-semibold px-2.5 py-1 rounded-full border border-blue-100">{hotel.propertyType}</span>
 //                                 {hotel.tags.map(tag => (
-//                                     <span key={tag} className="text-xs bg-green-50 text-green-600 font-semibold px-2.5 py-1 rounded-full border border-green-100">{tag}</span>
+//                                     <span key={tag} className="text-xs bg-blue-50 text-blue-600 font-semibold px-2.5 py-1 rounded-full border border-blue-100">{tag}</span>
 //                                 ))}
 //                             </div>
 //                             <h1 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-1">{hotel.name}</h1>
@@ -260,7 +260,7 @@
 //                                                     </div>
 //                                                     <button
 //                                                         onClick={() => setSelectedRoom(room.id)}
-//                                                         className={`px-6 py-2.5 rounded-xl text-sm font-bold transition-all ${selectedRoom === room.id ? "bg-green-600 text-white" : "bg-blue-600 hover:bg-blue-700 text-white"}`}>
+//                                                         className={`px-6 py-2.5 rounded-xl text-sm font-bold transition-all ${selectedRoom === room.id ? "bg-blue-600 text-white" : "bg-blue-600 hover:bg-blue-700 text-white"}`}>
 //                                                         {selectedRoom === room.id ? "✓ Selected" : "Select Room"}
 //                                                     </button>
 //                                                 </div>
@@ -535,7 +535,7 @@ const HOTELS = [
 ];
 
 function getRatingColor(r: number) {
-    if (r >= 9) return "bg-green-500";
+    if (r >= 9) return "bg-blue-500";
     if (r >= 8) return "bg-lime-500";
     if (r >= 7) return "bg-yellow-400";
     return "bg-orange-400";
@@ -636,7 +636,7 @@ export default function HotelDetailPage({ params }: { params: { hotelid: string 
                                     <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                                         {hotel.amenities.map(a => (
                                             <div key={a} className="flex items-center gap-2 text-sm text-gray-600">
-                                                <svg className="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <svg className="w-4 h-4 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                                                 </svg>
                                                 {a}
@@ -666,7 +666,7 @@ export default function HotelDetailPage({ params }: { params: { hotelid: string 
                                                 <div className="mb-3">
                                                     {room.amenities.map(a => (
                                                         <div key={a} className="flex items-center gap-1 text-xs text-gray-500">
-                                                            <svg className="w-3 h-3 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <svg className="w-3 h-3 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                                                             </svg>
                                                             {a}
@@ -674,7 +674,7 @@ export default function HotelDetailPage({ params }: { params: { hotelid: string 
                                                     ))}
                                                 </div>
                                                 {room.freeCancellation && (
-                                                    <p className="text-xs text-green-600 font-medium mb-2">Free cancellation</p>
+                                                    <p className="text-xs text-blue-600 font-medium mb-2">Free cancellation</p>
                                                 )}
                                                 <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg text-xs font-bold transition-colors">
                                                     Book now for ${room.price}
