@@ -2,7 +2,7 @@
 import { useState } from "react"; import React from 'react'
 import Button from "@/components/ui/Button";
 
-function page() {
+export default function Page() {
   const [activeTab, setActiveTab] = useState("login");
   const [loginInput, setLoginInput] = useState("");
   const [loginPassword, setLoginPassword] = useState("");

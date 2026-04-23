@@ -118,7 +118,7 @@ export default function SupportPage() {
                 <h2 className="text-sm font-semibold text-gray-900 mb-4">Raise a Ticket</h2>
                 {sent && (
                     <div className="mb-4 px-4 py-3 bg-blue-50 text-blue-700 rounded-lg text-xs border border-blue-200">
-                        ✓ Ticket submitted! We'll get back to you within 24 hours.
+                        ✓ Ticket submitted! We&apos;ll get back to you within 24 hours.
                     </div>
                 )}
                 <form onSubmit={handleSubmit} className="space-y-4">

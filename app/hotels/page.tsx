@@ -2,6 +2,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { getDefaultStayDates } from "@/components/hotels/dateUtils";
 
 // ── Search Bar Component ─────────────────────────────────────────────────────
@@ -114,7 +115,7 @@ function PopularDestinations() {
                 {/* Large left */}
                 <div className="col-span-1 row-span-2 relative rounded-2xl overflow-hidden cursor-pointer group"
                     onClick={() => router.push(`/hotels/search?city=${DESTINATIONS[0].name}&checkIn=${defaultDates.today}&checkOut=${defaultDates.tomorrow}&rooms=1&adults=2&children=0`)}>
-                    <img src={DESTINATIONS[0].image} alt={DESTINATIONS[0].name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <Image fill src={DESTINATIONS[0].image} alt={DESTINATIONS[0].name} className="object-cover group-hover:scale-105 transition-transform duration-500" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     <span className="absolute bottom-3 left-3 text-white font-bold text-sm">{DESTINATIONS[0].name}</span>
                 </div>
@@ -122,7 +123,7 @@ function PopularDestinations() {
                 {DESTINATIONS.slice(1, 3).map(d => (
                     <div key={d.name} className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden cursor-pointer group"
                         onClick={() => router.push(`/hotels/search?city=${d.name}&checkIn=${defaultDates.today}&checkOut=${defaultDates.tomorrow}&rooms=1&adults=2&children=0`)}>
-                        <img src={d.image} alt={d.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <Image fill src={d.image} alt={d.name} className="object-cover group-hover:scale-105 transition-transform duration-500" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                         <span className="absolute bottom-2 left-2.5 text-white font-bold text-xs">{d.name}</span>
                     </div>
@@ -130,7 +131,7 @@ function PopularDestinations() {
                 {/* Large middle */}
                 <div className="col-span-1 row-span-2 relative rounded-2xl overflow-hidden cursor-pointer group"
                     onClick={() => router.push(`/hotels/search?city=${DESTINATIONS[3].name}&checkIn=${defaultDates.today}&checkOut=${defaultDates.tomorrow}&rooms=1&adults=2&children=0`)}>
-                    <img src={DESTINATIONS[3].image} alt={DESTINATIONS[3].name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <Image fill src={DESTINATIONS[3].image} alt={DESTINATIONS[3].name} className="object-cover group-hover:scale-105 transition-transform duration-500" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     <span className="absolute bottom-3 left-3 text-white font-bold text-sm">{DESTINATIONS[3].name}</span>
                 </div>
@@ -138,7 +139,7 @@ function PopularDestinations() {
                 {DESTINATIONS.slice(4, 6).map(d => (
                     <div key={d.name} className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden cursor-pointer group"
                         onClick={() => router.push(`/hotels/search?city=${d.name}&checkIn=${defaultDates.today}&checkOut=${defaultDates.tomorrow}&rooms=1&adults=2&children=0`)}>
-                        <img src={d.image} alt={d.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <Image fill src={d.image} alt={d.name} className="object-cover group-hover:scale-105 transition-transform duration-500" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                         <span className="absolute bottom-2 left-2.5 text-white font-bold text-xs">{d.name}</span>
                     </div>
@@ -167,7 +168,7 @@ function FeaturedHotels() {
                     <div key={hotel.id} onClick={() => router.push(`/hotels/${hotel.id}`)}
                         className="group cursor-pointer">
                         <div className="relative rounded-2xl overflow-hidden mb-2.5 aspect-[4/3]">
-                            <img src={hotel.image} alt={hotel.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            <Image fill src={hotel.image} alt={hotel.name} className="object-cover group-hover:scale-105 transition-transform duration-500" />
                             {hotel.discount > 0 && (
                                 <div className="absolute top-2 left-2 bg-blue-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
                                     -{hotel.discount}%
@@ -204,10 +205,11 @@ export default function HotelsPage() {
         <div className="min-h-screen bg-white">
             {/* Hero */}
             <div className="relative h-64 md:h-72 overflow-hidden">
-                <img
+                <Image
+                    fill
                     src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1600"
                     alt="Hotel"
-                    className="w-full h-full object-cover"
+                    className="object-cover"
                 />
                 <div className="absolute inset-0 bg-black/45" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
