@@ -59,7 +59,7 @@ function isValidEmail(email: string) {
 function isValidPhone(phone: string) {
     return /^\d{7,15}$/.test(phone);
 }
-function page() {
+function Page() {
     const [form, setForm] = useState<ProfileForm>({
         firstName: "Test",
         surname: "Dummy",
@@ -383,4 +383,4 @@ function page() {
     )
 }
 
-export default page
+export default Page

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { FAQ_DATA, FAQItem } from "@/data/Faq";
 
-const MODULES = Object.keys(FAQ_DATA) as Array<keyof typeof FAQ_DATA>;
+const MODULES = Object.keys(FAQ_DATA);
 
 export default function FAQ() {
     const [selectedModule, setSelectedModule] = useState<string>(MODULES[0] ?? "");

@@ -16,9 +16,9 @@ export default function ShortcutsCard() {
                 Contact Us
               </h3>
               <p className="text-sm text-gray-600">
-                We're here to help if you have any concerns or questions about your recent booking.
+                We&apos;re here to help if you have any concerns or questions about your recent booking.
               </p>
-            </div>
+            </div> 
           </div>
           <ChevronRight className="text-gray-400" size={24} />
         </div>

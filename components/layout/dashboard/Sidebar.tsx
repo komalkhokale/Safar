@@ -5,9 +5,7 @@ import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
   User,
-  Users,
   Briefcase,
-  Wallet, 
   ChevronRight,
   ChevronDown,
   HeadphonesIcon,
