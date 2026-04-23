@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FaFacebook, FaInstagram, FaTwitter } from "react-icons/fa";
 import { Mail, Phone } from "lucide-react";
 
@@ -11,8 +12,8 @@ export default function Footer() {
             <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
 
                 {/* BRAND */}
-                <div className="-mt-5">
-                    <img src="/logoo.png" alt="" className="w-[14vw]" />
+                <div className="-mt-5 relative w-[14vw] h-[4vw]">
+                    <Image fill src="/logoo.png" alt="Cognexia Safar logo" className="object-contain" />
                     <p className="text-sm text-gray-600 -mt-5">
                         Book flights, hotels, trains and holiday packages easily at the best prices.
                     </p>

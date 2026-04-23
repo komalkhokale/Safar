@@ -39,7 +39,7 @@ export default function DownloadSection() {
 
                         {/* QR */}
                         <div className="bg-white p-3 rounded-xl shadow-sm flex items-center justify-center">
-                            <img src="/qr.png" alt="qr" className="w-[120px] h-[120px] object-contain" />
+                            <Image src="/qr.png" alt="qr" width={120} height={120} className="object-contain" />
                         </div>
 
                         {/* RIGHT SIDE */}
@@ -47,8 +47,8 @@ export default function DownloadSection() {
 
                             {/* BUTTONS */}
                             <div className="flex items-center gap-5">
-                                <img src="/appstore.png" alt="" className="h-[100px] object-contain" />
-                                <img src="/playstore.png" alt="" className="h-[60px] object-contain" />
+                                <Image src="/appstore.png" alt="Download on App Store" width={200} height={100} className="object-contain" />
+                                <Image src="/playstore.png" alt="Get it on Google Play" width={180} height={60} className="object-contain" />
                             </div>
 
                             {/* RATINGS */}
