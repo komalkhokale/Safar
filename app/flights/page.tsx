@@ -6,17 +6,12 @@
 // app/flights/page.tsx
 'use client';
 
-import PlaceholderPage from "@/components/ui/PlaceholderPage";
+
 import { useState } from 'react';
 import Tabs from '@/components/flight/Tabs';
 
 export default function FlightsPage() {
-  <PlaceholderPage
-    title="Flights search"
-    description="The route is now a valid page module and ready to be replaced with your actual flights experience."
-    primaryHref="/"
-    primaryLabel="Back home"
-  />
+  
   const [activeTab, setActiveTab] = useState('one-way');
 
   const flightTabs = [
