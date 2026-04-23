@@ -5,9 +5,7 @@ import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
   User,
-  Users,
   Briefcase,
-  Wallet, 
   ChevronRight,
   ChevronDown,
   HeadphonesIcon,
@@ -30,8 +28,8 @@ export default function Sidebar() {
       {/* Profile Header */}
       <div className="p-6 border-b border-gray-200">
         <div className="flex items-center gap-3">
-          <div className="w-14 h-14 rounded-full border-2 border-green-600 flex items-center justify-center bg-white">
-            <span className="text-green-600 font-semibold text-lg">SR</span>
+          <div className="w-14 h-14 rounded-full border-2 border-blue-600 flex items-center justify-center bg-white">
+            <span className="text-blue-600 font-semibold text-lg">SR</span>
           </div>
           <div>
             <h3 className="font-semibold text-gray-900">Shubham Raut</h3>
@@ -47,7 +45,7 @@ export default function Sidebar() {
           href="/dashboard"
           className={`flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-colors ${
             pathname === '/dashboard'
-              ? 'bg-green-50 text-green-600'
+              ? 'bg-blue-50 text-blue-600'
               : 'text-gray-700 hover:bg-gray-50'
           }`}
         >
@@ -61,7 +59,7 @@ export default function Sidebar() {
           href="/dashboard/bookings"
           className={`flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-colors ${
             isActive('/dashboard/bookings')
-              ? 'bg-green-50 text-green-600'
+              ? 'bg-blue-50 text-blue-600'
               : 'text-gray-700 hover:bg-gray-50'
           }`}
         >
@@ -76,7 +74,7 @@ export default function Sidebar() {
             onClick={() => setIsProfileOpen(!isProfileOpen)}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
               isProfileActive
-                ? 'bg-green-50 text-green-600'
+                ? 'bg-blue-50 text-blue-600'
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
           >
@@ -95,7 +93,7 @@ export default function Sidebar() {
                 href="/dashboard/profile/personal"
                 className={`block px-4 py-2 rounded-lg text-sm transition-colors ${
                   isActive('/dashboard/profile/personal')
-                    ? 'text-green-600 bg-green-50 font-medium'
+                    ? 'text-blue-600 bg-blue-50 font-medium'
                     : 'text-gray-600 hover:bg-gray-50'
                 }`}
               >
@@ -105,7 +103,7 @@ export default function Sidebar() {
                 href="/dashboard/profile/payment"
                 className={`block px-4 py-2 rounded-lg text-sm transition-colors ${
                   isActive('/dashboard/profile/payment')
-                    ? 'text-green-600 bg-green-50 font-medium'
+                    ? 'text-blue-600 bg-blue-50 font-medium'
                     : 'text-gray-600 hover:bg-gray-50'
                 }`}
               >
@@ -121,7 +119,7 @@ export default function Sidebar() {
             onClick={() => setIsSupportOpen(!isSupportOpen)}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
               isSupportActive
-                ? 'bg-green-50 text-green-600'
+                ? 'bg-blue-50 text-blue-600'
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
           >
@@ -140,7 +138,7 @@ export default function Sidebar() {
                 href="/dashboard/support/contact"
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-colors ${
                   isActive('/dashboard/support/contact')
-                    ? 'text-green-600 bg-green-50 font-medium'
+                    ? 'text-blue-600 bg-blue-50 font-medium'
                     : 'text-gray-600 hover:bg-gray-50'
                 }`}
               >
@@ -151,7 +149,7 @@ export default function Sidebar() {
                 href="/dashboard/support/faq"
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-colors ${
                   isActive('/dashboard/support/faq')
-                    ? 'text-green-600 bg-green-50 font-medium'
+                    ? 'text-blue-600 bg-blue-50 font-medium'
                     : 'text-gray-600 hover:bg-gray-50'
                 }`}
               >

@@ -223,7 +223,7 @@
 
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, usePathname } from 'next/navigation';
@@ -239,19 +239,29 @@ type TabType = 'flights' | 'hotels' | 'trains';
 
 // ─── AUTH HOOK ─────────────────────────
 function useAuth() {
-    const [user, setUser] = useState<User | null>(null);
+    const readStoredUser = () => {
+        if (typeof window === 'undefined') {
+            return null;
+        }
 
-    // Read user on mount
-    useEffect(() => {
-        const stored = localStorage.getItem('navbar_user');
-        if (stored) setUser(JSON.parse(stored));
-    }, []);
+        const stored = window.localStorage.getItem('navbar_user');
+        if (!stored) {
+            return null;
+        }
+
+        try {
+            return JSON.parse(stored) as User;
+        } catch {
+            return null;
+        }
+    };
+
+    const [user, setUser] = useState<User | null>(readStoredUser);
 
     // Re-read on storage event (works for same-tab via manual dispatchEvent)
     useEffect(() => {
         const sync = () => {
-            const stored = localStorage.getItem('navbar_user');
-            setUser(stored ? JSON.parse(stored) : null);
+            setUser(readStoredUser());
         };
         window.addEventListener('storage', sync);
         window.addEventListener('focus', sync);
@@ -266,7 +276,7 @@ function useAuth() {
         setUser(null);
     };
 
-    return { user, setUser, logout };
+    return { user, logout };
 }
 
 // ─── TABS ──────────────────────────────
@@ -297,19 +307,17 @@ export default function Navbar() {
     const pathname = usePathname();
     const { user, logout } = useAuth();
 
-    const [activeTab, setActiveTab] = useState<TabType | null>(null);
     const [mobileOpen, setMobileOpen] = useState(false);
     const [profileOpen, setProfileOpen] = useState(false);
 
     const profileRef = useRef<HTMLDivElement>(null);
-
-    // active tab detection
-    useEffect(() => {
-        if (pathname.startsWith('/flights')) setActiveTab('flights');
-        else if (pathname.startsWith('/hotels')) setActiveTab('hotels');
-        else if (pathname.startsWith('/trains')) setActiveTab('trains');
-        else setActiveTab(null);
-    }, [pathname]);
+    const activeTab: TabType | null = pathname.startsWith('/flights')
+        ? 'flights'
+        : pathname.startsWith('/hotels')
+            ? 'hotels'
+            : pathname.startsWith('/trains')
+                ? 'trains'
+                : null;
 
     // close profile dropdown on outside click
     useEffect(() => {
@@ -339,7 +347,6 @@ export default function Navbar() {
                             <button
                                 key={tab.id}
                                 onClick={() => {
-                                    setActiveTab(tab.id as TabType);
                                     router.push(tab.href);
                                 }}
                                 className={`relative flex items-center gap-2 px-6 py-2 rounded-full text-sm font-medium transition-all duration-300
