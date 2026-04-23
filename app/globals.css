@@ -16,19 +16,24 @@
            focus:outline-none focus:ring-2 focus:ring-offset-2 
            disabled:opacity-50;
   }
-.btn-primary {
-  @apply text-white cursor-pointer active:scale-95;
-  background: var(--color-primary);
-}
-.btn-primary:hover {
-  background: var(--color-primary-dark);
-}
- .btn-sm {
+
+  .btn-primary {
+    @apply text-white cursor-pointer active:scale-95;
+    background: var(--color-primary);
+  }
+ 
+  .btn-primary:hover {
+    background: var(--color-primary-dark);
+  }
+ 
+  .btn-sm {
     @apply px-3 py-1.5 text-sm;
   }
+
   .btn-md {
     @apply px-5 py-2.5 text-base;
   }
+
   .btn-lg {
     @apply px-6 py-3 text-lg;
   }

@@ -1,96 +1,22 @@
-
 "use client";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react"; import React from 'react'
+import Button from "@/components/ui/Button";
 
-function Page() {
-  const router = useRouter();
-
+function page() {
   const [activeTab, setActiveTab] = useState("login");
-
-  // Login fields
   const [loginInput, setLoginInput] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
   const [loginOtp, setLoginOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);
-
-  // Signup fields
   const [signupEmail, setSignupEmail] = useState("");
   const [signupPassword, setSignupPassword] = useState("");
   const [signupPhone, setSignupPhone] = useState("");
 
-  // ─── ERRORS ────────────────────────────────────────────────
-  const [loginErrors, setLoginErrors] = useState<{ input?: string; password?: string; otp?: string }>({});
-  const [signupErrors, setSignupErrors] = useState<{ email?: string; password?: string; phone?: string }>({});
-
   const isPhone = /^[0-9]{10}$/.test(loginInput.replace(/\s/g, ""));
 
-  // ─── SEND OTP ──────────────────────────────────────────────
   const handleSendOtp = () => {
-    const errors: typeof loginErrors = {};
-    if (!loginInput) errors.input = "Phone number is required";
-    else if (!isPhone) errors.input = "Enter a valid 10-digit phone number";
-    if (Object.keys(errors).length > 0) { setLoginErrors(errors); return; }
-    setLoginErrors({});
-    setOtpSent(true);
+    if (isPhone) setOtpSent(true);
   };
-
-  // ─── LOGIN SUBMIT ──────────────────────────────────────────
-  const handleLogin = () => {
-    const errors: typeof loginErrors = {};
-
-    if (isPhone && otpSent) {
-      if (!loginOtp || loginOtp.length < 6) errors.otp = "Please enter the 6-digit OTP";
-      if (Object.keys(errors).length > 0) { setLoginErrors(errors); return; }
-
-      const user = { name: "User", email: `+91${loginInput}` };
-      localStorage.setItem("navbar_user", JSON.stringify(user));
-      window.dispatchEvent(new Event("storage"));
-      router.push("/");
-
-    } else if (!isPhone) {
-      if (!loginInput) errors.input = "Email or phone number is required";
-      else if (!loginInput.includes("@")) errors.input = "Enter a valid email address";
-      if (!loginPassword) errors.password = "Password is required";
-      if (Object.keys(errors).length > 0) { setLoginErrors(errors); return; }
-
-      const name = loginInput.split("@")[0];
-      const user = {
-        name: name.charAt(0).toUpperCase() + name.slice(1),
-        email: loginInput,
-      };
-      localStorage.setItem("navbar_user", JSON.stringify(user));
-      window.dispatchEvent(new Event("storage"));
-      router.push("/");
-    }
-  };
-
-  // ─── SIGNUP SUBMIT ─────────────────────────────────────────
-  const handleSignup = () => {
-    const errors: typeof signupErrors = {};
-    if (!signupEmail) errors.email = "Email address is required";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(signupEmail))
-      errors.email = "Enter a valid email address";
-    if (!signupPassword) errors.password = "Password is required";
-    else if (signupPassword.length < 6)
-      errors.password = "Password must be at least 6 characters";
-    if (!signupPhone) errors.phone = "Mobile number is required";
-    else if (!/^[0-9]{10}$/.test(signupPhone))
-      errors.phone = "Enter a valid 10-digit mobile number";
-
-    if (Object.keys(errors).length > 0) { setSignupErrors(errors); return; }
-    setSignupErrors({});
-
-    const name = signupEmail.split("@")[0];
-    const user = {
-      name: name.charAt(0).toUpperCase() + name.slice(1),
-      email: signupEmail,
-    };
-    localStorage.setItem("navbar_user", JSON.stringify(user));
-    window.dispatchEvent(new Event("storage"));
-    router.push("/");
-  };
-
   const slides = [
     {
       icon: (
@@ -135,11 +61,12 @@ function Page() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-
         {/* LEFT PANEL */}
         <div className="auth-left">
           <div className="auth-left-inner">
-            <div className="auth-illustration-box">{slides[slide].icon}</div>
+            <div className="auth-illustration-box">
+              {slides[slide].icon}
+            </div>
             <h3 className="auth-slide-title">{slides[slide].title}</h3>
             <p className="auth-slide-desc">{slides[slide].desc}</p>
             <div className="auth-dots">
@@ -153,94 +80,70 @@ function Page() {
             </div>
           </div>
         </div>
-
         {/* RIGHT PANEL */}
         <div className="auth-right">
+          {/* Logo */}
           <div className="auth-logo-row">
-            <span className="logo-text"></span>
+            <span className="logo-text">
+            </span>
           </div>
-
           {/* Tabs */}
           <div className="auth-tabs">
             <button
               className={`tab-btn ${activeTab === "login" ? "active" : ""}`}
-              onClick={() => {
-                setActiveTab("login");
-                setOtpSent(false);
-                setLoginInput("");
-                setLoginErrors({});
-              }}
+              onClick={() => { setActiveTab("login"); setOtpSent(false); setLoginInput(""); }}
             >
               Login
             </button>
             <button
               className={`tab-btn ${activeTab === "signup" ? "active" : ""}`}
-              onClick={() => {
-                setActiveTab("signup");
-                setSignupErrors({});
-              }}
+              onClick={() => setActiveTab("signup")}
             >
               Sign Up
             </button>
           </div>
-
+          {/* Form Area */}  
           <div className="auth-form-area">
-
-            {/* ── LOGIN FORM ── */}
             {activeTab === "login" ? (
               <div className="auth-form">
 
                 <div>
                   <label className="label">Email or Phone Number</label>
                   <input
-                    className={`input-field ${loginErrors.input ? "input-error" : ""}`}
+                    className="input-field"
                     type="text"
                     placeholder="Enter email or 10-digit phone"
                     value={loginInput}
-                    onChange={(e) => {
-                      setLoginInput(e.target.value);
-                      setOtpSent(false);
-                      setLoginErrors((p) => ({ ...p, input: undefined }));
-                    }}
+                    onChange={(e) => { setLoginInput(e.target.value); setOtpSent(false); }}
                   />
-                  {loginErrors.input && <p className="field-error">⚠ {loginErrors.input}</p>}
                 </div>
-
                 {loginInput.length > 0 && !isPhone && (
                   <div>
                     <label className="label">Password</label>
                     <input
-                      className={`input-field ${loginErrors.password ? "input-error" : ""}`}
+                      className="input-field"
                       type="password"
                       placeholder="Enter password"
                       value={loginPassword}
-                      onChange={(e) => {
-                        setLoginPassword(e.target.value);
-                        setLoginErrors((p) => ({ ...p, password: undefined }));
-                      }}
+                      onChange={(e) => setLoginPassword(e.target.value)}
                     />
-                    {loginErrors.password && <p className="field-error">⚠ {loginErrors.password}</p>}
                     <div className="forgot-row">
                       <button className="otp-link">Forgot password?</button>
                     </div>
                   </div>
                 )}
-
+                {/* OTP box - only show after Send OTP is clicked */}
                 {otpSent && (
                   <div>
                     <label className="label">Enter OTP</label>
                     <input
-                      className={`input-field ${loginErrors.otp ? "input-error" : ""}`}
+                      className="input-field"
                       type="text"
                       maxLength={6}
                       placeholder="Enter 6-digit OTP"
                       value={loginOtp}
-                      onChange={(e) => {
-                        setLoginOtp(e.target.value);
-                        setLoginErrors((p) => ({ ...p, otp: undefined }));
-                      }}
+                      onChange={(e) => setLoginOtp(e.target.value)}
                     />
-                    {loginErrors.otp && <p className="field-error">⚠ {loginErrors.otp}</p>}
                     <p className="otp-sent-msg">✓ OTP sent to +91 {loginInput}</p>
                     <div className="forgot-row">
                       <button className="otp-link" onClick={handleSendOtp}>Resend OTP</button>
@@ -248,100 +151,63 @@ function Page() {
                   </div>
                 )}
 
+
                 <button
                   className="auth-btn primary"
-                  onClick={isPhone && !otpSent ? handleSendOtp : handleLogin}
+                  onClick={isPhone && !otpSent ? handleSendOtp : undefined}
                 >
-                  {isPhone ? (otpSent ? "Verify & Login" : "Send OTP") : "Login"}
+                  {isPhone
+                    ? otpSent
+                      ? "Verify & Login"
+                      : "Send OTP"
+                    : "Login"}
                 </button>
+
               </div>
-
             ) : (
-              /* ── SIGNUP FORM ── */
               <div className="auth-form">
-
                 <div>
                   <label className="label">Email Address</label>
                   <input
-                    className={`input-field ${signupErrors.email ? "input-error" : ""}`}
+                    className="input-field"
                     type="email"
                     placeholder="you@example.com"
                     value={signupEmail}
-                    onChange={(e) => {
-                      setSignupEmail(e.target.value);
-                      setSignupErrors((p) => ({ ...p, email: undefined }));
-                    }}
+                    onChange={(e) => setSignupEmail(e.target.value)}
                   />
-                  {signupErrors.email && <p className="field-error">⚠ {signupErrors.email}</p>}
                 </div>
-
                 <div>
                   <label className="label">Password</label>
                   <input
-                    className={`input-field ${signupErrors.password ? "input-error" : ""}`}
+                    className="input-field"
                     type="password"
                     placeholder="Create a strong password"
                     value={signupPassword}
-                    onChange={(e) => {
-                      setSignupPassword(e.target.value);
-                      setSignupErrors((p) => ({ ...p, password: undefined }));
-                    }}
+                    onChange={(e) => setSignupPassword(e.target.value)}
                   />
-                  {signupErrors.password && <p className="field-error">⚠ {signupErrors.password}</p>}
                 </div>
-
                 <div>
                   <label className="label">Mobile Number</label>
                   <div className="phone-row">
                     <div className="phone-prefix">🇮🇳 +91</div>
                     <input
-                      className={`input-field ${signupErrors.phone ? "input-error" : ""}`}
+                      className="input-field"
                       type="tel"
                       placeholder="10-digit mobile number"
                       maxLength={10}
                       value={signupPhone}
-                      onChange={(e) => {
-                        setSignupPhone(e.target.value);
-                        setSignupErrors((p) => ({ ...p, phone: undefined }));
-                      }}
+                      onChange={(e) => setSignupPhone(e.target.value)}
                     />
                   </div>
-                  {signupErrors.phone && <p className="field-error">⚠ {signupErrors.phone}</p>}
                 </div>
+                <Button size="md" >Create Account</Button>
 
-                <button className="auth-btn primary" onClick={handleSignup}>
-                  Create Account
-                </button>
               </div>
             )}
           </div>
         </div>
       </div>
-
-      {/* ── VALIDATION STYLES ── */}
-      <style>{`
-        .input-error {
-          border: 1.5px solid #e53935 !important;
-          background: #fff5f5 !important;
-          outline: none;
-        }
-        .input-error:focus {
-          border-color: #e53935 !important;
-          box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.15) !important;
-        }
-        .field-error {
-          color: #e53935;
-          font-size: 12px;
-          margin-top: 5px;
-          margin-left: 2px;
-          display: flex;
-          align-items: center;
-          gap: 4px;
-          font-weight: 500;
-        }
-      `}</style>
     </div>
-  );
+  )
 }
-
-export default Page;
+export default page
