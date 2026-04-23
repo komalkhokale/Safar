@@ -8,7 +8,7 @@ export default function MyTripsPage() {
         
         {/* Tabs */}
         <div className="flex gap-4 mb-6 border-b border-gray-200">
-          <button className="px-4 py-2 font-medium text-green-600 border-b-2 border-green-600">
+          <button className="px-4 py-2 font-medium text-blue-600 border-b-2 border-blue-600">
             Upcoming
           </button>
           <button className="px-4 py-2 font-medium text-gray-500 hover:text-gray-700">
@@ -28,7 +28,7 @@ export default function MyTripsPage() {
               </h3>
               <p className="text-sm text-gray-500">Booking ID: MUM2024001</p>
             </div>
-            <span className="px-3 py-1 bg-green-100 text-green-700 text-sm font-medium rounded-full">
+            <span className="px-3 py-1 bg-blue-100 text-blue-700 text-sm font-medium rounded-full">
               Confirmed
             </span>
           </div>
@@ -53,7 +53,7 @@ export default function MyTripsPage() {
               <p className="text-sm text-gray-500">Total Amount</p>
               <p className="text-xl font-bold text-gray-900">₹15,000</p>
             </div>
-            <button className="px-6 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition-colors">
+            <button className="px-6 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors">
               View Details
             </button>
           </div>
@@ -64,7 +64,7 @@ export default function MyTripsPage() {
           <Suitcase size={48} className="mx-auto text-gray-400 mb-4" />
           <h3 className="text-lg font-semibold text-gray-900 mb-2">No trips yet</h3>
           <p className="text-gray-600 mb-6">Start planning your next adventure!</p>
-          <button className="px-6 py-3 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition-colors">
+          <button className="px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors">
             Book a Trip
           </button>
         </div> */}

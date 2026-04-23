@@ -1,13 +1,43 @@
+
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { HotelSearchResult } from "@/data/hotelCatalog";
 
+HEAD
 function getRatingColor(rating: number) {
   if (rating >= 9) return "bg-green-500";
   if (rating >= 8) return "bg-lime-500";
   if (rating >= 7) return "bg-yellow-400";
+
+export interface Hotel {
+  id: string;
+  name: string;
+  location: string;         // e.g. "0.4 km from city centre"
+  city: string;
+  starRating: number;
+  userRating: number;       // out of 10
+  ratingLabel: string;      // "Excellent", "Very good", etc.
+  reviewCount: number;
+  pricePerNight: number;    // in USD/INR
+  nights: number;
+  totalGuests: number;
+  image: string;
+  roomType: string;         // "Comfort room"
+  bedInfo: string;          // "1x king size bed"
+  bathrooms: string;        // "1x bathroom"
+  tags: string[];           // ["after deal", "popular"]
+  breakfastIncluded: boolean;
+  freeCancellation: boolean;
+  propertyType: string;
+}
+
+function getRatingColor(r: number) {
+  if (r >= 9) return "bg-blue-500";
+  if (r >= 8) return "bg-lime-500";
+  if (r >= 7) return "bg-yellow-400";
+
   return "bg-orange-400";
 }
 
@@ -82,10 +112,16 @@ export default function HotelCard({ hotel }: { hotel: HotelCardData }) {
 
             <div className="flex flex-wrap items-center gap-2 mb-2">
               {hotel.freeCancellation && (
-                <span className="text-xs text-green-600 font-medium">Free cancellation</span>
+                <span className="text-xs text-blue-600 font-medium">Free cancellation</span>
               )}
               {hotel.breakfastIncluded && (
+
                 <span className="text-xs text-green-600 font-medium">Breakfast included</span>
+
+                <span className="text-xs text-blue-600 font-medium">
+                  {hotel.freeCancellation && "· "}Breakfast included
+                </span>
+
               )}
             </div>
 

@@ -2,7 +2,8 @@ import DealsOffers from "@/components/home/DealsOffers ";
 import WhyChooseUs from "@/components/home/WhyUs";
 import App from "@/components/layout/App";
 import TravelSlider from "@/components/home/TravelSlider";
-
+import Flights from "@/app/flights/page";
+import Train from "@/app/trains/page"
 
 export default function Home() {
   return (
@@ -11,6 +12,8 @@ export default function Home() {
       <DealsOffers />
       <WhyChooseUs />
       <App />
+      <Flights></Flights>
+      <Train></Train>
     </>
   );
 }
