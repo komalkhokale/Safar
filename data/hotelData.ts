@@ -590,12 +590,89 @@ export const HOTELS: Hotel[] = [
       parties: false,
     },
   },
+
+  
+  {
+    id: "hotel-delhi-1",
+    name: "The Grand Delhi",
+    stars: 5,
+    tagline: "Luxury hotel in New Delhi",
+    description: "Premium hotel with world-class amenities in Delhi.",
+    location: {
+      city: "Delhi",
+      country: "India",
+      address: "Connaught Place, New Delhi",
+      distanceFromCenter: "1 km from centre",
+      coordinates: { lat: 28.6139, lng: 77.2090 },
+    },
+    images: [
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200",
+      "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1200",
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1200",
+      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200"
+    ],
+    rating: 9.1,
+    ratingLabel: "Excellent",
+    reviewCount: 800,
+    pricePerNight: 120,
+    currency: "USD",
+    amenities: [{ icon: "wifi", label: "Free WiFi" }],
+    rooms: [],
+    reviews: [],
+    policies: {
+      checkIn: "From 2 PM",
+      checkOut: "Until 12 PM",
+      cancellation: "Free cancellation",
+      pets: false,
+      smoking: false,
+      parties: false,
+    },
+  },
+
+  {
+    id: "hotel-goa-1",
+    name: "Goa Beach Resort",
+    stars: 4,
+    tagline: "Beachside resort in Goa",
+    description: "Relaxing resort near beach.",
+    location: {
+      city: "Goa",
+      country: "India",
+      address: "Baga Beach, Goa",
+      distanceFromCenter: "0.5 km",
+      coordinates: { lat: 15.2993, lng: 74.1240 },
+    },
+    images: [
+      "https://images.unsplash.com/photo-1744448365250-9b6aa1a7e4a3?q=80&w=876&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1200",
+      "https://images.unsplash.com/photo-1521783988139-89397d761dce?w=1200",
+      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1200",
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200"
+    ],
+    rating: 8.7,
+    ratingLabel: "Very Good",
+    reviewCount: 500,
+    pricePerNight: 90,
+    currency: "USD",
+    amenities: [{ icon: "wifi", label: "Free WiFi" }],
+    rooms: [],
+    reviews: [],
+    policies: {
+      checkIn: "From 2 PM",
+      checkOut: "Until 11 AM",
+      cancellation: "Free cancellation",
+      pets: false,
+      smoking: false,
+      parties: false,
+    },
+  }
 ];
 
 // ── Helpers ──────────────────────────────────────────────────
 
 export function getHotelById(id: string): Hotel | undefined {
-  return HOTELS.find((h) => h.id === id);
+  return HOTELS.find((h) => h && h.id === id);
 }
 
 export function searchHotels(

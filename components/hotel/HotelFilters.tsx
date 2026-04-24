@@ -30,29 +30,29 @@ export default function HotelFilters({ filters, onChange, totalResults }: HotelF
     }
 
     return (
-        <aside className="w-60 flex-shrink-0 bg-white rounded-xl shadow-sm border border-gray-100 p-4 space-y-5 h-fit sticky top-4">
-            {/* Your Search summary */}
+        <aside className="w-64 flex-shrink-0 bg-white rounded-xl border border-gray-200 p-4 space-y-5 h-fit sticky top-4">
+
+            {/* HEADER */}
             <div>
-                <h3 className="font-bold text-gray-800 text-sm mb-1">Your search</h3>
-                <p className="text-xs text-gray-500">{totalResults} search results</p>
+                <h3 className="text-base font-semibold text-gray-900">Filter results</h3>
+                <p className="text-xs text-gray-500 mt-1">{totalResults} stays</p>
             </div>
 
-            <hr className="border-gray-100" />
+            <hr className="border-gray-200" />
 
-            {/* Popular filters */}
+            {/* POPULAR */}
             <div>
-                <h4 className="font-semibold text-gray-700 text-sm mb-2">Popular filters</h4>
+                <h4 className="text-sm font-semibold text-gray-800 mb-2">Popular filters</h4>
+
                 <div className="space-y-2">
                     {[
-                        { label: "Budget hotel", key: "budget" },
-                        { label: "Breakfast included", key: "breakfast" },
-                        { label: "Free airport shuttle", key: "shuttle" },
-                        { label: "Hostel/Backpacker", key: "hostel" },
+                        { label: "Breakfast included" },
+                        { label: "Free airport shuttle" },
                     ].map(({ label }) => (
                         <label key={label} className="flex items-center gap-2 cursor-pointer">
                             <input
                                 type="checkbox"
-                                className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                                className="w-4 h-4 accent-blue-600"
                                 checked={
                                     label === "Breakfast included"
                                         ? localFilters.breakfastIncluded
@@ -65,77 +65,81 @@ export default function HotelFilters({ filters, onChange, totalResults }: HotelF
                                     if (label === "Free airport shuttle") update({ freeAirportShuttle: e.target.checked });
                                 }}
                             />
-                            <span className="text-sm text-gray-600">{label}</span>
+                            <span className="text-sm text-gray-700">{label}</span>
                         </label>
                     ))}
                 </div>
             </div>
 
-            <hr className="border-gray-100" />
+            <hr className="border-gray-200" />
 
-            {/* Price per night */}
+            {/* PRICE */}
             <div>
-                <h4 className="font-semibold text-gray-700 text-sm mb-2">Price per night</h4>
-                <div className="space-y-1.5">
+                <h4 className="text-sm font-semibold text-gray-800 mb-2">Price per night</h4>
+
+                <div className="space-y-2">
                     {[
                         { label: "Less than $55", min: 0, max: 55 },
-                        { label: "$50 to $100", min: 50, max: 100 },
-                        { label: "$100 to $150", min: 100, max: 150 },
-                        { label: "$150 and more", min: 150, max: 9999 },
+                        { label: "$50 – $100", min: 50, max: 100 },
+                        { label: "$100 – $150", min: 100, max: 150 },
+                        { label: "$150+", min: 150, max: 9999 },
                     ].map(({ label, min, max }) => {
                         const active =
                             localFilters.priceRange[0] === min &&
                             localFilters.priceRange[1] === max;
+
                         return (
                             <label key={label} className="flex items-center gap-2 cursor-pointer">
                                 <input
                                     type="radio"
                                     name="price"
-                                    className="w-4 h-4 text-blue-600 focus:ring-blue-500"
+                                    className="w-4 h-4 accent-blue-600"
                                     checked={active}
                                     onChange={() => update({ priceRange: [min, max] })}
                                 />
-                                <span className="text-sm text-gray-600">{label}</span>
+                                <span className="text-sm text-gray-700">{label}</span>
                             </label>
                         );
                     })}
                 </div>
             </div>
 
-            <hr className="border-gray-100" />
+            <hr className="border-gray-200" />
 
-            {/* Guest rating */}
+            {/* RATING */}
             <div>
-                <h4 className="font-semibold text-gray-700 text-sm mb-2">Guest rating</h4>
-                <div className="space-y-1.5">
+                <h4 className="text-sm font-semibold text-gray-800 mb-2">Guest rating</h4>
+
+                <div className="space-y-2">
                     {["Any", "Excellent", "Very good", "Good"].map((r) => (
                         <label key={r} className="flex items-center gap-2 cursor-pointer">
                             <input
                                 type="radio"
                                 name="rating"
-                                className="w-4 h-4 text-blue-600 focus:ring-blue-500"
+                                className="w-4 h-4 accent-blue-600"
                                 checked={localFilters.guestRating === r}
                                 onChange={() => update({ guestRating: r })}
                             />
-                            <span className="text-sm text-gray-600">{r}</span>
+                            <span className="text-sm text-gray-700">{r}</span>
                         </label>
                     ))}
                 </div>
             </div>
 
-            <hr className="border-gray-100" />
+            <hr className="border-gray-200" />
 
-            {/* Property class */}
+            {/* PROPERTY CLASS */}
             <div>
-                <h4 className="font-semibold text-gray-700 text-sm mb-2">Property class</h4>
-                <div className="flex flex-wrap gap-1">
+                <h4 className="text-sm font-semibold text-gray-800 mb-2">Property class</h4>
+
+                <div className="flex flex-wrap gap-2">
                     {["1★", "2★", "3★", "4★", "5★"].map((s) => (
                         <button
                             key={s}
                             onClick={() => toggleClass(s)}
-                            className={`text-xs border rounded px-2 py-1 transition-colors ${localFilters.propertyClass.includes(s)
+                            className={`px-3 py-1 text-xs rounded-md border transition ${localFilters.propertyClass.includes(s)
                                     ? "bg-blue-600 text-white border-blue-600"
-                                    : "border-gray-300 text-gray-600 hover:border-blue-400"
+                                    : "border-gray-300 text-gray-700 hover:border-blue-500"
                                 }`}
                         >
                             {s}
@@ -144,7 +148,7 @@ export default function HotelFilters({ filters, onChange, totalResults }: HotelF
                 </div>
             </div>
 
-            {/* Reset */}
+            {/* RESET */}
             <button
                 onClick={() =>
                     update({
@@ -156,7 +160,7 @@ export default function HotelFilters({ filters, onChange, totalResults }: HotelF
                         freeAirportShuttle: false,
                     })
                 }
-                className="w-full text-xs text-blue-600 hover:underline text-center py-1"
+                className="w-full text-sm text-blue-600 hover:underline text-center"
             >
                 Reset all filters
             </button>
