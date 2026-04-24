@@ -124,13 +124,13 @@ function BookPage() {
 
                 {/* Bottom Book Now button */}
                 <div className="mt-6 flex justify-center">
-                    <button
+                    {/* <button
                         onClick={() => handleBook({})}
                         disabled={isSubmitting}
                         className="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-bold px-12 py-3.5 rounded-xl text-sm transition-colors"
                     >
                         {isSubmitting ? "Processing your booking..." : "Book now"}
-                    </button>
+                    </button> */}
                 </div>
             </div>
         </div>
