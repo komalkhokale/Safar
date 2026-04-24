@@ -22,7 +22,7 @@ export default function DownloadSection() {
                     <div className="flex gap-10 mt-6 text-[15px] text-gray-800">
                         {[
                             "App-only deals",
-                            "700+ sites in one search",
+                            "All travel sites. One place.",
                             "Safe, secure bookings",
                         ].map((item, i) => (
                             <div key={i} className="flex items-center gap-2">

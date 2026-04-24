@@ -6,6 +6,7 @@ import HotelSearchBar from "@/components/hotel/HotelSearchBar";
 import PopularDestinations from "@/components/hotel/PopularDestinations";
 import FeaturedHotels from "@/components/hotel/FeaturedHotels";
 import { POPULAR_DESTINATIONS, FEATURED_HOTELS } from "@/data/hotelData";
+import PartnerLogosSlider from "@/components/common/PartnerLogosSlider";
 
 export const metadata = {
   title: "Hotels – Book your stay with Tripster",
@@ -14,11 +15,13 @@ export const metadata = {
 
 export default function HotelsPage() {
   return (
+  
+  <>
     <div className="min-h-screen bg-[#f9f1f1]">
       {/* ── Hero section ──────────────────────────────────── */}
       <section className="relative">
         {/* Background image */}
-        <div className="relative h-64 overflow-hidden flex items-center justify-center mt-7 ">
+        <div className="relative h-64 overflow-hidden flex items-center justify-center  ">
           <img
             src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1400&h=400&fit=crop"
             alt="Hotel hero"
@@ -46,5 +49,7 @@ export default function HotelsPage() {
         <FeaturedHotels hotels={FEATURED_HOTELS} />
       </div>
     </div>
+<PartnerLogosSlider context="flights" />
+    </>
   );
 }

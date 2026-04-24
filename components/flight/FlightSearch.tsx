@@ -222,7 +222,7 @@ const RoundTripPane = () => {
   );
 };
 
-// ─── Multi-city ───────────────────────────────────────────────────────────────
+
 let nextId = 4;
 const MultiCityPane = () => {
   const [rows, setRows] = useState<FlightRow[]>([
