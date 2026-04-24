@@ -342,7 +342,7 @@ body{
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
-  border-radius: 16px;
+  border-radius: 30px;
   overflow: hidden;
   background-size: cover;
   background-position: center;
@@ -687,3 +687,10 @@ body{
           .fc-price  { font-size: 19px; }
           .fc-time   { font-size: 18px; }
         }
+
+        /* slider animation  */
+        /* Custom marquee animation */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}

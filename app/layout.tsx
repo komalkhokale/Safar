@@ -20,7 +20,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <Navbar />
-        <main className="pt-[75px]">  
+        <main className="pt-[100px]">  
           {children}
         </main>
         <Footer />

@@ -6,6 +6,7 @@ import TripsterHero from '@/components/layout/TripsterHero';
 import Flightsearch from '@/components/flight/FlightSearch';
 import FlightCard from '@/components/flight/FlightCard';
 import { flightsData } from '@/data/FlightData';
+import FlightDestinations from '@/components/flight/FlightDestinations'
 
 // ── Step 1: Data array yethech define kara (ya nahi tar API madhun ya) ────────
 
@@ -33,7 +34,7 @@ export default function FlightsPage() {
         </div>
       </div>
 
-    {/* flight searches result  */}
+    
       <div className="mt-24 flex flex-col gap-4 px-4 max-w-4xl mx-auto">
         {flightsData.map((flight) => (
           <FlightCard
@@ -47,6 +48,8 @@ export default function FlightsPage() {
       </div>
 
       <div className="mt-16" />
+
+      <FlightDestinations />
     </>
   );
 }
