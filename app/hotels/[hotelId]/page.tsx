@@ -15,7 +15,7 @@ function getRatingColor(r: number) {
 
 export default function HotelDetailPage({
   params,
-}: {
+}: { 
   params: { hotelId: string };
 }) {
   const router = useRouter();
