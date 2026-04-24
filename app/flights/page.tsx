@@ -23,7 +23,7 @@ export default function FlightsPage() {
   <TripsterHero
     title="Travel by train, travel smart"
     backgroundImage="./media/flights/flight-banner.jpg"
-  />
+  />  
   
   {/* Search box - hero च्या bottom वर overlap */}
   <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-full max-w-4xl px-4 z-10">
