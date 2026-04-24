@@ -49,7 +49,7 @@ export default function HotelsPage() {
         <FeaturedHotels hotels={FEATURED_HOTELS} />
       </div>
     </div>
-<PartnerLogosSlider context="flights" />
+<PartnerLogosSlider context="hotels" />
     </>
   );
 }

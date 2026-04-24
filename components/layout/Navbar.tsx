@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
 
-// ─── TYPES ─────────────────────────────
 interface User {
     name: string;
     email: string;
@@ -14,7 +13,6 @@ interface User {
 
 type TabType = "flights" | "hotels" | "trains" | "cabs";
 
-// ─── AUTH HOOK (FIXED ONLY) ─────────────────────────
 function useAuth() {
     const readStoredUser = () => {
         if (typeof window === "undefined") return null;
@@ -58,7 +56,7 @@ function useAuth() {
     return { user, logout };
 }
 
-// ─── TABS ──────────────────────────────
+
 const tabs = [
     {
         id: "flights",
@@ -86,7 +84,7 @@ const tabs = [
     },
 ];
 
-// ─── NAVBAR ────────────────────────────
+
 export default function Navbar() {
     const router = useRouter();
     const pathname = usePathname();
