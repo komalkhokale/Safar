@@ -538,7 +538,7 @@ function HotelDetail() {
             </div>
         </div>
     );
-}
+} 
 
 export default function HotelDetailPage() {
     return (
