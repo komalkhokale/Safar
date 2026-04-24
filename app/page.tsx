@@ -11,7 +11,6 @@ export default function Home() {
       <DealsOffers />
       <WhyChooseUs />
       <App />
-     
     </>
   );
 }
