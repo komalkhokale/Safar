@@ -1,191 +1,199 @@
-
 "use client";
+// ============================================================
+// app/hotels/search/page.tsx  — Search results page (Image 3)
+// ============================================================
 
-import { Suspense, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import HotelCard from "@/components/hotels/HotelCard";
-import HotelFilters, { DEFAULT_FILTERS, type HotelFilterState } from "@/components/hotels/HotelFilters";
-import HotelSearchBar from "@/components/hotels/HotelSearchBar";
-import { formatStayDate, getStayNights } from "@/components/hotels/dateUtils";
-import { getHotelSearchResults, type HotelSearchResult } from "@/data/hotelCatalog";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
+import Link from "next/link";
+import HotelCard from "@/components/hotel/HotelCard";
+import HotelFilters from "@/components/hotel/HotelFilters";
+import HotelSearchBar from "@/components/hotel/HotelSearchBar";
+import { searchHotels } from "@/data/hotelData";
+import { calculateNights } from "@/data/hotelCatalog";
+import { Hotel, SearchFilters } from "@/data/hotelTypes";
+import { LiaHotelSolid } from "react-icons/lia";
 
-// ── Filter ────────────────────────────────────────────────────────────────────
-function applyFilters(hotels: HotelSearchResult[], filters: HotelFilterState) {
-  return hotels.filter((hotel) => {
-    if (filters.breakfastIncluded && !hotel.breakfastIncluded) return false;
-    if (filters.budgetHotel && hotel.pricePerNight > 50) return false;
-    if (filters.guestRating === "Excellent" && hotel.userRating < 9) return false;
-    if (filters.guestRating === "Very good" && hotel.userRating < 8) return false;
-    if (filters.guestRating === "Good" && hotel.userRating < 7) return false;
-    if (filters.propertyClass.length > 0 && !filters.propertyClass.includes(hotel.starRating)) return false;
-    if (filters.priceRange === "under50" && hotel.pricePerNight >= 50) return false;
-    if (filters.priceRange === "50to100" && (hotel.pricePerNight < 50 || hotel.pricePerNight > 100)) return false;
-    if (filters.priceRange === "100to150" && (hotel.pricePerNight < 100 || hotel.pricePerNight > 150)) return false;
-    if (filters.priceRange === "150plus" && hotel.pricePerNight < 150) return false;
-    return true;
-  });
-}
+const DEFAULT_FILTERS: SearchFilters = {
+  priceRange: [0, 9999],
+  guestRating: "Any",
+  propertyClass: [],
+  amenities: [],
+  breakfastIncluded: false,
+  freeCancellation: false,
+  freeAirportShuttle: false,
+};
 
-// ── Sort ──────────────────────────────────────────────────────────────────────
-function sortHotels(hotels: HotelSearchResult[], sortBy: string): HotelSearchResult[] {
-  const sorted = [...hotels];
-  if (sortBy === "Price: Low to High") return sorted.sort((a, b) => a.pricePerNight - b.pricePerNight);
-  if (sortBy === "Price: High to Low") return sorted.sort((a, b) => b.pricePerNight - a.pricePerNight);
-  if (sortBy === "Guest Rating") return sorted.sort((a, b) => b.userRating - a.userRating);
-  return sorted.sort((a, b) => b.reviewCount - a.reviewCount); // Popularity
-}
-
-// ── Search Content ────────────────────────────────────────────────────────────
-function SearchContent() {
+function SearchResults() {
   const searchParams = useSearchParams();
+  const router = useRouter();
 
-  const city = searchParams.get("city") ?? "Copenhagen";
-  const checkIn = searchParams.get("checkIn") ?? "";
-  const checkOut = searchParams.get("checkOut") ?? "";
-  const rooms = Number(searchParams.get("rooms") ?? 1);
-  const adults = Number(searchParams.get("adults") ?? 2);
-  const nights = getStayNights(checkIn, checkOut);
+  const destination = searchParams.get("destination") || "";
+  const checkIn = searchParams.get("checkIn") || "";
+  const checkOut = searchParams.get("checkOut") || "";
+  const guests = Number(searchParams.get("guests") || 2);
+  const rooms = Number(searchParams.get("rooms") || 1);
 
-  const [filters, setFilters] = useState<HotelFilterState>(DEFAULT_FILTERS);
-  const [sortOpen, setSortOpen] = useState(false);
+  const nights = checkIn && checkOut ? calculateNights(checkIn, checkOut) : 1;
 
-  const results = getHotelSearchResults(nights, adults, city);
-  const filteredHotels = sortHotels(applyFilters(results, filters), filters.sortBy);
+  const [filters, setFilters] = useState<SearchFilters>(DEFAULT_FILTERS);
+  const [sortBy, setSortBy] = useState("recommended");
+  const [allHotels, setAllHotels] = useState<Hotel[]>([]);
+  const [displayedHotels, setDisplayedHotels] = useState<Hotel[]>([]);
+
+  // Load hotels
+  useEffect(() => {
+    const results = searchHotels(destination);
+    setAllHotels(results);
+  }, [destination]);
+
+  // Apply filters + sorting
+  useEffect(() => {
+    let results = searchHotels(destination, {
+      priceMin: filters.priceRange[0],
+      priceMax: filters.priceRange[1],
+      guestRating: filters.guestRating,
+      breakfastIncluded: filters.breakfastIncluded,
+      freeCancellation: filters.freeCancellation,
+    });
+
+    // Sort
+    if (sortBy === "price-asc") results = [...results].sort((a, b) => a.pricePerNight - b.pricePerNight);
+    else if (sortBy === "price-desc") results = [...results].sort((a, b) => b.pricePerNight - a.pricePerNight);
+    else if (sortBy === "rating") results = [...results].sort((a, b) => b.rating - a.rating);
+
+    setDisplayedHotels(results);
+  }, [destination, filters, sortBy]);
+
+  // Format header text like "Copenhagen, Dec 9-12, 2 guests, 1 room"
+  const headerText = [
+    destination,
+    checkIn && checkOut
+      ? `${new Date(checkIn).toLocaleDateString("en-US", { month: "short", day: "numeric" })} - ${new Date(checkOut).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`
+      : "",
+    `${guests} guest${guests > 1 ? "s" : ""}`,
+    `${rooms} room${rooms > 1 ? "s" : ""}`,
+  ]
+    .filter(Boolean)
+    .join(", ");
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="max-w-6xl mx-auto px-4 py-6 space-y-5">
+      {/* Top search bar */}
+      <div className="bg-white border-b border-gray-200 py-3 px-4">
+        <div className="max-w-6xl mx-auto">
+          <HotelSearchBar
+            variant="compact"
+            initialDestination={destination}
+            initialCheckIn={checkIn}
+            initialCheckOut={checkOut}
+            initialGuests={guests}
+            initialRooms={rooms}
+          />
+        </div>
+      </div>
 
-        <HotelSearchBar
-          initialData={{ city, checkIn, checkOut, rooms, adults, children: 0 }}
-        />
-
-        {/* Header + Sort */}
-        <div className="flex items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-4 py-6">
+        {/* Back button + header */}
+        <div className="flex items-center gap-3 mb-4">
+          <button onClick={() => router.back()} className="text-gray-500 hover:text-gray-800">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
           <div>
-            <p className="text-xs text-gray-400 mb-0.5">
-              {filteredHotels.length} hotels found
-            </p>
-            <h1 className="text-xl font-bold text-gray-900">
-              Hotels in {city}
-              {checkIn && checkOut && (
-                <>
-                  {", "}
-                  {formatStayDate(checkIn, { day: "numeric", month: "short" })} -{" "}
-                  {formatStayDate(checkOut, { day: "numeric", month: "short" })}
-                </>
-              )}
-              {adults > 0 && (
-                <>, {adults} guest{adults !== 1 ? "s" : ""}</>
-              )}
-            </h1>
+            <p className="text-xs text-gray-500">{displayedHotels.length} search results for</p>
+            <h1 className="font-bold text-gray-900">{headerText}</h1>
           </div>
+        </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setFilters(DEFAULT_FILTERS)}
-              className="text-xs text-blue-600 font-semibold hover:text-blue-700 px-3 py-1.5 rounded-lg hover:bg-blue-50 transition-colors"
-            >
-              Clear filters
-            </button>
+        <div className="flex gap-5">
+          {/* Sidebar filters */}
+          <HotelFilters
+            filters={filters}
+            onChange={setFilters}
+            totalResults={displayedHotels.length}
+          />
 
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setSortOpen((v) => !v)}
-                className="flex items-center gap-2 bg-white border border-gray-200 px-4 py-2 rounded-xl text-sm font-medium text-gray-700 hover:border-blue-300 transition-colors"
-              >
-                Sort by
-                <svg
-                  className={`w-4 h-4 text-gray-400 transition-transform ${sortOpen ? "rotate-180" : ""}`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+          {/* Results */}
+          <div className="flex-1 min-w-0">
+            {/* Sort bar */}
+            <div className="flex items-center justify-between mb-3">
+              <p className="text-sm text-gray-500">
+                {displayedHotels.length} properties found
+              </p>
+              <div className="flex items-center gap-2">
+                <span className="text-sm text-gray-500">Sort by</span>
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
+                  <option value="recommended">Recommended</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="rating">Guest Rating</option>
+                </select>
+              </div>
+            </div>
 
-              {sortOpen && (
-                <div className="absolute right-0 top-full mt-1 bg-white border border-gray-200 rounded-xl shadow-lg z-50 w-48 overflow-hidden">
-                  {["Popularity", "Price: Low to High", "Price: High to Low", "Guest Rating"].map((option) => (
-                    <button
-                      key={option}
-                      type="button"
-                      onClick={() => {
-                        setFilters((f) => ({ ...f, sortBy: option }));
-                        setSortOpen(false);
-                      }}
-                      className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${filters.sortBy === option
-                          ? "bg-blue-50 text-blue-600 font-semibold"
-                          : "text-gray-700 hover:bg-gray-50"
-                        }`}
-                    >
-                      {option}
-                    </button>
-                  ))}
+            {/* Hotel cards */}
+            <div className="space-y-4">
+              {displayedHotels.length === 0 ? (
+                <div className="text-center py-16 text-gray-500">
+                  <div className="text-4xl mb-3 flex items-center justify-center"><LiaHotelSolid className="text-center"/></div>
+                  <p className="font-semibold">No hotels found</p>
+                  <p className="text-sm mt-1">Try a different destination or adjust your filters.</p>
+                  <Link href="/hotels" className="mt-4 inline-block text-blue-600 hover:underline text-sm">
+                    Back to Hotels
+                  </Link>
                 </div>
+              ) : (
+                displayedHotels.map((hotel) => (
+                  <HotelCard
+                    key={hotel.id}
+                    hotel={hotel}
+                    nights={nights}
+                    guests={guests}
+                    checkIn={checkIn}
+                    checkOut={checkOut}
+                    variant="search"
+                  />
+                ))
               )}
             </div>
+
+            {/* Pagination placeholder */}
+            {displayedHotels.length > 0 && (
+              <div className="flex justify-center gap-1 mt-8">
+                {[1, 2, 3, 4, "...", 25].map((page, i) => (
+                  <button
+                    key={i}
+                    className={`w-8 h-8 rounded text-sm font-medium transition-colors ${page === 1
+                        ? "bg-blue-600 text-white"
+                        : "text-gray-600 hover:bg-gray-100"
+                      }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
-
-        {/* Sidebar + Results */}
-        <div className="flex gap-5 items-start">
-          <aside className="w-56 flex-shrink-0">
-            <HotelFilters
-              city={city}
-              checkIn={checkIn}
-              checkOut={checkOut}
-              adults={adults}
-              rooms={rooms}
-              filters={filters}
-              onChange={setFilters}
-            />
-          </aside>
-
-          <section className="flex-1 space-y-4">
-            {filteredHotels.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center">
-                <div className="text-4xl mb-3">🏨</div>
-                <h3 className="font-bold text-gray-700 mb-1">No hotels match your filters</h3>
-                <p className="text-sm text-gray-400 mb-4">Try adjusting your search criteria.</p>
-                <button
-                  type="button"
-                  onClick={() => setFilters(DEFAULT_FILTERS)}
-                  className="bg-blue-600 text-white px-5 py-2 rounded-xl text-sm font-semibold hover:bg-blue-700 transition-colors"
-                >
-                  Clear filters
-                </button>
-              </div>
-            ) : (
-              filteredHotels.map((hotel) => (
-                <HotelCard key={hotel.id} hotel={hotel} />
-              ))
-            )}
-          </section>
-        </div>
-
       </div>
     </div>
   );
 }
 
-// ── Page ──────────────────────────────────────────────────────────────────────
-export default function HotelsSearchPage() {
+export default function HotelSearchPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-          <div className="text-center space-y-4">
-            <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto" />
-            <p className="text-sm text-gray-500">Loading hotels...</p>
-          </div>
-        </div>
-      }
-    >
-      <SearchContent />
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600" />
+      </div>
+    }>
+      <SearchResults />
     </Suspense>
   );
 }
