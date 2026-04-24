@@ -107,7 +107,7 @@ export default function WhyChooseUs() {
         <section
             className="relative h-[80vh] w-full py-20 bg-no-repeat bg-cover bg-left"
             style={{
-                backgroundImage: "url('/bg.png')", // 👉 yaha apni combined image daal
+                backgroundImage: "url('/media/home/bg.png')", // 👉 yaha apni combined image daal
             }}
         >
           
