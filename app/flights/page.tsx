@@ -30,7 +30,7 @@ export default function FlightsPage() {
     <Flightsearch />
   </div>
 </div>
-
+ 
 {/* Search box ची जागा भरण्यासाठी spacer */}
 <div className="mt-16" />
     </>
