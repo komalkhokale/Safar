@@ -533,7 +533,7 @@ function HotelDetail() {
                             </Link>
                         </div>
                     </aside>
-
+ 
                 </div>
             </div>
         </div>
