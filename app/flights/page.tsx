@@ -7,10 +7,7 @@ import Flightsearch from '@/components/flight/FlightSearch';
 import FlightCard from '@/components/flight/FlightCard';
 import { flightsData } from '@/data/FlightData';
 import FlightDestinations from '@/components/flight/FlightDestinations'
-
-// ── Step 1: Data array yethech define kara (ya nahi tar API madhun ya) ────────
-
-
+import ImportantInformation from "@/components/flight/FlightInformation";
 
 export default function FlightsPage() {
   const [activeTab, setActiveTab] = useState('one-way');
@@ -50,6 +47,8 @@ export default function FlightsPage() {
       <div className="mt-16" />
 
       <FlightDestinations />
+
+      <ImportantInformation />
     </>
   );
 }

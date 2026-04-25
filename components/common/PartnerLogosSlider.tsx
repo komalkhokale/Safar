@@ -15,14 +15,10 @@ export default function PartnerLogosSlider({
   speed = 30,
 }: PartnerLogosSliderProps) {
   const logos = partnerLogos[context];
-
-
   const duplicated = [...logos, ...logos, ...logos];
 
   return (
     <section className="w-full py-10 text-center overflow-hidden">
-
-     
       {title && (
         <p className="text-xl font-semibold text-gray-800 mb-6">{title}</p>
       )}
@@ -35,7 +31,7 @@ export default function PartnerLogosSlider({
           WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
         }}
       >
-        {/* Scrolling track */}
+        
         <div
           className="flex items-center gap-10 w-max"
           style={{

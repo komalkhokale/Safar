@@ -38,6 +38,7 @@ export interface FlightData {
 export const flightsData: FlightData[] = [
   {
     id: "AI-101",
+    airlineLogo: "/media/flights/airindia.png",
     airlineName: "Air India",
     flightNumber: "AI 101",
     aircraft: "A320 Neo",
@@ -59,6 +60,7 @@ export const flightsData: FlightData[] = [
   {
     id: "QP-1812",
     airlineName: "Akasa Air",
+    airlineLogo: "/media/flights/akasa.png",
     flightNumber: "QP 1812",
     departureTime: "22:55",
     departureCode: "",
@@ -81,6 +83,7 @@ export const flightsData: FlightData[] = [
   {
     id: "6E-505",
     airlineName: "IndiGo",
+    airlineLogo: "/media/flights/indigo.png",
     flightNumber: "6E 505",
     aircraft: "A321",
     departureTime: "09:45",
@@ -99,6 +102,7 @@ export const flightsData: FlightData[] = [
   {
     id: "SG-301",
     airlineName: "SpiceJet",
+    airlineLogo: "/media/flights/spiceget.png",
     flightNumber: "SG 301",
     aircraft: "B737",
     departureTime: "14:30",
