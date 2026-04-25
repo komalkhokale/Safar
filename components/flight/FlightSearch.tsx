@@ -236,7 +236,7 @@ const MultiCityPane = () => {
 
   const removeRow = (id: number) =>
     setRows((r) => (r.length > 1 ? r.filter((x) => x.id !== id) : r));
-
+ 
   const swapRow = (id: number) => {
     setRows((r) =>
       r.map((row) =>
