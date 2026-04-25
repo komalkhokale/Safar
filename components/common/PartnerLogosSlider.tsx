@@ -16,18 +16,18 @@ export default function PartnerLogosSlider({
 }: PartnerLogosSliderProps) {
   const logos = partnerLogos[context];
 
-  // Duplicate array for seamless infinite loop
+
   const duplicated = [...logos, ...logos, ...logos];
 
   return (
     <section className="w-full py-10 text-center overflow-hidden">
 
-      {/* Title */}
+     
       {title && (
         <p className="text-xl font-semibold text-gray-800 mb-6">{title}</p>
       )}
 
-      {/* Slider wrapper — overflow hidden clips the scrolling logos */}
+     
       <div
         className="relative w-full overflow-hidden"
         style={{
@@ -47,14 +47,14 @@ export default function PartnerLogosSlider({
           {duplicated.map((logo, index) => (
             <div
               key={`${logo.id}-${index}`}
-              className="flex items-center justify-center flex-shrink-0 grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100"
+              className="flex items-center justify-center flex-shrink-0 transition-all duration-300 "
             >
               <img
                 src={logo.image}
                 alt={logo.name}
-                className="h-8 w-auto object-contain max-w-[120px]"
+                className="h-[200px] w-auto object-contain max-w-[200px]"
                 onError={(e) => {
-                  // Image load fail झाल्यास fallback text दाखवतो
+                  
                   const target = e.currentTarget;
                   target.style.display = "none";
                   if (target.nextSibling) return;
