@@ -140,9 +140,8 @@ export default function Navbar() {
                             <button
                                 key={tab.id}
                                 onClick={() => router.push(tab.href)}
-                                className={`relative flex items-center gap-2 px-6 py-2 rounded-full text-sm font-medium transition-all duration-300
-                ${isActive
-                                        ? "bg-gradient-to-r from-blue-600 to-blue-800 text-white shadow-lg scale-105"
+                                className={`relative flex items-center gap-2 px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${isActive
+                                        ? "text-blue-700 scale-105"
                                         : "text-gray-600 hover:text-black hover:bg-gray-100"
                                     }`}
                             >

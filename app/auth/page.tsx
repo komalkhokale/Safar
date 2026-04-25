@@ -8,9 +8,11 @@ export default function Page() {
   const [loginPassword, setLoginPassword] = useState("");
   const [loginOtp, setLoginOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);
+  const [signupName, setSignupName] = useState("");
+  const [signupPhone, setSignupPhone] = useState("");
   const [signupEmail, setSignupEmail] = useState("");
   const [signupPassword, setSignupPassword] = useState("");
-  const [signupPhone, setSignupPhone] = useState("");
+  const [signupConfirmPassword, setSignupConfirmPassword] = useState("");
 
   const isPhone = /^[0-9]{10}$/.test(loginInput.replace(/\s/g, ""));
 
@@ -132,7 +134,6 @@ export default function Page() {
                     </div>
                   </div>
                 )}
-                {/* OTP box - only show after Send OTP is clicked */}
                 {otpSent && (
                   <div>
                     <label className="label">Enter OTP</label>
@@ -151,7 +152,6 @@ export default function Page() {
                   </div>
                 )}
 
-
                 <button
                   className="auth-btn primary"
                   onClick={isPhone && !otpSent ? handleSendOtp : undefined}
@@ -166,26 +166,20 @@ export default function Page() {
               </div>
             ) : (
               <div className="auth-form">
+
+                {/* Full Name */}
                 <div>
-                  <label className="label">Email Address</label>
+                  <label className="label">Full Name</label>
                   <input
                     className="input-field"
-                    type="email"
-                    placeholder="you@example.com"
-                    value={signupEmail}
-                    onChange={(e) => setSignupEmail(e.target.value)}
+                    type="text"
+                    placeholder="Enter your full name"
+                    value={signupName}
+                    onChange={(e) => setSignupName(e.target.value)}
                   />
                 </div>
-                <div>
-                  <label className="label">Password</label>
-                  <input
-                    className="input-field"
-                    type="password"
-                    placeholder="Create a strong password"
-                    value={signupPassword}
-                    onChange={(e) => setSignupPassword(e.target.value)}
-                  />
-                </div>
+
+                {/* Mobile Number */}
                 <div>
                   <label className="label">Mobile Number</label>
                   <div className="phone-row">
@@ -200,7 +194,56 @@ export default function Page() {
                     />
                   </div>
                 </div>
-                <Button size="md" >Create Account</Button>
+
+                {/* Email */}
+                <div>
+                  <label className="label">Email Address</label>
+                  <input
+                    className="input-field"
+                    type="email"
+                    placeholder="you@example.com"
+                    value={signupEmail}
+                    onChange={(e) => setSignupEmail(e.target.value)}
+                  />
+                </div>
+
+                {/* Password */}
+                <div>
+                  <label className="label">Password</label>
+                  <input
+                    className="input-field"
+                    type="password"
+                    placeholder="Create a strong password"
+                    value={signupPassword}
+                    onChange={(e) => setSignupPassword(e.target.value)}
+                  />
+                </div>
+
+                {/* Confirm Password */}
+                <div>
+                  <label className="label">Confirm Password</label>
+                  <input
+                    className={`input-field ${
+                      signupConfirmPassword.length > 0
+                        ? signupPassword === signupConfirmPassword
+                          ? "input-success"
+                          : "input-error"
+                        : ""
+                    }`}
+                    type="password"
+                    placeholder="Re-enter your password"
+                    value={signupConfirmPassword}
+                    onChange={(e) => setSignupConfirmPassword(e.target.value)}
+                  />
+                  {signupConfirmPassword.length > 0 && signupPassword !== signupConfirmPassword && (
+                    <p className="error-msg">Passwords do not match</p>
+                  )}
+                  {signupConfirmPassword.length > 0 && signupPassword === signupConfirmPassword && (
+                    <p className="success-msg">Passwords match</p>
+                  )}
+                </div>
+
+                <Button size="md">Create Account</Button>
 
               </div>
             )}
