@@ -830,7 +830,7 @@ export default function TravelSlider() {
         .cgsv2-bottom {
           display: flex;
           align-items: center;
-          justify-content: space-between;
+          justify-content: center;
           padding: 18px 60px;
           background: rgba(255,255,255,.03);
           border-top: 1px solid rgba(255,255,255,.07);
@@ -840,17 +840,8 @@ export default function TravelSlider() {
         }
 
         /* ── Stats ── */
-        .cgsv2-stats { display: flex; align-items: center; gap: 32px; }
-        .cgsv2-stat  { display: flex; align-items: center; gap: 10px; }
-        .cgsv2-stat-icon {
-          width: 38px; height: 38px; border-radius: 10px;
-          background: rgba(255,255,255,.07);
-          border: 1px solid rgba(255,255,255,.09);
-          display: flex; align-items: center; justify-content: center;
-          font-size: 16px; flex-shrink: 0;
-        }
-        .cgsv2-stat-label { font-size: 9px; color: rgba(255,255,255,.35); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 1px; }
-        .cgsv2-stat-value { font-size: 14px; font-weight: 700; color: rgba(255,255,255,.88); }
+        
+       
 
         /* ── Nav ── */
         .cgsv2-nav { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
@@ -902,7 +893,7 @@ export default function TravelSlider() {
           .cgsv2-slide { height: 440px; }
           .cgsv2-slide-content { padding: 0 44px 42px; }
           .cgsv2-bottom { padding: 16px 44px; }
-          .cgsv2-stats { gap: 24px; }
+         
         }
 
         @media (max-width: 768px) {
@@ -912,10 +903,8 @@ export default function TravelSlider() {
           .cgsv2-title { font-size: clamp(36px, 9vw, 56px); letter-spacing: -1px; }
           .cgsv2-meta { display: none; }
           .cgsv2-bottom { padding: 14px 28px; flex-wrap: wrap; gap: 12px; }
-          .cgsv2-stats { gap: 18px; }
-          .cgsv2-stat-label { display: none; }
-          .cgsv2-stat-value { font-size: 12px; }
-          .cgsv2-stat-icon { width: 32px; height: 32px; font-size: 13px; border-radius: 8px; }
+         
+         
           .cgsv2-price { top: 14px; right: 14px; padding: 12px 16px; min-width: 120px; }
           .cgsv2-price-amount { font-size: 24px; }
           .cgsv2-arrow { width: 38px; height: 38px; font-size: 17px; }
@@ -936,13 +925,13 @@ export default function TravelSlider() {
           .cgsv2-price { display: none; }
           .cgsv2-counter-num { font-size: 16px; }
           .cgsv2-dot-active { width: 20px !important; }
-          .cgsv2-stats { gap: 10px; }
+         
         }
 
         @media (max-width: 360px) {
           .cgsv2-btns { flex-direction: column; gap: 8px; }
           .cgsv2-btn-book, .cgsv2-btn-details { width: 100%; text-align: center; }
-          .cgsv2-stats { display: none; }
+          
           .cgsv2-slide { height: 95vw; }
         }
       `}</style>
@@ -1014,30 +1003,7 @@ export default function TravelSlider() {
           {/* ══ BOTTOM BAR — Jio-style ══ */}
           <div className="cgsv2-bottom">
 
-            {/* Left: stats */}
-            <div className="cgsv2-stats">
-              <div className="cgsv2-stat">
-                <div className="cgsv2-stat-icon">🗺️</div>
-                <div>
-                  <div className="cgsv2-stat-label">Destinations</div>
-                  <div className="cgsv2-stat-value">500+ Tours</div>
-                </div>
-              </div>
-              <div className="cgsv2-stat">
-                <div className="cgsv2-stat-icon">👥</div>
-                <div>
-                  <div className="cgsv2-stat-label">Happy Travelers</div>
-                  <div className="cgsv2-stat-value">2L+ Guests</div>
-                </div>
-              </div>
-              <div className="cgsv2-stat">
-                <div className="cgsv2-stat-icon">🛡️</div>
-                <div>
-                  <div className="cgsv2-stat-label">Guarantee</div>
-                  <div className="cgsv2-stat-value">Safe Travel</div>
-                </div>
-              </div>
-            </div>
+           
 
             {/* Right: dots + counter + arrows */}
             <div className="cgsv2-nav">
@@ -1051,10 +1017,7 @@ export default function TravelSlider() {
                   />
                 ))}
               </div>
-              <div className="cgsv2-counter">
-                <span ref={counterRef} className="cgsv2-counter-num">01</span>
-                {' / '}{pad(slides.length)}
-              </div>
+              
               <button className="cgsv2-arrow" onClick={() => swiperRef.current?.slidePrev()} aria-label="Previous">‹</button>
               <button className="cgsv2-arrow" onClick={() => swiperRef.current?.slideNext()} aria-label="Next">›</button>
             </div>

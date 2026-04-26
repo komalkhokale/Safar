@@ -4,6 +4,8 @@ import App from "@/components/layout/App";
 import TravelSlider from "@/components/home/TravelSlider";
 import PartnerLogosSlider from '@/components/common/PartnerLogosSlider'
 import HotelSlider from "@/components/hotel/HotelSlider";
+import PromoSections from "@/components/promoadd/PromoSection";
+import PromoSection from "@/components/promoadd/PromoSection";
 
 export default function Home() {
   return (
@@ -14,6 +16,7 @@ export default function Home() {
       <WhyChooseUs />
       <App />
       <PartnerLogosSlider context="flights" />
+      <PromoSections />
     </>
   );
 }

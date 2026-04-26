@@ -59,8 +59,7 @@ const TABS = [
     { key: "cabs", label: "Cabs" },
 ];
 
-// ─── CARD ─────────────────────────
-// ─── CARD ─────────────────────────
+
 function OfferCard({ offer }: { offer: Offer }) {
     return (
         <div className="w-[280px] flex-shrink-0 bg-white rounded-xl border border-gray-200 hover:shadow-lg transition">
@@ -105,19 +104,21 @@ export default function DealsOffers() {
             </h2>
 
             {/* TABS */}
-            <div className="flex gap-2 mb-6">
+          <div className="flex gap-2 mb-6 overflow-x-auto md:overflow-visible no-scrollbar">
                 {TABS.map((tab) => (
-                    <button
-                        key={tab.key}
-                        onClick={() => setActive(tab.key as Category)}
-                        className={`px-6 py-3 rounded-full text-sm font-medium transition
-              ${active === tab.key
-                                ? "bg-blue-600 text-white"
-                                : "bg-gray-100 text-gray-600"
-                            }`}
-                    >
-                        {tab.label}
-                    </button>
+                   <button
+  key={tab.key}
+  onClick={() => setActive(tab.key as Category)}
+  className={`px-4 py-2 md:px-6 md:py-3 
+    rounded-full text-xs md:text-sm font-medium transition whitespace-nowrap
+    ${
+      active === tab.key
+        ? "bg-blue-600 text-white"
+        : "bg-gray-100 text-gray-600"
+    }`}
+>
+  {tab.label}
+</button>
                 ))}
             </div>
 

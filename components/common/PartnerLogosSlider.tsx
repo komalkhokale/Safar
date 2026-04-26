@@ -11,7 +11,7 @@ interface PartnerLogosSliderProps {
 
 export default function PartnerLogosSlider({
   context,
-  title = " All in one place",
+  title = "Trusted partners worldwide",
   speed = 30,
 }: PartnerLogosSliderProps) {
   const logos = partnerLogos[context];
@@ -22,8 +22,6 @@ export default function PartnerLogosSlider({
       {title && (
         <p className="text-xl font-semibold text-gray-800 mb-6">{title}</p>
       )}
-
-     
       <div
         className="relative w-full overflow-hidden"
         style={{
@@ -37,8 +35,6 @@ export default function PartnerLogosSlider({
           style={{
             animation: `marquee ${speed}s linear infinite`,
           }}
-          onMouseEnter={(e) => (e.currentTarget.style.animationPlayState = "paused")}
-          onMouseLeave={(e) => (e.currentTarget.style.animationPlayState = "running")}
         >
           {duplicated.map((logo, index) => (
             <div
