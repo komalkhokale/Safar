@@ -98,7 +98,7 @@ export const flightsData: FlightData[] = [
     onTimePercent: 91,
     badges: [{ label: "Best Value", variant: "best-value" }],
     showCompare: true,
-  },
+  }, 
   {
     id: "SG-301",
     airlineName: "SpiceJet",

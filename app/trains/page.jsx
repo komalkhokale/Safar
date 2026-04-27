@@ -587,9 +587,7 @@ export default function TrainsPage() {
                   <h1 className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[3rem]">
                     Book your train journey with Cognexia Safar
                   </h1>
-                  <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-100 sm:text-[0.95rem]">
-                    Search routes, pick classes, and confirm your next destination with a booking experience layered right on top of the journey.
-                  </p>
+                 
                 </div>
               </div>
 
@@ -786,128 +784,14 @@ export default function TrainsPage() {
               </div>
             </div>
 
-            <div className="mt-10 rounded-[30px] border border-slate-200/90 bg-white/96 px-5 py-6 shadow-[0_18px_48px_rgba(15,23,42,0.08)] sm:px-6">
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
-                        Train Offers
-                      </h2>
-                      <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-blue-700">
-                        Location Wise Deals
-                      </span>
-                    </div>
-                    <p className="mt-2 text-sm text-slate-600">
-                      Holiday offers, weekend train deals, and route-based discounts with real destination highlights.
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-3 self-start lg:self-auto">
-                    <button
-                      type="button"
-                      onClick={() => scrollOffers("prev")}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700"
-                      aria-label="Previous train offers"
-                    >
-                      <ChevronLeft className="h-5 w-5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => scrollOffers("next")}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700"
-                      aria-label="Next train offers"
-                    >
-                      <ChevronRight className="h-5 w-5" />
-                    </button>
-                  </div>
-                </div>
-
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {offerTabs.map((tab) => (
-                    <button
-                      key={tab}
-                      type="button"
-                      onClick={() => handleOfferTabChange(tab)}
-                      className={`rounded-full px-4 py-2 text-sm font-medium transition ${
-                        activeOfferTab === tab
-                          ? "bg-blue-600 text-white shadow-sm"
-                          : "bg-white text-slate-700 hover:bg-blue-50 hover:text-blue-700"
-                      }`}
-                    >
-                      {tab}
-                    </button>
-                  ))}
-                </div>
-
-                <div
-                  ref={offersScrollerRef}
-                  className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                >
-                  {filteredOffers.map((offer) => (
-                    <article
-                      key={offer.id}
-                      data-offer-card="true"
-                      className="flex min-w-[284px] flex-1 snap-start flex-col overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-[0_16px_40px_rgba(15,23,42,0.08)] sm:min-w-[320px] lg:min-w-[360px]"
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={offer.image}
-                        alt={offer.title}
-                        className="h-44 w-full object-cover"
-                      />
-                      <div className="flex flex-1 flex-col p-5">
-                        <div className="flex items-start justify-between gap-3">
-                          <div>
-                            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-600">
-                              {offer.category}
-                            </p>
-                            <h3 className="mt-2 text-xl font-semibold leading-tight text-slate-950">
-                              {offer.title}
-                            </h3>
-                          </div>
-                          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
-                          
-                          </span>
-                        </div>
-
-                        <p className="mt-3 text-sm leading-6 text-slate-600">
-                          {offer.description}
-                        </p>
-
-                        <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-slate-600">
-                          <span className="rounded-full bg-blue-50 px-3 py-1 font-medium text-blue-700">
-                            {offer.route}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5">
-                            <MapPin className="h-4 w-4 text-blue-600" />
-                            {offer.location}
-                          </span>
-                        </div>
-
-                        <button
-                          type="button"
-                          className="mt-6 inline-flex items-center justify-center rounded-full border border-blue-200 bg-blue-50 px-5 py-3 text-sm font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-100"
-                        >
-                          {offer.cta}
-                        </button>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-
-                {!filteredOffers.length ? (
-                  <p className="mt-4 text-sm text-slate-500">
-                    No offers available in this category right now.
-                  </p>
-                ) : null}
-            </div>
+           
 
               
           </div>
         </div>
       </section>
 
-
+                    
     </main>
   );
 }
