@@ -11,10 +11,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
+
     <html
       lang="en"
       className={`h-full antialiased`}
@@ -33,13 +34,12 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
+
       <body className="min-h-full flex flex-col">
         <Navbar />
-        <main className="pt-[100px]">  
-          {children}
-        </main>
+        <main className="pt-[100px]">{children}</main>
         <Footer />
-        </body>
+      </body>
     </html>
   );
 }

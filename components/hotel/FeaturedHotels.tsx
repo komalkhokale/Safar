@@ -22,3 +22,4 @@ export default function FeaturedHotels({ hotels }: FeaturedHotelsProps) {
         </section>
     );
 }
+

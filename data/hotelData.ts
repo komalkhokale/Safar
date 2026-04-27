@@ -37,7 +37,7 @@ export const POPULAR_DESTINATIONS: Destination[] = [
     id: "bratislava",
     name: "Bratislava",
     country: "Slovakia",
-    image: "https://images.unsplash.com/photo-1569085932073-f60abd95b26f?w=400&h=300&fit=crop",
+    image: "https://images.unsplash.com/photo-1620283110809-3ff3adfe057b?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     hotelCount: 340,
   },
   {

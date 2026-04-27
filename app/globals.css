@@ -11,6 +11,8 @@
     --body-font: 'Open Sans', sans-serif;
   }
 
+
+
 @layer components {
   .btn {
     @apply inline-flex items-center justify-center rounded-lg font-medium 
@@ -45,9 +47,11 @@ body{
   height: 100%;
   width: 100%;
   box-sizing: border-box;
+  max-width: 1400px !important;
   margin: 0;
   padding: 0;
   overflow-x: hidden; 
+  background-color: #e2e0e0;
 }
 .section-heading{
   font-family: var(--heading-font);
