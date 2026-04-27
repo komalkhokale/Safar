@@ -46,7 +46,6 @@ body{
   margin: 0;
   padding: 0;
   overflow-x: hidden; 
-  background-color: #f9f1f1 !important;
 }
 .auth-page {
   min-height: 100vh;
@@ -422,11 +421,11 @@ body{
           gap: 12px;
         }
         .fc-logo {
-          width: 42px;
-          height: 42px;
+          width: 150px;
+          height: 70px;
           border-radius: 8px;
           object-fit: contain;
-          border: 1px solid #eee;
+         
           background: #f9f9f9;
           flex-shrink: 0;
         }

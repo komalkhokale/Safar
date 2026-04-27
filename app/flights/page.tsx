@@ -6,11 +6,11 @@ import TripsterHero from '@/components/layout/TripsterHero';
 import Flightsearch from '@/components/flight/FlightSearch';
 import FlightCard from '@/components/flight/FlightCard';
 import { flightsData } from '@/data/FlightData';
-import FlightDestinations from '@/components/flight/FlightDestinations'
 
-// ── Step 1: Data array yethech define kara (ya nahi tar API madhun ya) ────────
-
-
+import ImportantInformation from "@/components/flight/FlightInformation";
+import PartnerLogosSlider from '@/components/common/PartnerLogosSlider'
+import PromoSections from '@/components/promoadd/PromoSection';
+import BentoGrid, { hotelItems, flightItems, trainItems } from "@/components/layout/Bento";
 
 export default function FlightsPage() {
   const [activeTab, setActiveTab] = useState('one-way');
@@ -33,8 +33,9 @@ export default function FlightsPage() {
           <Flightsearch />
         </div>
       </div>
+      <BentoGrid items={flightItems} className="max-w-[1400px] mx-auto px-4 mt-10" />
 
-    
+          <PromoSections type="Flight" />
       <div className="mt-24 flex flex-col gap-4 px-4 max-w-4xl mx-auto">
         {flightsData.map((flight) => (
           <FlightCard
@@ -47,9 +48,14 @@ export default function FlightsPage() {
         ))}
       </div>
 
-      <div className="mt-16" />
+    
+    
 
-      <FlightDestinations />
+      <div className="mt-16" />
+      
+      <ImportantInformation />
+
+           <PartnerLogosSlider context="flights" />
     </>
   );
 }

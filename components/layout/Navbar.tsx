@@ -507,8 +507,13 @@ export default function Navbar() {
                             </div>
                         ) : (
                             <button
+
+                                
+                                
+
                                 onClick={() => router.push("/auth")}
                                 className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-sm shadow-blue-200 transition-all"
+
                             >
                                 <User size={15} />
                                 <span>Login</span>

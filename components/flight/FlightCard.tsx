@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 
+
 interface Badge {
   label: string;
   variant: "best-value" | "cheapest" | "on-time" | "promo";
@@ -125,10 +126,10 @@ export default function FlightCard({
                 </div>
               )}
               <div>
-                <div className="fc-airline-name">{airlineName}</div>
-                <div className="fc-flight-num">
+                
+                {/* <div className="fc-flight-num">
                   {flightNumber}{aircraft ? ` · ${aircraft}` : ""}
-                </div>
+                </div> */}
               </div>
             </div>
 
@@ -193,9 +194,6 @@ export default function FlightCard({
                 {onTimePercent}% on time
               </div>
             )}
-
-           
-
           
             <div className="fc-price-row">
               <span className="fc-price">{symbol}{price}</span>
