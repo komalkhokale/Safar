@@ -1,0 +1,37 @@
+// app/trains/page.tsx
+// Clean server-component orchestrator for the trains landing page.
+// All interactivity lives inside client components.
+
+import TrainHero from "@/components/trains/TrainHero";
+import TrainSearchForm, { BookingTabsStrip } from "@/components/trains/TrainSearchForm";
+import TrainOffers from "@/components/trains/TrainOffers";
+
+export const metadata = {
+  title: "Book Train Tickets | CognexiaSafar",
+  description:
+    "Search, compare and book Indian train tickets. Real-time availability, fare options and seamless IRCTC integration.",
+};
+
+export default function TrainsPage() {
+  return (
+    <main className="bg-slate-50 pt-24 text-slate-950">
+      <section className="py-8 sm:py-10 lg:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Outer card */}
+          <div className="rounded-[34px] border border-slate-200 bg-white p-4 shadow-[0_24px_70px_rgba(15,23,42,0.1)] sm:p-6 lg:p-7">
+            {/* Top tabs */}
+            <BookingTabsStrip />
+
+            {/* Hero with search form floating over it */}
+            <TrainHero>
+              <TrainSearchForm />
+            </TrainHero>
+
+            {/* Offers carousel */}
+            <TrainOffers />
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

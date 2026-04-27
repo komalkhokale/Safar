@@ -47,7 +47,7 @@ export default function WhyChooseUs() {
   <div className="relative z-20 max-w-7xl mx-auto px-6 w-full flex justify-end">
     <div className="w-full lg:w-1/2 lg:pl-10">
 
-      <h2 className="text-4xl lg:text-5xl font-semibold text-gray-800">
+            <h2 className="text-4xl lg:text-5xl font-semibold text-gray-800 section-heading">
         Why <span className="text-blue-600">Choose Us</span>
       </h2>
       <p className="text-gray-500 mt-2 mb-6">

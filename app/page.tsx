@@ -9,6 +9,7 @@ import PromoSection from "@/components/promoadd/PromoSection";
 import Homeadvertise from "@/components/home/Homeadvertise";
 import BentoGrid, { hotelItems, flightItems, trainItems } from "@/components/layout/Bento";
 import ServicesSection from "@/components/home/ServicesSection";
+import HotelLoves from "@/components/home/HotelLoves";
 
 
 export default function Home() {
@@ -19,6 +20,7 @@ export default function Home() {
       <Homeadvertise />
       <HotelSlider />
       <ServicesSection />
+      <HotelLoves />
       <WhyChooseUs />
       <App />
     </>
