@@ -20,8 +20,9 @@ export default function Home() {
       <Homeadvertise />
       <HotelSlider />
       <ServicesSection />
-      <HotelLoves />
+      
       <WhyChooseUs />
+      <HotelLoves />
       <App />
     </>
   );
