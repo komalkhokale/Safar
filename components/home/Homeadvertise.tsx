@@ -9,7 +9,7 @@ function Homeadvertise() {
     src="/media/home/home-advertisements.jpg"
     alt="advertise"
     width={1920}
-    height={1080}
+    height={1080} 
     className="w-full h-auto"
   />
 </div>
