@@ -23,17 +23,25 @@ const FEATURES = [
 
 export default function WhyChooseUs() {
     return (
-        <section className="relative w-full min-h-[100vh] flex items-center overflow-hidden bg-gray-100">
+        <section
+  className="relative w-full min-h-[100vh] flex items-center overflow-hidden bg-gray-100"
+  style={{
+    backgroundImage: "url('/media/home/background-homes.jpg')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  }}
+>
   
   {/* LEFT — Image exactly half width */}
   <div
     className="absolute inset-y-0  w-1/2 bg-cover hidden lg:block"
-    style={{ backgroundImage: "url('/media/home/background-home.jpg')" }}
+    
   />
 
   {/* Optional fade edge */}
   <div className="absolute inset-y-0 left-1/2 w-20 -translate-x-full 
-                  bg-gradient-to-r from-transparent to-gray-100 hidden lg:block z-10" />
+                 hidden lg:block z-10" />
 
   {/* RIGHT — Content */}
   <div className="relative z-20 max-w-7xl mx-auto px-6 w-full flex justify-end">

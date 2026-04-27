@@ -1,8 +1,10 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import TripsterHero from '@/components/layout/TripsterHero';
+import Flightsearch from '@/components/flight/FlightSearch';
 
 const popularCities = [
   'Mumbai','Delhi','Bangalore','Pune','Hyderabad','Kolkata',
@@ -146,7 +148,9 @@ export default function HomePage() {
   )
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+  
+  <>
+   <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
 
       <div
         ref={searchRef}
@@ -222,5 +226,19 @@ export default function HomePage() {
 
       </div>
     </div>
+  
+          <div>
+
+            <div className="relative">
+                    <TripsterHero
+                      title="Travel by Cabs, travel smart"
+                      backgroundImage="./media/flights/flight-banner.jpg"
+                    />
+                   
+                  </div>
+          </div>
+
+  </>
+   
   )
 }
