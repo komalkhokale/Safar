@@ -7,8 +7,10 @@ export type Faq = {
     [module: string]: {
         [category: string]: FAQItem[];
     };
-}; 
-    
+
+};
+     
+
 export const FAQ_DATA: Faq = {
     Hotel: {
         "General Travel Enquiries": [
