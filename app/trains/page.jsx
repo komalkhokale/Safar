@@ -908,6 +908,6 @@ export default function TrainsPage() {
       </section>
 
 
-    </main>
+    </main>   
   );
 }
