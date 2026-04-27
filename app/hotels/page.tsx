@@ -7,6 +7,7 @@ import PopularDestinations from "@/components/hotel/PopularDestinations";
 import FeaturedHotels from "@/components/hotel/FeaturedHotels";
 import { POPULAR_DESTINATIONS, FEATURED_HOTELS } from "@/data/hotelData";
 import PartnerLogosSlider from "@/components/common/PartnerLogosSlider";
+import DealsOffers from "@/components/home/DealsOffers ";
 
 export const metadata = {
   title: "Hotels – Book your stay with Tripster",
@@ -43,8 +44,12 @@ export default function HotelsPage() {
         </div>
       </section>
 
+      <div className="mt-15">
+        <DealsOffers />
+      </div>
+
       {/* ── Page content ──────────────────────────────────── */}
-      <div className="max-w-6xl mx-auto px-4 pt-24 pb-12">
+      <div className="max-w-6xl mx-auto pb-12">
         <PopularDestinations destinations={POPULAR_DESTINATIONS} />
         <FeaturedHotels hotels={FEATURED_HOTELS} />
       </div>

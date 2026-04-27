@@ -345,11 +345,11 @@ function HotelDetail() {
     const nights = checkIn && checkOut ? calculateNights(checkIn, checkOut) : 5;
 
     return (
-        <div className="min-h-screen bg-[#f9f9f9]">
+        <div className="min-h-screen bg-[#f9f9f9] -mt-8">
 
             {/* Breadcrumb */}
             <div className="bg-white border-b border-gray-200 cursor-pointer">
-                <div className="max-w-6xl mx-auto px-4 py-3 flex items-center gap-2 text-sm text-gray-500">
+                <div className="max-w-6xl mx-auto px-4 py-4 flex items-center gap-2 text-sm text-gray-500">
                     <Link href="/hotels" className="hover:text-blue-600">Hotels</Link>
                     <span>›</span>
                     <Link href={`/hotels/search?destination=${hotel.location.city}&checkIn=${checkIn}&checkOut=${checkOut}&guests=${guests}`} className="hover:text-blue-600">
@@ -363,14 +363,14 @@ function HotelDetail() {
             <div className="max-w-6xl mx-auto px-4 py-6">
 
                 {/* Back */}
-                <div className="mb-4">
+                {/* <div className="mb-4">
                     <Link
                         href={`/hotels/search?destination=${hotel.location.city}&checkIn=${checkIn}&checkOut=${checkOut}&guests=${guests}`}
                         className="flex items-center gap-1 text-gray-500 hover:text-gray-800 text-sm"
                     >
                         ← Back to search
                     </Link>
-                </div>
+                </div> */}
 
                 {/* Gallery */}
                 <HotelGallery images={hotel.images} hotelName={hotel.name} />
@@ -522,7 +522,8 @@ function HotelDetail() {
 
                     {/* RIGHT */}
                     <aside>
-                        <div className="bg-white p-4 rounded-xl border sticky top-4">
+                        <div className="bg-white p-4 rounded-xl border border-zinc-300 sticky top-4">
+                            {/* <img src="" alt="" /> */}
                             <p className="text-3xl font-bold">${hotel.pricePerNight}</p>
 
                             <Link

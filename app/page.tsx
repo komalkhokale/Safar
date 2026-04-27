@@ -8,6 +8,7 @@ import PromoSections from "@/components/promoadd/PromoSection";
 import PromoSection from "@/components/promoadd/PromoSection";
 import Homeadvertise from "@/components/home/Homeadvertise";
 import BentoGrid, { hotelItems, flightItems, trainItems } from "@/components/layout/Bento";
+import ServicesSection from "@/components/home/ServicesSection";
 
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
       <DealsOffers />
       <Homeadvertise />
       <HotelSlider />
+      <ServicesSection />
       <WhyChooseUs />
       <App />
       <PromoSections type="Flight" />
