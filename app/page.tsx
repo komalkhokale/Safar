@@ -19,7 +19,6 @@ export default function Home() {
       <HotelSlider />
       <WhyChooseUs />
       <App />
-      <PromoSections type="Flight" />
     </>
   );
 }

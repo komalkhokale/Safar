@@ -41,7 +41,7 @@ export default function HomeSlider() {
     return (
         <div className="max-w-[1300px] mx-auto px-4 py-10">
 
-            <h2 className="text-2xl font-semibold mb-5">
+            <h2 className="section-heading text-2xl font-semibold mb-5">
                 Explore Unique Experiences
             </h2>
 

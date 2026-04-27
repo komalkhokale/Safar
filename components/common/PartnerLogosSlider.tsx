@@ -20,7 +20,7 @@ export default function PartnerLogosSlider({
   return (
     <section className="w-full py-10 text-center overflow-hidden">
       {title && (
-        <p className="text-xl font-semibold text-gray-800 mb-6">{title}</p>
+        <p className="section-heading text-xl font-semibold text-gray-800 mb-6">{title}</p>
       )}
       <div
         className="relative w-full overflow-hidden"

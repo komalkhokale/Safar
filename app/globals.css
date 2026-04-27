@@ -1,13 +1,15 @@
 @import "tailwindcss";
 
-:root {
-  --color-primary: #43a047;
-  --color-primary-dark: #2E7D32;
-  --color-primary-light: #4ade80;
-  --color-white:#ffffff;
-  --color-gray:#3a3a3a;
-  --color-black:#000000;
-}
+  :root {
+    --color-primary: #43a047;
+    --color-primary-dark: #2E7D32;
+    --color-primary-light: #4ade80;
+    --color-white:#ffffff;
+    --color-gray:#3a3a3a;
+    --color-black:#000000;
+    --heading-font: 'Alegreya SC', serif;
+    --body-font: 'Open Sans', sans-serif;
+  }
 
 @layer components {
   .btn {
@@ -46,6 +48,13 @@ body{
   margin: 0;
   padding: 0;
   overflow-x: hidden; 
+}
+.section-heading{
+  font-family: var(--heading-font);
+  font-size: 48px;
+  font-weight: 500;
+  color: #f18520 !important;
+  text-align: center;
 }
 .auth-page {
   min-height: 100vh;
