@@ -232,7 +232,7 @@ export const HOTELS: Hotel[] = [
   },
   {
     id: "hotel-zoo-copenhagen",
-    name: "Hotel ZOO Copenhagen",
+    name: "Hotel ZOO",
     stars: 4,
     tagline: "Urban oasis near Copenhagen's famous zoo",
     description:

@@ -34,7 +34,7 @@ export default function FlightsPage() {
         </div>
       </div>
 
-        <DealsOffers/>
+        <DealsOffers defaultCategory="flight"/>
          <PromoSections type="Flight" />
 
       <BentoGrid items={flightItems} className="max-w-[1400px] mx-auto px-4 mt-10" />

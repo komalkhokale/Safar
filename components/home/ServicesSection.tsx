@@ -222,10 +222,8 @@ export default function ServicesSection() {
         <section className="w-full bg-white py-12 px-4 md:px-10">
             {/* Heading */}
             <div className="mb-6">
-                <p className="text-xs uppercase tracking-widest text-gray-400 mb-1">
-                    Everything you need
-                </p>
-                <h2 className="text-3xl font-bold text-gray-900">
+                
+                <h2 className="section-heading text-3xl font-bold text-gray-900">
                     Our <span className="text-amber-500">Services</span>
                 </h2>
             </div>
