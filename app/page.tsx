@@ -21,7 +21,6 @@ export default function Home() {
       <ServicesSection />
       <WhyChooseUs />
       <App />
-      <PromoSections type="Flight" />
     </>
   );
 }

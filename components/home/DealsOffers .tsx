@@ -124,7 +124,7 @@ export default function DealsOffers() {
   return (
     <section className="w-full max-w-7xl mx-auto px-6 py-10">
       {/* Heading */}
-      <h2 className="text-xl font-semibold text-gray-900 mb-5">
+      <h2 className="section-heading text-xl font-semibold text-gray-900 mb-5 ">
         Deals & Offers
       </h2>
 

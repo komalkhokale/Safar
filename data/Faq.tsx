@@ -8,7 +8,7 @@ export type Faq = {
         [category: string]: FAQItem[];
     };
 
-};
+};   
      
 
 export const FAQ_DATA: Faq = {
