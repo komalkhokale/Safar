@@ -4,7 +4,7 @@
 
 import TrainHero from "@/components/trains/TrainHero";
 import TrainSearchForm, { BookingTabsStrip } from "@/components/trains/TrainSearchForm";
-import TrainOffers from "@/components/trains/TrainOffers";
+import DealsOffers from "@/components/home/DealsOffers ";
 
 export const metadata = {
   title: "Book Train Tickets | CognexiaSafar",
@@ -21,14 +21,15 @@ export default function TrainsPage() {
           <div className="rounded-[34px] border border-slate-200 bg-white p-4 shadow-[0_24px_70px_rgba(15,23,42,0.1)] sm:p-6 lg:p-7">
             {/* Top tabs */}
             <BookingTabsStrip />
-
+<div className="mt-15">
+       <DealsOffers defaultCategory="train" />
+      </div>
             {/* Hero with search form floating over it */}
             <TrainHero>
               <TrainSearchForm />
             </TrainHero>
 
-            {/* Offers carousel */}
-            <TrainOffers />
+          
           </div>
         </div>
       </section>
