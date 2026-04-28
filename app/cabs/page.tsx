@@ -4,6 +4,8 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import TripsterHero from '@/components/layout/TripsterHero';
+import DealsOffers from "@/components/home/DealsOffers ";
+import PromoSections from '@/components/promoadd/PromoSection';
 import Flightsearch from '@/components/flight/FlightSearch';
 
 const popularCities = [
@@ -235,7 +237,9 @@ export default function HomePage() {
                       backgroundImage="./media/flights/flight-banner.jpg"
                     />
                    
-                  </div>
+            </div>
+                  <DealsOffers defaultCategory="cabs"/>
+                   <PromoSections type="Cab" />
           </div>
 
   </>

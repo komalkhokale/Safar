@@ -45,7 +45,7 @@ export default function HotelsPage() {
       </section>
 
       <div className="mt-15">
-        <DealsOffers />
+       <DealsOffers defaultCategory="hotel" />
       </div>
 
       {/* ── Page content ──────────────────────────────────── */}

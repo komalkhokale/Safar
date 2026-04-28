@@ -29,7 +29,7 @@ export default function PopularDestinations({ destinations }: PopularDestination
 
     return (
         <section className="py-8">
-            <h2 className="text-xl font-bold text-gray-800 mb-4">Popular destinations</h2>
+            <h2 className="text-xl font-bold text-gray-800 mb-4 section-heading">Popular destinations</h2>
 
             <div className="grid grid-cols-4 grid-rows-2 gap-3 h-72">
                 {/* Large card - col 1, spans 2 rows */}
