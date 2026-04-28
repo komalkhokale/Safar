@@ -12,7 +12,7 @@ interface FlightRow {
 }
 
 const SwapIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#5CC8A0" strokeWidth="1.5">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#155dfc" strokeWidth="1.5">
     <path d="M3 6h10M10 3l3 3-3 3" />
     <path d="M13 10H3M6 7l-3 3 3 3" />
   </svg>
@@ -129,12 +129,12 @@ const FooterControls = () => (
   <>
     <SelectPill options={["1 Adult", "2 Adults", "3 Adults"]} />
     <SelectPill options={["Economy", "Business", "First"]} />
-    <SelectPill options={["6 Payment Types"]} />
+  
     <button
       style={{
         padding: "10px 28px",
         borderRadius: 8,
-        background: "#5CC8A0",
+        background: "#155dfc",
         border: "none",
         color: "#fff",
         fontSize: 15,
@@ -347,9 +347,9 @@ export default function FlightSearch() {
               borderRadius: 20,
               border:
                 activeTab === t.id
-                  ? "0.5px solid #5CC8A0"
+                  ? "0.5px solid #155dfc"
                   : "0.5px solid #d1d5db",
-              background: activeTab === t.id ? "#5CC8A0" : "transparent",
+              background: activeTab === t.id ? "#155dfc" : "transparent",
               fontSize: 14,
               fontWeight: activeTab === t.id ? 500 : 400,
               color: activeTab === t.id ? "#fff" : "#6b7280",

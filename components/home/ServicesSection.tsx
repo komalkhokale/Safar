@@ -223,9 +223,7 @@ export default function ServicesSection() {
             {/* Heading */}
             <div className="mb-6">
 
-                <p className="text-xs uppercase tracking-widest text-gray-400 mb-1 flex items-center justify-center">
-                    Everything you need
-                </p>
+               
                 <h2 className="text-3xl font-bold text-gray-900 section-heading">
 
                     Our <span className="text-amber-500">Services</span>
