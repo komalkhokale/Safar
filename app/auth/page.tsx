@@ -19,10 +19,10 @@ const slides = [
   {
     icon: (
       <svg viewBox="0 0 80 80" width="88" height="88" fill="none">
-        <rect x="10" y="20" width="60" height="45" rx="6" fill="#e8f5e9" stroke="#43a047" strokeWidth="2" />
-        <rect x="20" y="30" width="40" height="6" rx="3" fill="#43a047" opacity="0.5" />
-        <rect x="20" y="42" width="28" height="6" rx="3" fill="#43a047" opacity="0.3" />
-        <circle cx="60" cy="58" r="14" fill="#43a047" />
+        <rect x="10" y="20" width="60" height="45" rx="6" fill="#e3f2fd" stroke="#1e88e5" strokeWidth="2" />
+        <rect x="20" y="30" width="40" height="6" rx="3" fill="#1e88e5" opacity="0.5" />
+        <rect x="20" y="42" width="28" height="6" rx="3" fill="#1e88e5" opacity="0.3" />
+        <circle cx="60" cy="58" r="14" fill="#1e88e5" />
         <path d="M54 58l4 4 8-8" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
@@ -32,10 +32,10 @@ const slides = [
   {
     icon: (
       <svg viewBox="0 0 80 80" width="88" height="88" fill="none">
-        <circle cx="40" cy="36" r="20" fill="#e8f5e9" stroke="#43a047" strokeWidth="2" />
-        <path d="M30 36a10 10 0 0 1 20 0" stroke="#43a047" strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx="40" cy="36" r="4" fill="#43a047" />
-        <path d="M40 56v8M30 60l10-4 10 4" stroke="#43a047" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="40" cy="36" r="20" fill="#e3f2fd" stroke="#1e88e5" strokeWidth="2" />
+        <path d="M30 36a10 10 0 0 1 20 0" stroke="#1e88e5" strokeWidth="2.5" strokeLinecap="round" />
+        <circle cx="40" cy="36" r="4" fill="#1e88e5" />
+        <path d="M40 56v8M30 60l10-4 10 4" stroke="#1e88e5" strokeWidth="2" strokeLinecap="round" />
       </svg>
     ),
     title: "Best Prices",
@@ -44,10 +44,42 @@ const slides = [
   {
     icon: (
       <svg viewBox="0 0 80 80" width="88" height="88" fill="none">
-        <rect x="15" y="25" width="50" height="35" rx="6" fill="#e8f5e9" stroke="#43a047" strokeWidth="2" />
-        <path d="M28 42l8 8 16-16" stroke="#43a047" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="25" y="15" width="30" height="18" rx="4" fill="#fff" stroke="#43a047" strokeWidth="2" />
-        <circle cx="40" cy="24" r="4" fill="#43a047" />
+        <rect
+          x="15"
+          y="25"
+          width="50"
+          height="35"
+          rx="6"
+          fill="#EAF4FF"
+          stroke="#1976D2"
+          strokeWidth="2"
+        />
+
+        <path
+          d="M28 42l8 8 16-16"
+          stroke="#1976D2"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+
+        <rect
+          x="25"
+          y="15"
+          width="30"
+          height="18"
+          rx="4"
+          fill="#FFFFFF"
+          stroke="#1976D2"
+          strokeWidth="2"
+        />
+
+        <circle
+          cx="40"
+          cy="24"
+          r="4"
+          fill="#42A5F5"
+        />
       </svg>
     ),
     title: "Secure Payments",
@@ -91,7 +123,7 @@ function InputField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400
-                     focus:outline-none focus:border-green-500 focus:bg-white focus:ring-2 focus:ring-green-100 transition-all"
+                     focus:outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all"
         />
         {rightSlot && (
           <div className="absolute right-3">{rightSlot}</div>
@@ -187,7 +219,7 @@ export default function AuthPage() {
             {slides[slide].icon}
           </div>
           <div className="text-center">
-            <h3 className="text-xl font-bold text-green-700 mb-2">{slides[slide].title}</h3>
+            <h3 className="text-xl font-bold text-blue-700 mb-2">{slides[slide].title}</h3>
             <p className="text-sm text-slate-500 leading-relaxed max-w-[220px]">{slides[slide].desc}</p>
           </div>
           {/* Dots */}
@@ -196,11 +228,10 @@ export default function AuthPage() {
               <button
                 key={i}
                 onClick={() => setSlide(i)}
-                className={`rounded-full transition-all ${
-                  i === slide
-                    ? "w-6 h-2.5 bg-green-600"
-                    : "w-2.5 h-2.5 bg-green-200 hover:bg-green-300"
-                }`}
+                className={`rounded-full transition-all ${i === slide
+                    ? "w-6 h-2.5 bg-blue-600"
+                    : "w-2.5 h-2.5 bg-blue-200 hover:bg-blue-300"
+                  }`}
               />
             ))}
           </div>
@@ -221,11 +252,10 @@ export default function AuthPage() {
                   setLoginError("");
                   setSignupError("");
                 }}
-                className={`pb-3 px-1 mr-6 text-sm font-semibold capitalize transition-colors border-b-2 -mb-px ${
-                  activeTab === tab
-                    ? "border-green-600 text-green-700"
+                className={`pb-3 px-1 mr-6 text-sm font-semibold capitalize transition-colors border-b-2 -mb-px ${activeTab === tab
+                    ? "border-blue-600 text-blue-700"
                     : "border-transparent text-slate-400 hover:text-slate-600"
-                }`}
+                  }`}
               >
                 {tab === "login" ? "Login" : "Sign Up"}
               </button>
@@ -268,7 +298,7 @@ export default function AuthPage() {
               {/* Forgot password link */}
               {loginInput.length > 0 && !isPhone && (
                 <div className="text-right -mt-1">
-                  <button className="text-xs text-green-600 hover:underline font-medium">
+                  <button className="text-xs text-blue-600 hover:underline font-medium">
                     Forgot password?
                   </button>
                 </div>
@@ -290,16 +320,16 @@ export default function AuthPage() {
                         setLoginError("");
                       }}
                       className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm
-                                 focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100 transition-all tracking-widest font-mono"
+                                 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all tracking-widest font-mono"
                     />
                   </div>
                   <div className="flex items-center justify-between mt-0.5">
-                    <p className="text-xs text-green-600 flex items-center gap-1">
+                    <p className="text-xs text-blue-600 flex items-center gap-1">
                       <CheckCircle size={12} /> OTP sent to +91 {loginInput}
                     </p>
                     <button
                       onClick={() => setOtpSent(true)}
-                      className="text-xs text-slate-500 hover:text-green-600 flex items-center gap-1"
+                      className="text-xs text-slate-500 hover:text-blue-600 flex items-center gap-1"
                     >
                       <RefreshCw size={11} /> Resend
                     </button>
@@ -318,8 +348,8 @@ export default function AuthPage() {
               <button
                 onClick={handleLogin}
                 className="mt-auto w-full flex items-center justify-center gap-2 py-3.5 rounded-xl
-                           bg-green-600 hover:bg-green-700 active:scale-[0.98] text-white text-sm font-semibold
-                           shadow-sm shadow-green-200 transition-all"
+                           bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-sm font-semibold
+                           shadow-sm shadow-blue-200 transition-all"
               >
                 {isPhone ? (otpSent ? "Verify & Login" : "Send OTP") : "Login"}
                 <ArrowRight size={16} />
@@ -329,7 +359,7 @@ export default function AuthPage() {
                 Don't have an account?{" "}
                 <button
                   onClick={() => setActiveTab("signup")}
-                  className="text-green-600 font-medium hover:underline"
+                  className="text-blue-600 font-medium hover:underline"
                 >
                   Sign Up
                 </button>
@@ -389,20 +419,19 @@ export default function AuthPage() {
                     }}
                     className={`w-full pl-10 pr-4 py-3 bg-slate-50 border rounded-xl text-sm
                                 focus:outline-none focus:ring-2 transition-all
-                                ${
-                                  signupConfirmPassword.length > 0
-                                    ? signupPassword === signupConfirmPassword
-                                      ? "border-green-400 focus:border-green-500 focus:ring-green-100"
-                                      : "border-red-300 focus:border-red-400 focus:ring-red-100"
-                                    : "border-slate-200 focus:border-green-500 focus:ring-green-100"
-                                }`}
+                                ${signupConfirmPassword.length > 0
+                        ? signupPassword === signupConfirmPassword
+                          ? "border-blue-400 focus:border-blue-500 focus:ring-blue-100"
+                          : "border-red-300 focus:border-red-400 focus:ring-red-100"
+                        : "border-slate-200 focus:border-blue-500 focus:ring-blue-100"
+                      }`}
                   />
                 </div>
                 {signupConfirmPassword.length > 0 && signupPassword !== signupConfirmPassword && (
                   <p className="text-xs text-red-500">Passwords do not match</p>
                 )}
                 {signupConfirmPassword.length > 0 && signupPassword === signupConfirmPassword && (
-                  <p className="text-xs text-green-600">Passwords match ✓</p>
+                  <p className="text-xs text-blue-600">Passwords match ✓</p>
                 )}
               </div>
 
@@ -422,7 +451,7 @@ export default function AuthPage() {
                       value={signupPhone}
                       onChange={(e) => { setSignupPhone(e.target.value.replace(/\D/g, "")); setSignupError(""); }}
                       className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm
-                                 focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100 transition-all"
+                                 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
                     />
                   </div>
                 </div>
@@ -439,8 +468,8 @@ export default function AuthPage() {
               <button
                 onClick={handleSignup}
                 className="mt-auto w-full flex items-center justify-center gap-2 py-3.5 rounded-xl
-                           bg-green-600 hover:bg-green-700 active:scale-[0.98] text-white text-sm font-semibold
-                           shadow-sm shadow-green-200 transition-all"
+                           bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-sm font-semibold
+                           shadow-sm shadow-blue-200 transition-all"
               >
                 Create Account
                 <ArrowRight size={16} />
@@ -450,7 +479,7 @@ export default function AuthPage() {
                 Already have an account?{" "}
                 <button
                   onClick={() => setActiveTab("login")}
-                  className="text-green-600 font-medium hover:underline"
+                  className="text-blue-600 font-medium hover:underline"
                 >
                   Login
                 </button>

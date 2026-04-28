@@ -1,89 +1,295 @@
-// FlightCard.jsx — API-ready React Component
-import React from 'react'
+"use client";
 
-const mockFlight = {
-  route: { from: "New Delhi", to: "Bengaluru" },
-  date: "Tuesday, Apr 28",
-  duration: "2h 55m",
-  stops: "Non Stop",
-  airline: { name: "IndiGo", code: "6E 176", aircraft: "Airbus A321", fareType: "Economy > SAVER" },
-  departure: { time: "13:15", city: "New Delhi", airport: "Indira Gandhi International Airport", terminal: "Terminal 1" },
-  arrival: { time: "16:10", city: "Bengaluru", airport: "Bengaluru International Airport", terminal: "Terminal 1" },
-  baggage: { cabin: "7 Kgs (1 piece only) / Adult", checkin: "15 Kgs (1 piece only) / Adult" },
-  cancellation: { penalty: "USD 94.88", cancelBy: "28 Apr 13:15", routeCode: "DEL - BLR" },
+import React, { useState } from "react";
+
+// ─── Types ────────────────────────────────────────────────────────────────────
+
+interface BaggageInfo {
+  cabin: string;
+  checkIn: string;
 }
 
-export default function FlightCard({ flight = mockFlight }) {
-  const { route, date, duration, stops, airline, departure, arrival, baggage, cancellation } = flight
+interface CancellationSlot {
+  label: string;
+  penalty: string;
+  timeRange: string;
+  color: "green" | "yellow" | "red";
+}
+
+interface FlightFinalProps {
+  from?: string;
+  to?: string;
+  date?: string;
+  flightType?: string;
+  duration?: string;
+  airline?: string;
+  flightNumber?: string;
+  fareClass?: string;
+  departureTime?: string;
+  departureAirport?: string;
+  departureTerminal?: string;
+  arrivalTime?: string;
+  arrivalAirport?: string;
+  arrivalTerminal?: string;
+  baggage?: BaggageInfo;
+  cancellationSlots?: CancellationSlot[];
+  onAddBaggage?: () => void;
+  onViewPolicy?: () => void;
+  onViewFareRules?: () => void;
+}
+
+// ─── Sub-components ───────────────────────────────────────────────────────────
+
+const AkasaLogo = () => (
+  <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
+    <circle cx="20" cy="20" r="20" fill="#FF6B35" />
+    <path d="M10 28L20 10L30 28H24L20 20L16 28H10Z" fill="white" />
+  </svg>
+);
+
+const BaggageIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <rect x="6" y="7" width="12" height="14" rx="2" />
+    <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+    <line x1="12" y1="11" x2="12" y2="17" />
+    <line x1="9" y1="14" x2="15" y2="14" />
+  </svg>
+);
+
+const CheckinIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <rect x="5" y="2" width="14" height="20" rx="2" />
+    <line x1="9" y1="7" x2="15" y2="7" />
+    <line x1="9" y1="11" x2="15" y2="11" />
+    <line x1="9" y1="15" x2="13" y2="15" />
+  </svg>
+);
+
+const ExtrasBagIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" strokeWidth="2">
+    <circle cx="12" cy="12" r="10" />
+    <line x1="12" y1="8" x2="12" y2="16" />
+    <line x1="8" y1="12" x2="16" y2="12" />
+  </svg>
+);
+
+const colorMap = {
+  green: { bg: "bg-green-100", text: "text-green-700", dot: "bg-green-500", bar: "bg-green-500" },
+  yellow: { bg: "bg-amber-100", text: "text-amber-700", dot: "bg-amber-400", bar: "bg-amber-400" },
+  red: { bg: "bg-red-100", text: "text-red-700", dot: "bg-red-500", bar: "bg-red-500" },
+};
+
+// ─── Main Component ───────────────────────────────────────────────────────────
+
+const FlightFinal: React.FC<FlightFinalProps> = ({
+  from = "New Delhi",
+  to = "Bengaluru",
+  date = "Tuesday, Apr 28",
+  flightType = "Non Stop",
+  duration = "2h 50m",
+  airline = "Akasa Air",
+  flightNumber = "QP 1822",
+  fareClass = "Economy > SAVER",
+  departureTime = "16:40",
+  departureAirport = "New Delhi",
+  departureTerminal = "Indira Gandhi International Airport, Terminal T1",
+  arrivalTime = "19:30",
+  arrivalAirport = "Bengaluru",
+  arrivalTerminal = "Bengaluru International Airport, Terminal T1",
+  baggage = {
+    cabin: "7 Kgs (1 piece only) / Adult",
+    checkIn: "15 Kgs (1 piece only) / Adult",
+  },
+  cancellationSlots = [
+    { label: "Now", penalty: "USD 56.96", timeRange: "Now → 28 Apr 14:40", color: "green" },
+    { label: "28 Apr 14:40", penalty: "USD 93.05", timeRange: "28 Apr 14:40 → 16:40", color: "red" },
+  ],
+  onAddBaggage,
+  onViewPolicy,
+  onViewFareRules,
+}) => {
+  const [showPolicy, setShowPolicy] = useState(true);
+
   return (
-    <div className="p-4 max-w-2xl mx-auto flex flex-col gap-3">
-      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-        <div className="flex justify-between items-center px-4 py-3 border-b border-gray-100">
-          <h2 className="font-medium text-base">{route.from} → {route.to}</h2>
-          <span className="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded">CANCELLATION FEES APPLY</span>
-        </div>
-        <div className="flex justify-between items-center px-4 py-2 border-b border-gray-100">
-          <div className="flex items-center gap-2 text-sm text-gray-500">
-            <span>{date}</span>
-            <span className="bg-gray-100 text-gray-600 text-xs px-2 py-0.5 rounded-full">{stops} · {duration}</span>
-          </div>
-          <span className="text-xs text-blue-600 cursor-pointer">View Fare Rules</span>
-        </div>
-        <div className="flex items-center gap-3 px-4 py-2 border-b border-gray-100">
-          <div className="w-7 h-7 bg-blue-700 rounded flex items-center justify-center">
-            <span className="text-white text-xs font-medium">6E</span>
-          </div>
-          <div>
-            <p className="text-sm font-medium">{airline.name}</p>
-            <div className="flex gap-1 mt-0.5">
-              <Badge>{airline.code}</Badge>
-              <Badge>{airline.aircraft}</Badge>
-            </div>
-          </div>
-          <span className="ml-auto text-xs text-blue-600">{airline.fareType}</span>
-        </div>
-        <div className="px-4 py-4">
-          <TimelineStop time={departure.time} city={departure.city} airport={departure.airport} terminal={departure.terminal} duration={duration} showLine />
-          <TimelineStop time={arrival.time} city={arrival.city} airport={arrival.airport} terminal={arrival.terminal} />
-        </div>
-        <div className="flex gap-5 px-4 py-2 border-t border-gray-100 text-xs text-gray-500">
-          <span>🧳 Cabin: {baggage.cabin}</span>
-          <span>🔒 Check-In: {baggage.checkin}</span>
-        </div>
-      </div>
-      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-        <div className="flex justify-between items-center px-4 py-3 border-b border-gray-100">
-          <h3 className="text-sm font-medium">Cancellation & Date Change Policy</h3>
-          <span className="text-xs text-blue-600">View Policy</span>
-        </div>
-        <div className="px-4 py-3 text-sm flex justify-between">
-          <span className="text-gray-500">Cancellation Penalty</span>
-          <span className="font-medium">{cancellation.penalty}</span>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function Badge({ children }) {
-  return <span className="bg-gray-100 text-gray-600 text-xs px-2 py-0.5 rounded-full">{children}</span>
-}
-
-function TimelineStop({ time, city, airport, terminal, duration, showLine }) {
-  return (
-    <div className="grid grid-cols-[56px_1fr] gap-x-3 mb-2">
-      <span className="text-sm font-medium pt-1">{time}</span>
-      <div className="flex gap-3">
-        <div className="flex flex-col items-center">
-          <div className="w-2.5 h-2.5 rounded-full border-2 border-gray-400 mt-1 bg-white" />
-          {showLine && <div className="w-px flex-1 bg-gray-200 my-1" />}
-        </div>
+    <div
+      style={{ fontFamily: "'DM Sans', 'Segoe UI', sans-serif" }}
+      className="w-full max-w-2xl mb-5 rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white"
+    >
+      {/* ── Header ── */}
+      <div className="bg-slate-800 px-5 py-4 flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium">{city}</p>
-          <p className="text-xs text-gray-400">{airport}, {terminal}</p>
-          {duration && <p className="text-xs text-gray-400">{duration}</p>}
+          <h2 className="text-white text-lg font-semibold tracking-wide">
+            {from}{" "}
+            <span className="text-orange-400 mx-1">→</span>{" "}
+            {to}
+          </h2>
+          <p className="text-slate-400 text-xs mt-0.5">
+            {date} &nbsp;·&nbsp; {flightType} &nbsp;·&nbsp; {duration}
+          </p>
+        </div>
+        <div className="flex flex-col items-end gap-1.5">
+          <span className="text-[10px] font-bold tracking-widest bg-amber-500 text-white px-2 py-0.5 rounded-full uppercase">
+            Cancellation Fees Apply
+          </span>
+          <button
+            onClick={onViewFareRules}
+            className="text-xs text-sky-400 hover:underline"
+          >
+            View Fare Rules
+          </button>
         </div>
       </div>
+
+      {/* ── Airline Row ── */}
+      <div className="px-5 py-3 flex items-center justify-between border-b border-slate-100">
+        <div className="flex items-center gap-2">
+          <AkasaLogo />
+          <span className="text-sm font-semibold text-slate-700">{airline}</span>
+          <span className="text-xs text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">
+            {flightNumber}
+          </span>
+        </div>
+        <span className="text-xs font-medium text-orange-600 bg-orange-50 px-3 py-1 rounded-full border border-orange-200">
+          {fareClass}
+        </span>
+      </div>
+
+      {/* ── Route Timeline ── */}
+      <div className="px-5 py-4 flex gap-4 border-b border-slate-100">
+        {/* Timeline line */}
+        <div className="flex flex-col items-center pt-1">
+          <div className="w-3 h-3 rounded-full border-2 border-orange-500 bg-white" />
+          <div className="w-0.5 flex-1 bg-slate-200 my-1" />
+          <div className="w-3 h-3 rounded-full border-2 border-slate-400 bg-white" />
+        </div>
+
+        {/* Stops info */}
+        <div className="flex-1 flex flex-col gap-3">
+          {/* Departure */}
+          <div>
+            <div className="flex items-baseline gap-2">
+              <span className="text-xl font-bold text-slate-800">{departureTime}</span>
+              <span className="text-sm font-semibold text-slate-700">{departureAirport}</span>
+            </div>
+            <p className="text-xs text-slate-400 mt-0.5">{departureTerminal}</p>
+          </div>
+
+          {/* Duration badge */}
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] text-slate-400 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-full">
+              ⏱ {duration}
+            </span>
+          </div>
+
+          {/* Arrival */}
+          <div>
+            <div className="flex items-baseline gap-2">
+              <span className="text-xl font-bold text-slate-800">{arrivalTime}</span>
+              <span className="text-sm font-semibold text-slate-700">{arrivalAirport}</span>
+            </div>
+            <p className="text-xs text-slate-400 mt-0.5">{arrivalTerminal}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Baggage Info ── */}
+      <div className="px-5 py-3 flex flex-wrap gap-4 border-b border-slate-100 bg-slate-50">
+        <div className="flex items-center gap-1.5 text-xs text-slate-600">
+          <span className="text-orange-500">
+            <BaggageIcon />
+          </span>
+          <span>
+            <strong>Cabin Baggage:</strong> {baggage.cabin}
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5 text-xs text-slate-600">
+          <span className="text-slate-500">
+            <CheckinIcon />
+          </span>
+          <span>
+            <strong>Check-In Baggage:</strong> {baggage.checkIn}
+          </span>
+        </div>
+      </div>
+
+      {/* ── Excess Baggage Banner ── */}
+      <div className="px-5 py-2.5 flex items-center justify-between bg-orange-50 border-b border-orange-100">
+        <div className="flex items-center gap-2 text-xs text-orange-700">
+          <ExtrasBagIcon />
+          Got excess baggage? Don't stress, buy extra check-in baggage allowance at fab rates!
+        </div>
+        <button
+          onClick={onAddBaggage}
+          className="text-xs font-bold text-orange-600 hover:text-orange-800 whitespace-nowrap ml-2 uppercase tracking-wider"
+        >
+          Add Baggage
+        </button>
+      </div>
+
+      {/* ── Cancellation Policy ── */}
+      <div className="px-5 pt-4 pb-5">
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="text-sm font-bold text-slate-700">Cancellation &amp; Date Change Policy</h3>
+          <button
+            onClick={() => {
+              setShowPolicy((p) => !p);
+              onViewPolicy?.();
+            }}
+            className="text-xs text-sky-500 hover:underline"
+          >
+            {showPolicy ? "Hide Policy" : "View Policy"}
+          </button>
+        </div>
+
+        {showPolicy && (
+          <>
+            {/* Route tag */}
+            <div className="flex items-center gap-1.5 mb-3">
+              <AkasaLogo />
+              <span className="text-xs font-semibold text-slate-500 tracking-widest uppercase">
+                DEL – BLR
+              </span>
+            </div>
+
+            {/* Cancellation bar */}
+            <div className="mb-1.5">
+              <div className="text-[10px] text-slate-500 mb-1 font-medium uppercase tracking-widest">
+                Cancellation Penalty
+              </div>
+              <div className="flex h-2 rounded-full overflow-hidden gap-0.5">
+                {cancellationSlots.map((slot, i) => (
+                  <div
+                    key={i}
+                    className={`flex-1 ${colorMap[slot.color].bar}`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Slot labels */}
+            <div className="grid gap-2 mt-3">
+              {cancellationSlots.map((slot, i) => (
+                <div
+                  key={i}
+                  className={`flex items-center justify-between rounded-lg px-3 py-2 ${colorMap[slot.color].bg}`}
+                >
+                  <div className="flex items-center gap-2">
+                    <div className={`w-2 h-2 rounded-full ${colorMap[slot.color].dot}`} />
+                    <span className={`text-xs font-semibold ${colorMap[slot.color].text}`}>
+                      {slot.timeRange}
+                    </span>
+                  </div>
+                  <span className={`text-xs font-bold ${colorMap[slot.color].text}`}>
+                    {slot.penalty}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
     </div>
-  )
-}
+  );
+};
+
+export default FlightFinal;
