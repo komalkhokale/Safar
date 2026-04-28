@@ -7,6 +7,7 @@ import TripsterHero from '@/components/layout/TripsterHero';
 import DealsOffers from "@/components/home/DealsOffers ";
 import PromoSections from '@/components/promoadd/PromoSection';
 import Flightsearch from '@/components/flight/FlightSearch';
+import CabSearch from '@/components/cabs/CabSearch';
 
 const popularCities = [
   'Mumbai','Delhi','Bangalore','Pune','Hyderabad','Kolkata',
@@ -152,97 +153,26 @@ export default function HomePage() {
   return (
   
   <>
-   <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
 
-      <div
-        ref={searchRef}
-        className="bg-white p-4 rounded-full shadow-lg w-full max-w-4xl grid lg:grid-cols-5 gap-2"
-      >
-
-        {/* FROM / TO */}
-        <div className="relative col-span-2">
-          <button onClick={() => setActivePanel('from')} className="w-full text-left">
-            <div className="font-semibold">{form.from}</div>
-            <div className="text-sm text-gray-400">Pickup</div>
-          </button>
-
-          <button onClick={() => setActivePanel('to')} className="w-full text-left mt-2">
-            <div className="font-semibold">{form.to}</div>
-            <div className="text-sm text-gray-400">Destination</div>
-          </button>
-
-          <button onClick={swap} className="absolute right-2 top-1/2 -translate-y-1/2">
-            <SwapIcon />
-          </button>
-
-          {activePanel === 'from' && (
-            <HomeLocationPanel
-              label="From"
-              query={query.from}
-              options={fromOptions}
-              onQueryChange={(v) => setQuery(q => ({ ...q, from: v }))}
-              onSelect={(v) => select('from', v)}
-            />
-          )}
-
-          {activePanel === 'to' && (
-            <HomeLocationPanel
-              label="To"
-              query={query.to}
-              options={toOptions}
-              onQueryChange={(v) => setQuery(q => ({ ...q, to: v }))}
-              onSelect={(v) => select('to', v)}
-            />
-          )}
-        </div>
-
-        {/* DATE */}
-        <div>
-          <div className="text-xs font-bold">Date</div>
-          <input
-            type="date"
-            value={form.date}
-            onChange={(e) => update('date', e.target.value)}
-            className="w-full"
-          />
-        </div>
-
-        {/* TIME */}
-        <div>
-          <div className="text-xs font-bold">Time</div>
-          <input
-            type="time"
-            value={form.time}
-            onChange={(e) => update('time', e.target.value)}
-            className="w-full"
-          />
-        </div>
-
-        {/* SEARCH */}
-        <button
-          onClick={search}
-          className="bg-blue-600 text-white rounded-full flex items-center justify-center"
-        >
-          <SearchArrowIcon />
-        </button>
-
-      </div>
-    </div>
   
           <div>
 
-            <div className="relative">
+             <div className="relative">
                     <TripsterHero
-                      title="Travel by Cabs, travel smart"
-                      backgroundImage="./media/flights/flight-banner.jpg"
+                      title="Travel by train, travel smart"
+                      backgroundImage="./media/cabs/cabs-banner.jpg"
                     />
-                   
-            </div>
+                    <div className="w-full max-w-4xl mx-auto px-4 -mt-16 relative z-10">
+                      <CabSearch />
+                    </div>
+                  </div>
+
+
                   <DealsOffers defaultCategory="cabs"/>
                    <PromoSections type="Cab" />
           </div>
 
   </>
-   
+      
   )
 }

@@ -60,9 +60,7 @@ export default function HotelLoves() {
 
             {/* Heading */}
             <div className="text-center mb-12">
-                <p className="text-sm uppercase tracking-widest text-gray-400 ">
-                    Loved by Guests
-                </p>
+               
                 <h2 className="text-4xl font-bold section-heading">
                     Hotels <span className="text-amber-500">Loved by Guests</span>
                 </h2>

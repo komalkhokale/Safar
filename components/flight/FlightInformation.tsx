@@ -121,7 +121,7 @@ export default function FlightInformation({
           border-radius: 12px;
           padding: 20px 24px 8px;
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-          max-width: 780px;
+          max-width: 700px;
         }
 
         .ii-heading {

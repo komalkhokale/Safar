@@ -1,4 +1,6 @@
+// FlightSearch component — full updated code
 "use client";
+import { useRouter } from "next/navigation"; // ← a
 
 import { useState } from "react";
 
@@ -12,7 +14,7 @@ interface FlightRow {
 }
 
 const SwapIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#5CC8A0" strokeWidth="1.5">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#155dfc" strokeWidth="1.5">
     <path d="M3 6h10M10 3l3 3-3 3" />
     <path d="M13 10H3M6 7l-3 3 3 3" />
   </svg>
@@ -36,6 +38,54 @@ const MinusCircleIcon = () => (
     <circle cx="8" cy="8" r="6" />
     <path d="M5 8h6" />
   </svg>
+);
+
+// ─── Reusable FieldBox with actual input ─────────────────────────────────────
+const FieldBox = ({
+  label,
+  value,
+  onChange,
+  placeholder,
+  focused,
+}: {
+  label?: string;
+  value?: string;
+  onChange?: (v: string) => void;
+  placeholder?: string;
+  focused?: boolean;
+}) => (
+  <div
+    style={{
+      border: focused ? "1.5px solid #5CC8A0" : "0.5px solid #d1d5db",
+      borderRadius: 8,
+      padding: "10px 14px",
+      minHeight: 56,
+      background: "#fff",
+      cursor: "text",
+      transition: "border-color 0.15s",
+    }}
+    onClick={(e) => (e.currentTarget.querySelector("input") as HTMLInputElement)?.focus()}
+  >
+    {label && (
+      <div style={{ fontSize: 11, color: "#9ca3af", marginBottom: 2 }}>{label}</div>
+    )}
+    <input
+      type="text"
+      value={value ?? ""}
+      onChange={(e) => onChange?.(e.target.value)}
+      placeholder={placeholder ?? label ?? ""}
+      style={{
+        width: "100%",
+        border: "none",
+        outline: "none",
+        background: "transparent",
+        fontSize: 15,
+        fontWeight: value ? 500 : 400,
+        color: value ? "#111827" : "#9ca3af",
+        padding: 0,
+      }}
+    />
+  </div>
 );
 
 const SelectPill = ({
@@ -70,40 +120,6 @@ const SelectPill = ({
   </div>
 );
 
-const FieldBox = ({
-  label,
-  value,
-  focused,
-}: {
-  label?: string;
-  value?: string;
-  focused?: boolean;
-}) => (
-  <div
-    style={{
-      border: focused ? "1.5px solid #5CC8A0" : "0.5px solid #d1d5db",
-      borderRadius: 8,
-      padding: "10px 14px",
-      minHeight: 56,
-      cursor: "pointer",
-      background: "#fff",
-    }}
-  >
-    {label && (
-      <div style={{ fontSize: 11, color: "#9ca3af", marginBottom: 2 }}>{label}</div>
-    )}
-    <div
-      style={{
-        fontSize: value ? 15 : 14,
-        fontWeight: value ? 500 : 400,
-        color: value ? "#111827" : "#9ca3af",
-      }}
-    >
-      {value ?? (label ?? "Select")}
-    </div>
-  </div>
-);
-
 const swapBtnStyle: React.CSSProperties = {
   width: 32,
   height: 32,
@@ -115,6 +131,7 @@ const swapBtnStyle: React.CSSProperties = {
   justifyContent: "center",
   cursor: "pointer",
   justifySelf: "center",
+  flexShrink: 0,
 };
 
 const footerStyle: React.CSSProperties = {
@@ -129,12 +146,11 @@ const FooterControls = () => (
   <>
     <SelectPill options={["1 Adult", "2 Adults", "3 Adults"]} />
     <SelectPill options={["Economy", "Business", "First"]} />
-    <SelectPill options={["6 Payment Types"]} />
     <button
       style={{
         padding: "10px 28px",
         borderRadius: 8,
-        background: "#5CC8A0",
+        background: "#155dfc",
         border: "none",
         color: "#fff",
         fontSize: 15,
@@ -147,10 +163,11 @@ const FooterControls = () => (
   </>
 );
 
-// ─── One-way ─────────────────────────────────────────────────────────────────
+// ─── One-way ──────────────────────────────────────────────────────────────────
 const OneWayPane = () => {
   const [from, setFrom] = useState("Mumbai (BOM)");
   const [to, setTo] = useState("Riyadh (RUH)");
+  const [depart, setDepart] = useState("");
 
   const handleSwap = () => {
     setFrom(to);
@@ -162,19 +179,18 @@ const OneWayPane = () => {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "1fr 36px 1fr 1fr 36px",
+          gridTemplateColumns: "1fr 36px 1fr 1fr",
           alignItems: "center",
           gap: 8,
           marginBottom: 8,
         }}
       >
-        <FieldBox label="From" value={from} />
+        <FieldBox label="From" value={from} onChange={setFrom} />
         <button style={swapBtnStyle} onClick={handleSwap}>
           <SwapIcon />
         </button>
-        <FieldBox label="To" value={to} />
-        <FieldBox label="Depart" value="Thu, 23 Apr 2026" />
-        <div />
+        <FieldBox label="To" value={to} onChange={setTo} />
+        <FieldBox label="Depart" value={depart} onChange={setDepart} placeholder="DD MMM YYYY" />
       </div>
       <div style={footerStyle}>
         <div style={{ flex: 1 }} />
@@ -188,6 +204,8 @@ const OneWayPane = () => {
 const RoundTripPane = () => {
   const [from, setFrom] = useState("Mumbai (BOM)");
   const [to, setTo] = useState("Riyadh (RUH)");
+  const [depart, setDepart] = useState("");
+  const [ret, setRet] = useState("");
 
   const handleSwap = () => {
     setFrom(to);
@@ -205,16 +223,15 @@ const RoundTripPane = () => {
           marginBottom: 8,
         }}
       >
-        <FieldBox label="From" value={from} />
+        <FieldBox label="From" value={from} onChange={setFrom} />
         <button style={swapBtnStyle} onClick={handleSwap}>
           <SwapIcon />
         </button>
-        <FieldBox label="To" value={to} />
-        <FieldBox label="Depart" value="Thu, 23 Apr 2026" />
-        <FieldBox label="Return" />
+        <FieldBox label="To" value={to} onChange={setTo} />
+        <FieldBox label="Depart" value={depart} onChange={setDepart} placeholder="DD MMM YYYY" />
+        <FieldBox label="Return" value={ret} onChange={setRet} placeholder="DD MMM YYYY" />
       </div>
       <div style={{ ...footerStyle, marginTop: 8 }}>
-        
         <div style={{ flex: 1 }} />
         <FooterControls />
       </div>
@@ -222,8 +239,9 @@ const RoundTripPane = () => {
   );
 };
 
-
+// ─── Multi-city ───────────────────────────────────────────────────────────────
 let nextId = 4;
+
 const MultiCityPane = () => {
   const [rows, setRows] = useState<FlightRow[]>([
     { id: 1, from: "Mumbai (BOM)", to: "Riyadh (RUH)", depart: "Thu, 23 Apr 2026" },
@@ -231,23 +249,23 @@ const MultiCityPane = () => {
     { id: 3, from: "", to: "", depart: "" },
   ]);
 
+  const updateRow = (id: number, field: keyof FlightRow, value: string) =>
+    setRows((r) => r.map((row) => (row.id === id ? { ...row, [field]: value } : row)));
+
   const addRow = () =>
     setRows((r) => [...r, { id: nextId++, from: "", to: "", depart: "" }]);
 
   const removeRow = (id: number) =>
     setRows((r) => (r.length > 1 ? r.filter((x) => x.id !== id) : r));
- 
-  const swapRow = (id: number) => {
+
+  const swapRow = (id: number) =>
     setRows((r) =>
-      r.map((row) =>
-        row.id === id ? { ...row, from: row.to, to: row.from } : row
-      )
+      r.map((row) => (row.id === id ? { ...row, from: row.to, to: row.from } : row))
     );
-  };
 
   return (
     <div>
-      {rows.map((row, i) => (
+      {rows.map((row) => (
         <div
           key={row.id}
           style={{
@@ -258,7 +276,11 @@ const MultiCityPane = () => {
             marginBottom: 8,
           }}
         >
-          <FieldBox label="From" value={row.from || undefined} />
+          <FieldBox
+            label="From"
+            value={row.from}
+            onChange={(v) => updateRow(row.id, "from", v)}
+          />
           <button
             style={{ ...swapBtnStyle, opacity: row.from || row.to ? 1 : 0.3 }}
             onClick={() => swapRow(row.id)}
@@ -267,10 +289,15 @@ const MultiCityPane = () => {
           </button>
           <FieldBox
             label="To"
-            value={row.to || undefined}
-            focused={i === 1 && !row.to}
+            value={row.to}
+            onChange={(v) => updateRow(row.id, "to", v)}
           />
-          <FieldBox label="Depart" value={row.depart || undefined} />
+          <FieldBox
+            label="Depart"
+            value={row.depart}
+            onChange={(v) => updateRow(row.id, "depart", v)}
+            placeholder="DD MMM YYYY"
+          />
           <button
             onClick={() => removeRow(row.id)}
             style={{
@@ -334,9 +361,9 @@ export default function FlightSearch() {
         borderRadius: 12,
         border: "0.5px solid #e5e7eb",
         fontFamily: "sans-serif",
+        boxShadow: "0 4px 24px 0 rgba(0,0,0,0.08)",
       }}
     >
-      {/* Tabs */}
       <div style={{ display: "flex", gap: 6, marginBottom: 16 }}>
         {tabs.map((t) => (
           <button
@@ -345,11 +372,8 @@ export default function FlightSearch() {
             style={{
               padding: "7px 18px",
               borderRadius: 20,
-              border:
-                activeTab === t.id
-                  ? "0.5px solid #5CC8A0"
-                  : "0.5px solid #d1d5db",
-              background: activeTab === t.id ? "#5CC8A0" : "transparent",
+              border: activeTab === t.id ? "0.5px solid #155dfc" : "0.5px solid #d1d5db",
+              background: activeTab === t.id ? "#155dfc" : "transparent",
               fontSize: 14,
               fontWeight: activeTab === t.id ? 500 : 400,
               color: activeTab === t.id ? "#fff" : "#6b7280",
@@ -361,7 +385,6 @@ export default function FlightSearch() {
         ))}
       </div>
 
-      {/* Panes */}
       {activeTab === "one-way" && <OneWayPane />}
       {activeTab === "round-trip" && <RoundTripPane />}
       {activeTab === "multi-city" && <MultiCityPane />}
