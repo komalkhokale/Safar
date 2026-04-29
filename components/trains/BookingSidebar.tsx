@@ -145,41 +145,7 @@ export default function BookingSidebar({
                 </div>
             </div>
 
-            {/* Login upsell */}
-            <div className="rounded-2xl bg-[#FFF4DE] p-5">
-                <div className="flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-blue-600" />
-                    <h3 className="text-[1.15rem] font-semibold text-blue-700">Sign up or Login</h3>
-                </div>
-                <ul className="mt-4 space-y-3 text-sm text-slate-700">
-                    <li className="flex gap-2">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-slate-700" />
-                        Get Travellers List and save time
-                    </li>
-                    <li className="flex gap-2">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-slate-700" />
-                        Manage booking in MyTrips
-                    </li>
-                    <li className="flex gap-2">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-slate-700" />
-                        Book faster with all other details saved
-                    </li>
-                </ul>
-            </div>
-
-            {/* Boarding station info */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                <div className="flex items-center gap-3">
-                    <UserRound className="h-10 w-10 rounded-2xl bg-blue-50 p-2 text-blue-600" />
-                    <div>
-                        <p className="text-sm text-slate-500">Boarding station</p>
-                        <p className="text-base font-semibold text-slate-950">{boardingStation}</p>
-                    </div>
-                </div>
-                <p className="mt-4 text-sm text-slate-600">
-                    {selectedFare.classCode} | {selectedFare.status} | {selectedFare.quota}
-                </p>
-            </div>
+           
         </aside>
     );
 }

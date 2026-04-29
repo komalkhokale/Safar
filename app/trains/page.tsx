@@ -3,7 +3,7 @@
 import TrainHero from "@/components/trains/TrainHero";
 import TrainSearchForm, { BookingTabsStrip } from "@/components/trains/TrainSearchForm";
 
-
+import PromoSections from "@/components/promoadd/PromoSection"
 import TripsterHero from '@/components/layout/TripsterHero';
 
 import DealsOffers from "@/components/home/DealsOffers ";
@@ -14,7 +14,7 @@ export const metadata = {
   description:
     "Search, compare and book Indian train tickets. Real-time availability, fare options and seamless IRCTC integration.",
 };
- 
+  
 export default function TrainsPage() {
   return (
     <>
@@ -29,6 +29,7 @@ export default function TrainsPage() {
                 
           </div>
           <DealsOffers defaultCategory="train" />
+           <PromoSections type="Train" />
    
     </>
      

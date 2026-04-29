@@ -13,7 +13,7 @@ export default function TripsterHero({
 }: TripsterHeroProps) {
   return (
     <div
-      className="tripster-hero"
+      className="tripster-hero " 
       style={{ backgroundImage: `linear-gradient(rgba(0,0,0,0.38), rgba(0,0,0,0.42)), url(${backgroundImage})` }}
     >
       <h1 className="tripster-hero__title">{title}</h1>

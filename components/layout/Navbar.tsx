@@ -128,7 +128,7 @@ export default function Navbar() {
                         {tabs.map(({ id, label, href, Icon }) => {
                             const isActive = mounted && activeTab === id;
 
-                            return (
+                            return (        
                                 <button
                                     key={id}
                                     onClick={() => router.push(href)}
