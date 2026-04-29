@@ -14,7 +14,7 @@ export const metadata = {
   description:
     "Search, compare and book Indian train tickets. Real-time availability, fare options and seamless IRCTC integration.",
 };
-
+ 
 export default function TrainsPage() {
   return (
     <>
