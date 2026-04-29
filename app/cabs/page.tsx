@@ -159,7 +159,7 @@ export default function HomePage() {
 
              <div className="relative">
                     <TripsterHero
-                      title="Travel by train, travel smart"
+                      title="Travel by cab, travel smart"
                       backgroundImage="./media/cabs/cabs-banner.jpg"
                     />
                     <div className="w-full max-w-4xl mx-auto px-4 -mt-16 relative z-10">

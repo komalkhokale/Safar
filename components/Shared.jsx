@@ -637,45 +637,7 @@ export function BenefitsBar({ routeSummary }) {
 
   return (
     <>
-      <div className="overflow-hidden rounded-[30px] border border-[#dbeaf6] bg-[linear-gradient(180deg,#ffffff_0%,#f5fbff_100%)] text-[#12344a] shadow-[0_18px_50px_rgba(21,89,143,0.08)]">
-        <div className="flex items-start justify-between gap-3 px-5 pb-1 pt-5 sm:px-6">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#1486d9]">Ride Confidence</p>
-          <button
-            type="button"
-            onClick={() => setShowModal(true)}
-            className="text-[#1486d9] transition hover:text-[#0f6daf]"
-            aria-label="Show ride confidence details"
-          >
-            <InfoIcon />
-          </button>
-        </div>
-
-        <div className="grid gap-3 px-4 pb-4 sm:grid-cols-3 sm:px-5 sm:pb-5">
-          {benefitItems.map((item, index) => {
-            const isActive = activeMessage === index
-
-            return (
-              <button
-                key={item.key}
-                type="button"
-                onClick={() => handleBenefitClick(index)}
-                className={`flex min-h-[108px] flex-col items-center justify-center rounded-[24px] border px-4 py-4 text-center transition ${
-                  isActive
-                    ? 'border-[#9bd5fb] bg-[#e8f5ff] shadow-[0_10px_24px_rgba(31,143,245,0.08)]'
-                    : 'border-transparent bg-transparent hover:border-[#d7eaf8] hover:bg-[#f7fbff]'
-                }`}
-              >
-                <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#5fc6ff] text-[#1b9df0]">
-                  <BenefitIcon benefitKey={item.key} />
-                </div>
-                <p className="mt-3 text-[13px] font-bold leading-5 text-[#12344a] sm:text-[14px]">
-                  {item.shortTitle}
-                </p>
-              </button>
-            )
-          })}
-        </div>
-      </div>
+      
 
       <p className="mt-3 px-1 text-[14px] font-medium text-[#486783]">{routeSummary}</p>
 

@@ -27,7 +27,6 @@ const DEFAULT_FILTERS: SearchFilters = {
 function SearchResults() {
   const searchParams = useSearchParams();
   const router = useRouter();
-
   const destination = searchParams.get("destination") || "";
   const checkIn = searchParams.get("checkIn") || "";
   const checkOut = searchParams.get("checkOut") || "";

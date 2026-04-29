@@ -1,10 +1,10 @@
 'use client'
 
 import { useState } from "react";
-import { useRouter } from "next/navigation"; 
+import { useRouter } from "next/navigation";
 
 export default function CabSearch() {
-  const router = useRouter()  
+  const router = useRouter();
 
   const [pickup, setPickup] = useState("");
   const [drop, setDrop] = useState("");
@@ -12,31 +12,22 @@ export default function CabSearch() {
   const [time, setTime] = useState("");
 
   const handleSearch = () => {
-    // Validation (1st code मधूनच घेतलं)
     if (!pickup || !drop) return;
     if (pickup === drop) {
       alert("Pickup & destination same nahi chalnar");
       return;
     }
 
-    // URLSearchParams बनवा
-    const params = new URLSearchParams({
-      from: pickup,
-      to: drop,
-      date,
-      time,
-    });
-
-    // Redirect
+    const params = new URLSearchParams({ from: pickup, to: drop, date, time });
     router.push(`/search?${params.toString()}`);
   };
 
   return (
     <div className="bg-white rounded-2xl border border-gray-200 px-6 py-5">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+      <div className="flex items-end gap-3">
 
         {/* Pickup */}
-        <div>
+        <div className="flex-1">
           <label className="block text-[11px] font-medium text-gray-500 uppercase tracking-wider mb-1.5">
             Pickup
           </label>
@@ -53,7 +44,7 @@ export default function CabSearch() {
         </div>
 
         {/* Drop */}
-        <div>
+        <div className="flex-1">
           <label className="block text-[11px] font-medium text-gray-500 uppercase tracking-wider mb-1.5">
             Drop
           </label>
@@ -70,7 +61,7 @@ export default function CabSearch() {
         </div>
 
         {/* Date */}
-        <div>
+        <div className="w-40">
           <label className="block text-[11px] font-medium text-gray-500 uppercase tracking-wider mb-1.5">
             Date
           </label>
@@ -83,7 +74,7 @@ export default function CabSearch() {
         </div>
 
         {/* Time */}
-        <div>
+        <div className="w-32">
           <label className="block text-[11px] font-medium text-gray-500 uppercase tracking-wider mb-1.5">
             Time
           </label>
@@ -95,15 +86,16 @@ export default function CabSearch() {
           />
         </div>
 
-        {/* Button */}
-        <div className="md:col-span-4 lg:col-span-1">
+        {/* Search Button */}
+        <div className="shrink-0">
           <button
             onClick={handleSearch}
-            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium py-2 px-5 rounded-lg transition-colors"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium py-2 px-6 rounded-lg transition-colors whitespace-nowrap"
           >
             Search Cabs
           </button>
         </div>
+
       </div>
     </div>
   );

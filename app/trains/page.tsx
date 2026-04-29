@@ -3,7 +3,7 @@
 import TrainHero from "@/components/trains/TrainHero";
 import TrainSearchForm, { BookingTabsStrip } from "@/components/trains/TrainSearchForm";
 
-
+import PromoSections from "@/components/promoadd/PromoSection"
 import TripsterHero from '@/components/layout/TripsterHero';
 
 import DealsOffers from "@/components/home/DealsOffers ";
@@ -29,6 +29,7 @@ export default function TrainsPage() {
                 
           </div>
           <DealsOffers defaultCategory="train" />
+           <PromoSections type="Train" />
    
     </>
      
