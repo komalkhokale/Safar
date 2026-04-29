@@ -186,7 +186,7 @@ export default function TrainSearchForm() {
         travellers: "1 Adult",
         payment: "UPI",
         flexible: true,
-    });
+    }); 
 
     const selectedClass =
         TRAIN_CLASSES.find((item) => item.code === formData.trainClass) ?? TRAIN_CLASSES[0];
