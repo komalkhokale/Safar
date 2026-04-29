@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { MapPin } from "lucide-react";
-import { useEffect, useState } from "react";
+import { MapPin, ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Category = "all" | "flight" | "hotel" | "train" | "cabs";
@@ -42,7 +42,7 @@ const OFFERS: Offer[] = [
   { id: 10, category: "cabs", tag: "FIRST RIDE", title: "First Ride Savings", description: "Get extra savings on your first cab booking with partner banks.", route: "Airport Pickup", location: "All Cities", cta: "Book Cab", image: "/media/home/offer/cab1.jpg", bank: "HDFC Bank", bankColor: "#004C8F" },
   { id: 11, category: "cabs", tag: "WEEKEND", title: "Weekend Ride Special", description: "Flat discount on weekend rides across top metro cities.", route: "City Rides", location: "Mumbai", cta: "Grab Offer", image: "/media/home/offer/cab2.jpg", bank: "SBI Card", bankColor: "#1B3E8C" },
   { id: 12, category: "cabs", tag: "DEAL", title: "Outstation Cab Offer", description: "Comfortable outstation rides at exclusive discounted fares.", route: "Mumbai to Pune", location: "Maharashtra", cta: "Book Now", image: "/media/home/offer/cab3.jpg", bank: "Axis Bank", bankColor: "#CC0000" },
-]; 
+];
 
 const TABS: { key: Category; label: string }[] = [
   { key: "all", label: "All Offers" },
@@ -98,10 +98,34 @@ export default function DealsOffers({
   defaultCategory = "all",
 }: DealsOffersProps) {
   const [active, setActive] = useState<Category>(defaultCategory);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setActive(defaultCategory);
   }, [defaultCategory]);
+
+  // Reset scroll position when tab changes
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollLeft = 0;
+    }
+    checkScrollState();
+  }, [active]);
+
+  const checkScrollState = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 0);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+  };
+
+  const scroll = (dir: "left" | "right") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir === "right" ? 300 : -300, behavior: "smooth" });
+  };
 
   const filtered =
     active === "all" ? OFFERS : OFFERS.filter((o) => o.category === active);
@@ -128,12 +152,48 @@ export default function DealsOffers({
         ))}
       </div>
 
-      <div className="overflow-x-auto pb-3 no-scrollbar">
-        <div className="flex gap-4" style={{ width: "max-content" }}>
-          {filtered.map((offer) => (
-            <OfferCard key={offer.id} offer={offer} />
-          ))}
+      {/* Slider with arrows */}
+      <div className="relative">
+        {/* Left Arrow */}
+        <button
+          onClick={() => scroll("left")}
+          disabled={!canScrollLeft}
+          className={`absolute left-0 top-1/2 -translate-y-1/2 -translate-x-5 z-10 w-10 h-10 rounded-full bg-white border border-gray-200 shadow-md flex items-center justify-center transition-all
+            ${canScrollLeft
+              ? "hover:bg-blue-600 hover:text-white hover:border-blue-600 text-gray-700 cursor-pointer"
+              : "opacity-30 cursor-default"
+            }`}
+          aria-label="Scroll left"
+        >
+          <ChevronLeft size={18} />
+        </button>
+
+        {/* Scrollable track */}
+        <div
+          ref={scrollRef}
+          onScroll={checkScrollState}
+          className="overflow-x-auto pb-3 no-scrollbar"
+        >
+          <div className="flex gap-4" style={{ width: "max-content" }}>
+            {filtered.map((offer) => (
+              <OfferCard key={offer.id} offer={offer} />
+            ))}
+          </div>
         </div>
+
+        {/* Right Arrow */}
+        <button
+          onClick={() => scroll("right")}
+          disabled={!canScrollRight}
+          className={`absolute right-0 top-1/2 -translate-y-1/2 translate-x-5 z-10 w-10 h-10 rounded-full bg-white border border-gray-200 shadow-md flex items-center justify-center transition-all
+            ${canScrollRight
+              ? "hover:bg-blue-600 hover:text-white hover:border-blue-600 text-gray-700 cursor-pointer"
+              : "opacity-30 cursor-default"
+            }`}
+          aria-label="Scroll right"
+        >
+          <ChevronRight size={18} />
+        </button>
       </div>
     </section>
   );
