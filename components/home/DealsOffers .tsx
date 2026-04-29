@@ -42,7 +42,7 @@ const OFFERS: Offer[] = [
   { id: 10, category: "cabs", tag: "FIRST RIDE", title: "First Ride Savings", description: "Get extra savings on your first cab booking with partner banks.", route: "Airport Pickup", location: "All Cities", cta: "Book Cab", image: "/media/home/offer/cab1.jpg", bank: "HDFC Bank", bankColor: "#004C8F" },
   { id: 11, category: "cabs", tag: "WEEKEND", title: "Weekend Ride Special", description: "Flat discount on weekend rides across top metro cities.", route: "City Rides", location: "Mumbai", cta: "Grab Offer", image: "/media/home/offer/cab2.jpg", bank: "SBI Card", bankColor: "#1B3E8C" },
   { id: 12, category: "cabs", tag: "DEAL", title: "Outstation Cab Offer", description: "Comfortable outstation rides at exclusive discounted fares.", route: "Mumbai to Pune", location: "Maharashtra", cta: "Book Now", image: "/media/home/offer/cab3.jpg", bank: "Axis Bank", bankColor: "#CC0000" },
-];
+]; 
 
 const TABS: { key: Category; label: string }[] = [
   { key: "all", label: "All Offers" },
