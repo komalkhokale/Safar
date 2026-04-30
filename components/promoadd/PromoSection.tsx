@@ -140,7 +140,7 @@ const PromoSection: React.FC<{ section: PromoSectionData }> = ({ section }) => {
   return (
     <div className="mb-10">
       <div className="flex  items-center mb-3">
-        <h2 className="section-heading text-xl font-semibold">{section.title}</h2>
+        <h2 className="section-heading text-xl text-center font-semibold">{section.title}</h2>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

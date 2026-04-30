@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
   Mail,
@@ -44,42 +44,10 @@ const slides = [
   {
     icon: (
       <svg viewBox="0 0 80 80" width="88" height="88" fill="none">
-        <rect
-          x="15"
-          y="25"
-          width="50"
-          height="35"
-          rx="6"
-          fill="#EAF4FF"
-          stroke="#1976D2"
-          strokeWidth="2"
-        />
-
-        <path
-          d="M28 42l8 8 16-16"
-          stroke="#1976D2"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-
-        <rect
-          x="25"
-          y="15"
-          width="30"
-          height="18"
-          rx="4"
-          fill="#FFFFFF"
-          stroke="#1976D2"
-          strokeWidth="2"
-        />
-
-        <circle
-          cx="40"
-          cy="24"
-          r="4"
-          fill="#42A5F5"
-        />
+        <rect x="15" y="25" width="50" height="35" rx="6" fill="#EAF4FF" stroke="#1976D2" strokeWidth="2" />
+        <path d="M28 42l8 8 16-16" stroke="#1976D2" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="25" y="15" width="30" height="18" rx="4" fill="#FFFFFF" stroke="#1976D2" strokeWidth="2" />
+        <circle cx="40" cy="24" r="4" fill="#42A5F5" />
       </svg>
     ),
     title: "Secure Payments",
@@ -87,14 +55,12 @@ const slides = [
   },
 ];
 
-// ── Helper: save user to localStorage ───────────────────────────────────
 function saveUserToStorage(name: string, email: string) {
   const user = { name, email };
   localStorage.setItem("navbar_user", JSON.stringify(user));
   window.dispatchEvent(new Event("storage"));
 }
 
-// ── Input wrapper component ──────────────────────────────────────────────
 function InputField({
   label,
   type,
@@ -125,20 +91,26 @@ function InputField({
           className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400
                      focus:outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all"
         />
-        {rightSlot && (
-          <div className="absolute right-3">{rightSlot}</div>
-        )}
+        {rightSlot && <div className="absolute right-3">{rightSlot}</div>}
       </div>
     </div>
   );
 }
 
-// ── Main Page ────────────────────────────────────────────────────────────
 export default function AuthPage() {
   const router = useRouter();
 
   const [activeTab, setActiveTab] = useState<"login" | "signup">("login");
   const [slide, setSlide] = useState(0);
+
+  // ✅ AUTO SLIDER
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setSlide((prev) => (prev + 1) % slides.length);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   // ── Login state ──
   const [loginInput, setLoginInput] = useState("");
@@ -159,7 +131,6 @@ export default function AuthPage() {
 
   const isPhone = /^[0-9]{10}$/.test(loginInput.replace(/\s/g, ""));
 
-  // ── LOGIN handler ────────────────────────────────────────────────────
   const handleLogin = () => {
     setLoginError("");
 
@@ -194,7 +165,6 @@ export default function AuthPage() {
     router.push("/");
   };
 
-  // ── SIGNUP handler ───────────────────────────────────────────────────
   const handleSignup = () => {
     setSignupError("");
 
@@ -208,39 +178,43 @@ export default function AuthPage() {
     router.push("/");
   };
 
-  // ────────────────────────────────────────────────────────────────────
   return (
     <div className="min-h-screen bg-[#faf5f5] flex items-center justify-center p-4">
       <div className="w-full max-w-[900px] bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col md:flex-row min-h-[540px]">
 
-        {/* ── LEFT panel ── */}
+        {/* LEFT PANEL */}
         <div className="hidden md:flex flex-col items-center justify-center w-[42%] bg-[#f0faf0] px-10 py-12 gap-6">
-          <div className="w-28 h-28 bg-white rounded-3xl shadow-sm flex items-center justify-center">
-            {slides[slide].icon}
+          <div key={slide} className="flex flex-col items-center animate-fade">
+            <div className="w-28 h-28 bg-white rounded-3xl shadow-sm flex items-center justify-center">
+              {slides[slide].icon}
+            </div>
+
+            <div className="text-center mt-5">
+              <h3 className="text-xl font-bold text-blue-700 mb-2">{slides[slide].title}</h3>
+              <p className="text-sm text-slate-500 leading-relaxed max-w-[220px]">
+                {slides[slide].desc}
+              </p>
+            </div>
           </div>
-          <div className="text-center">
-            <h3 className="text-xl font-bold text-blue-700 mb-2">{slides[slide].title}</h3>
-            <p className="text-sm text-slate-500 leading-relaxed max-w-[220px]">{slides[slide].desc}</p>
-          </div>
-          {/* Dots */}
+
           <div className="flex gap-2">
             {slides.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setSlide(i)}
-                className={`rounded-full transition-all ${i === slide
+                className={`rounded-full transition-all ${
+                  i === slide
                     ? "w-6 h-2.5 bg-blue-600"
                     : "w-2.5 h-2.5 bg-blue-200 hover:bg-blue-300"
-                  }`}
+                }`}
               />
             ))}
           </div>
         </div>
 
-        {/* ── RIGHT panel ── */}
+        {/* RIGHT PANEL */}
         <div className="flex-1 flex flex-col px-8 py-10 md:px-10">
 
-          {/* Tabs */}
           <div className="flex border-b border-slate-200 mb-7">
             {(["login", "signup"] as const).map((tab) => (
               <button
@@ -252,17 +226,17 @@ export default function AuthPage() {
                   setLoginError("");
                   setSignupError("");
                 }}
-                className={`pb-3 px-1 mr-6 text-sm font-semibold capitalize transition-colors border-b-2 -mb-px ${activeTab === tab
+                className={`pb-3 px-1 mr-6 text-sm font-semibold capitalize transition-colors border-b-2 -mb-px ${
+                  activeTab === tab
                     ? "border-blue-600 text-blue-700"
                     : "border-transparent text-slate-400 hover:text-slate-600"
-                  }`}
+                }`}
               >
                 {tab === "login" ? "Login" : "Sign Up"}
               </button>
             ))}
           </div>
 
-          {/* ── LOGIN form ── */}
           {activeTab === "login" && (
             <div className="flex flex-col gap-4 flex-1">
               <InputField
@@ -274,37 +248,30 @@ export default function AuthPage() {
                 icon={isPhone ? Phone : Mail}
               />
 
-              {/* Password — shown for email login */}
               {loginInput.length > 0 && !isPhone && (
-                <InputField
-                  label="Password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
-                  value={loginPassword}
-                  onChange={(v) => { setLoginPassword(v); setLoginError(""); }}
-                  icon={Lock}
-                  rightSlot={
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="text-slate-400 hover:text-slate-600"
-                    >
-                      {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                <>
+                  <InputField
+                    label="Password"
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Enter your password"
+                    value={loginPassword}
+                    onChange={(v) => { setLoginPassword(v); setLoginError(""); }}
+                    icon={Lock}
+                    rightSlot={
+                      <button type="button" onClick={() => setShowPassword(!showPassword)} className="text-slate-400 hover:text-slate-600">
+                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                      </button>
+                    }
+                  />
+
+                  <div className="text-right -mt-1">
+                    <button className="text-xs text-blue-600 hover:underline font-medium">
+                      Forgot password?
                     </button>
-                  }
-                />
+                  </div>
+                </>
               )}
 
-              {/* Forgot password link */}
-              {loginInput.length > 0 && !isPhone && (
-                <div className="text-right -mt-1">
-                  <button className="text-xs text-blue-600 hover:underline font-medium">
-                    Forgot password?
-                  </button>
-                </div>
-              )}
-
-              {/* OTP field — shown after Send OTP */}
               {otpSent && (
                 <div className="flex flex-col gap-1.5">
                   <label className="text-sm font-medium text-slate-700">Enter OTP</label>
@@ -327,65 +294,33 @@ export default function AuthPage() {
                     <p className="text-xs text-blue-600 flex items-center gap-1">
                       <CheckCircle size={12} /> OTP sent to +91 {loginInput}
                     </p>
-                    <button
-                      onClick={() => setOtpSent(true)}
-                      className="text-xs text-slate-500 hover:text-blue-600 flex items-center gap-1"
-                    >
+                    <button onClick={() => setOtpSent(true)} className="text-xs text-slate-500 hover:text-blue-600 flex items-center gap-1">
                       <RefreshCw size={11} /> Resend
                     </button>
                   </div>
                 </div>
               )}
 
-              {/* Error */}
               {loginError && (
                 <p className="text-xs text-red-500 bg-red-50 border border-red-100 rounded-lg px-3 py-2">
                   {loginError}
                 </p>
               )}
 
-              {/* Submit */}
               <button
                 onClick={handleLogin}
-                className="mt-auto w-full flex items-center justify-center gap-2 py-3.5 rounded-xl
-                           bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-sm font-semibold
-                           shadow-sm shadow-blue-200 transition-all"
+                className="mt-auto w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-sm font-semibold shadow-sm shadow-blue-200 transition-all"
               >
                 {isPhone ? (otpSent ? "Verify & Login" : "Send OTP") : "Login"}
                 <ArrowRight size={16} />
               </button>
-
-              <p className="text-xs text-center text-slate-400 mt-1">
-                Don't have an account?{" "}
-                <button
-                  onClick={() => setActiveTab("signup")}
-                  className="text-blue-600 font-medium hover:underline"
-                >
-                  Sign Up
-                </button>
-              </p>
             </div>
           )}
 
-          {/* ── SIGNUP form ── */}
           {activeTab === "signup" && (
             <div className="flex flex-col gap-4 flex-1">
-              <InputField
-                label="Full Name"
-                type="text"
-                placeholder="Your full name"
-                value={signupName}
-                onChange={(v) => { setSignupName(v); setSignupError(""); }}
-                icon={User}
-              />
-              <InputField
-                label="Email Address"
-                type="email"
-                placeholder="you@example.com"
-                value={signupEmail}
-                onChange={(v) => { setSignupEmail(v); setSignupError(""); }}
-                icon={Mail}
-              />
+              <InputField label="Full Name" type="text" placeholder="Your full name" value={signupName} onChange={(v) => { setSignupName(v); setSignupError(""); }} icon={User} />
+              <InputField label="Email Address" type="email" placeholder="you@example.com" value={signupEmail} onChange={(v) => { setSignupEmail(v); setSignupError(""); }} icon={Mail} />
               <InputField
                 label="Password"
                 type={showSignupPwd ? "text" : "password"}
@@ -394,48 +329,21 @@ export default function AuthPage() {
                 onChange={(v) => { setSignupPassword(v); setSignupError(""); }}
                 icon={Lock}
                 rightSlot={
-                  <button
-                    type="button"
-                    onClick={() => setShowSignupPwd(!showSignupPwd)}
-                    className="text-slate-400 hover:text-slate-600"
-                  >
+                  <button type="button" onClick={() => setShowSignupPwd(!showSignupPwd)} className="text-slate-400 hover:text-slate-600">
                     {showSignupPwd ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
                 }
               />
 
-              {/* Confirm Password */}
-              <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-slate-700">Confirm Password</label>
-                <div className="relative flex items-center">
-                  <Lock size={16} className="absolute left-3.5 text-slate-400 pointer-events-none" />
-                  <input
-                    type="password"
-                    placeholder="Re-enter your password"
-                    value={signupConfirmPassword}
-                    onChange={(e) => {
-                      setSignupConfirmPassword(e.target.value);
-                      setSignupError("");
-                    }}
-                    className={`w-full pl-10 pr-4 py-3 bg-slate-50 border rounded-xl text-sm
-                                focus:outline-none focus:ring-2 transition-all
-                                ${signupConfirmPassword.length > 0
-                        ? signupPassword === signupConfirmPassword
-                          ? "border-blue-400 focus:border-blue-500 focus:ring-blue-100"
-                          : "border-red-300 focus:border-red-400 focus:ring-red-100"
-                        : "border-slate-200 focus:border-blue-500 focus:ring-blue-100"
-                      }`}
-                  />
-                </div>
-                {signupConfirmPassword.length > 0 && signupPassword !== signupConfirmPassword && (
-                  <p className="text-xs text-red-500">Passwords do not match</p>
-                )}
-                {signupConfirmPassword.length > 0 && signupPassword === signupConfirmPassword && (
-                  <p className="text-xs text-blue-600">Passwords match ✓</p>
-                )}
-              </div>
+              <InputField
+                label="Confirm Password"
+                type="password"
+                placeholder="Re-enter your password"
+                value={signupConfirmPassword}
+                onChange={(v) => { setSignupConfirmPassword(v); setSignupError(""); }}
+                icon={Lock}
+              />
 
-              {/* Phone with +91 prefix */}
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-medium text-slate-700">Mobile Number</label>
                 <div className="flex gap-2">
@@ -450,43 +358,27 @@ export default function AuthPage() {
                       maxLength={10}
                       value={signupPhone}
                       onChange={(e) => { setSignupPhone(e.target.value.replace(/\D/g, "")); setSignupError(""); }}
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm
-                                 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
                     />
                   </div>
                 </div>
               </div>
 
-              {/* Error */}
               {signupError && (
                 <p className="text-xs text-red-500 bg-red-50 border border-red-100 rounded-lg px-3 py-2">
                   {signupError}
                 </p>
               )}
 
-              {/* Submit */}
               <button
                 onClick={handleSignup}
-                className="mt-auto w-full flex items-center justify-center gap-2 py-3.5 rounded-xl
-                           bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-sm font-semibold
-                           shadow-sm shadow-blue-200 transition-all"
+                className="mt-auto w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-sm font-semibold shadow-sm shadow-blue-200 transition-all"
               >
                 Create Account
                 <ArrowRight size={16} />
               </button>
-
-              <p className="text-xs text-center text-slate-400 mt-1">
-                Already have an account?{" "}
-                <button
-                  onClick={() => setActiveTab("login")}
-                  className="text-blue-600 font-medium hover:underline"
-                >
-                  Login
-                </button>
-              </p>
             </div>
           )}
-
         </div>
       </div>
     </div>

@@ -907,6 +907,7 @@ function SearchIcon() {
   );
 }
 
+
 function CloseIcon() {
   return (
     <svg className="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -919,6 +920,7 @@ function CloseIcon() {
     </svg>
   );
 }
+
 
 function ChatBubbleIcon() {
   return (
@@ -1460,10 +1462,12 @@ export function Header({
               <span className="text-base leading-none">+</span>
               {form.stop ? `Stop: ${form.stop}` : "Add a stop"}
             </button>
+
             <p className="text-xs" style={{ color: blue[600] }}>
               Update the route, use filters, then choose a cab to continue
               booking.
             </p>
+
           </div>
 
           {form.stop && (
@@ -1623,6 +1627,7 @@ export function Sidebar({
   );
 }
 
+
 /* ═══════════════════════════════════════════════════════════════════════════
    BENEFITS BAR
 ═══════════════════════════════════════════════════════════════════════════ */
@@ -1727,9 +1732,7 @@ export function PromotionBanner() {
   );
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   CAB CARD
-═══════════════════════════════════════════════════════════════════════════ */
+
 export function CabCard({ cab, href }) {
   const fuelColor =
     cab.fuel === "Electric"

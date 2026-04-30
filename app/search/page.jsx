@@ -187,7 +187,7 @@ function SearchPageContent() {
       />
 
       <main className="mx-auto flex w-full max-w-[1280px] flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
-        <BenefitsBar routeSummary={routeSummary} />
+      
 
         <div className="grid gap-5 xl:grid-cols-[300px_minmax(0,1fr)]">
           <Sidebar
@@ -201,10 +201,12 @@ function SearchPageContent() {
           />
 
           <section className="space-y-6">
+
             <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
               
               <PromotionBanner />
             </div>
+
 
 
 

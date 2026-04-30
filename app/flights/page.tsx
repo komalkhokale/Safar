@@ -25,10 +25,9 @@ export default function FlightsPage() {
     <>
    
       <div className="relative">
-        < TripsterHero
-          title="Travel by train, travel smart"
-          backgroundImage="./media/flights/flight-banner.jpg"
-        />
+        <TripsterHero
+          title="Travel by flight, travel smart"
+          backgroundImage="./media/flights/flight-banner.jpg"/>
         <div className="w-full max-w-4xl mx-auto px-4 -mt-16 relative z-10">
           <Flightsearch />
         </div>
@@ -37,29 +36,7 @@ export default function FlightsPage() {
       <DealsOffers defaultCategory="flight"/>
       <PromoSections type="Flight" />
       <BentoGrid items={flightItems} className="max-w-[1400px] mx-auto px-4 mt-10" />
-      <div className="max-w-6xl mx-auto px-4 mt-16">
-  <div className="flex gap-6 items-start">
-    
-    {/* Left side - 3 components */}
-    <div className="flex-1 flex flex-col gap-4">
-      <FlightFinal
-        from="New Delhi"
-        to="Bengaluru"
-        date="Tuesday, Apr 28"
-        onAddBaggage={() => console.log("Add baggage clicked")}
-        onViewPolicy={() => console.log("View policy")}
-      />
-      <ImportantInformation />
-      <TravellerDetailsForm />
-    </div>
-
-    {/* Right side - FareSummary sticky */}
-    <div className="w-80 sticky top-4 self-start">
-      <FareSummary />
-    </div>
-
-  </div>
-</div>
+     
       <PartnerLogosSlider context="flights" />
     </>
   );

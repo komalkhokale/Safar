@@ -726,4 +726,86 @@ body{
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+
+.flights-page {
+  display: flex;
+  gap: 20px;
+  max-width: 1300px;
+  margin: 50px auto 0;
+  padding: 0 16px;
+  align-items: flex-start;
+}
+
+.filter-panel {
+  width: 240px;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  position: sticky;
+  top: 80px;
+}
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.filter-reset {
+  font-size: 12px;
+  color: #2563eb;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.filter-section {
+  border-top: 1px solid #f0f0f0;
+  padding: 14px 0;
+}
+
+.filter-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+  margin: 0 0 8px;
+}
+
+.filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #111;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+.filter-price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.filter-range { width: 100%; }
+
+.flights-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.no-results {
+  text-align: center;
+  padding: 40px;
+  color: #6b7280;
 }

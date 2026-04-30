@@ -371,6 +371,7 @@ export default function Navbar() {
 
                 <div className="w-px h-8 bg-slate-200 mx-1" />
 
+
                 <TopBarLink
                   href="/mybiz"
                   icon={
@@ -387,6 +388,29 @@ export default function Navbar() {
                   }
                   subtitle="Business Travel Solution"
                 />
+
+                            return (        
+                                <button
+                                    key={id}
+                                    onClick={() => router.push(href)}
+                                    className={`
+                    relative flex items-center gap-2.5 px-5 py-2.5 rounded-full text-sm font-medium
+                    transition-all duration-200 select-none cursor-pointer
+                    ${isActive
+                                            ? "bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-md shadow-blue-200"
+                                            : "text-slate-600 hover:text-slate-900 hover:bg-white hover:shadow-sm"}
+                  `}
+                                >
+                                    <Icon
+                                        size={20}
+                                        className={isActive ? "text-white" : "text-slate-500"}
+                                    />
+                                    <span>{label}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+
 
                 <div className="w-px h-8 bg-slate-200 mx-1" />
 

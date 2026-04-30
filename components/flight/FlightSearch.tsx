@@ -1,7 +1,5 @@
-// FlightSearch component — full updated code
 "use client";
-import { useRouter } from "next/navigation"; // ← a
-
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 type Tab = "one-way" | "round-trip" | "multi-city";
@@ -40,19 +38,21 @@ const MinusCircleIcon = () => (
   </svg>
 );
 
-// ─── Reusable FieldBox with actual input ─────────────────────────────────────
+// ─── FieldBox — text or date input ───────────────────────────────────────────
 const FieldBox = ({
   label,
   value,
   onChange,
   placeholder,
   focused,
+  type = "text",
 }: {
   label?: string;
   value?: string;
   onChange?: (v: string) => void;
   placeholder?: string;
   focused?: boolean;
+  type?: string;
 }) => (
   <div
     style={{
@@ -70,7 +70,7 @@ const FieldBox = ({
       <div style={{ fontSize: 11, color: "#9ca3af", marginBottom: 2 }}>{label}</div>
     )}
     <input
-      type="text"
+      type={type}
       value={value ?? ""}
       onChange={(e) => onChange?.(e.target.value)}
       placeholder={placeholder ?? label ?? ""}
@@ -83,6 +83,7 @@ const FieldBox = ({
         fontWeight: value ? 500 : 400,
         color: value ? "#111827" : "#9ca3af",
         padding: 0,
+        colorScheme: "light",
       }}
     />
   </div>
@@ -142,11 +143,13 @@ const footerStyle: React.CSSProperties = {
   flexWrap: "wrap",
 };
 
-const FooterControls = () => (
+// ─── FooterControls — onSearch prop added ────────────────────────────────────
+const FooterControls = ({ onSearch }: { onSearch: () => void }) => (
   <>
     <SelectPill options={["1 Adult", "2 Adults", "3 Adults"]} />
     <SelectPill options={["Economy", "Business", "First"]} />
     <button
+      onClick={onSearch}
       style={{
         padding: "10px 28px",
         borderRadius: 8,
@@ -164,7 +167,7 @@ const FooterControls = () => (
 );
 
 // ─── One-way ──────────────────────────────────────────────────────────────────
-const OneWayPane = () => {
+const OneWayPane = ({ onSearch }: { onSearch: () => void }) => {
   const [from, setFrom] = useState("Mumbai (BOM)");
   const [to, setTo] = useState("Riyadh (RUH)");
   const [depart, setDepart] = useState("");
@@ -190,18 +193,24 @@ const OneWayPane = () => {
           <SwapIcon />
         </button>
         <FieldBox label="To" value={to} onChange={setTo} />
-        <FieldBox label="Depart" value={depart} onChange={setDepart} placeholder="DD MMM YYYY" />
+        <FieldBox
+          label="Depart"
+          value={depart}
+          onChange={setDepart}
+          type="date"
+          placeholder="DD MMM YYYY"
+        />
       </div>
       <div style={footerStyle}>
         <div style={{ flex: 1 }} />
-        <FooterControls />
+        <FooterControls onSearch={onSearch} />
       </div>
     </div>
   );
 };
 
 // ─── Round-trip ───────────────────────────────────────────────────────────────
-const RoundTripPane = () => {
+const RoundTripPane = ({ onSearch }: { onSearch: () => void }) => {
   const [from, setFrom] = useState("Mumbai (BOM)");
   const [to, setTo] = useState("Riyadh (RUH)");
   const [depart, setDepart] = useState("");
@@ -228,12 +237,24 @@ const RoundTripPane = () => {
           <SwapIcon />
         </button>
         <FieldBox label="To" value={to} onChange={setTo} />
-        <FieldBox label="Depart" value={depart} onChange={setDepart} placeholder="DD MMM YYYY" />
-        <FieldBox label="Return" value={ret} onChange={setRet} placeholder="DD MMM YYYY" />
+        <FieldBox
+          label="Depart"
+          value={depart}
+          onChange={setDepart}
+          type="date"
+          placeholder="DD MMM YYYY"
+        />
+        <FieldBox
+          label="Return"
+          value={ret}
+          onChange={setRet}
+          type="date"
+          placeholder="DD MMM YYYY"
+        />
       </div>
       <div style={{ ...footerStyle, marginTop: 8 }}>
         <div style={{ flex: 1 }} />
-        <FooterControls />
+        <FooterControls onSearch={onSearch} />
       </div>
     </div>
   );
@@ -242,9 +263,9 @@ const RoundTripPane = () => {
 // ─── Multi-city ───────────────────────────────────────────────────────────────
 let nextId = 4;
 
-const MultiCityPane = () => {
+const MultiCityPane = ({ onSearch }: { onSearch: () => void }) => {
   const [rows, setRows] = useState<FlightRow[]>([
-    { id: 1, from: "Mumbai (BOM)", to: "Riyadh (RUH)", depart: "Thu, 23 Apr 2026" },
+    { id: 1, from: "Mumbai (BOM)", to: "Riyadh (RUH)", depart: "2026-04-23" },
     { id: 2, from: "Riyadh (RUH)", to: "", depart: "" },
     { id: 3, from: "", to: "", depart: "" },
   ]);
@@ -296,7 +317,7 @@ const MultiCityPane = () => {
             label="Depart"
             value={row.depart}
             onChange={(v) => updateRow(row.id, "depart", v)}
-            placeholder="DD MMM YYYY"
+            type="date"
           />
           <button
             onClick={() => removeRow(row.id)}
@@ -337,7 +358,7 @@ const MultiCityPane = () => {
           + Add flight
         </button>
         <div style={{ flex: 1 }} />
-        <FooterControls />
+        <FooterControls onSearch={onSearch} />
       </div>
     </div>
   );
@@ -345,7 +366,13 @@ const MultiCityPane = () => {
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 export default function FlightSearch() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<Tab>("round-trip");
+
+  // Search button click → /flight/search redirect
+  const handleSearch = () => {
+    router.push("/flights/search");
+  };
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "one-way", label: "One-way" },
@@ -385,9 +412,9 @@ export default function FlightSearch() {
         ))}
       </div>
 
-      {activeTab === "one-way" && <OneWayPane />}
-      {activeTab === "round-trip" && <RoundTripPane />}
-      {activeTab === "multi-city" && <MultiCityPane />}
+      {activeTab === "one-way" && <OneWayPane onSearch={handleSearch} />}
+      {activeTab === "round-trip" && <RoundTripPane onSearch={handleSearch} />}
+      {activeTab === "multi-city" && <MultiCityPane onSearch={handleSearch} />}
     </div>
   );
 }

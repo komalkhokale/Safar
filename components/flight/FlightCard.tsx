@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 
 
 interface Badge {
@@ -90,6 +91,7 @@ export default function FlightCard({
   freeSeats,
 }: FlightCardProps) {
   const [compared, setCompared] = useState(false);
+  const router = useRouter(); // ✅ Added router
 
   const currencySymbol: Record<string, string> = {
     INR: "₹",
@@ -202,6 +204,14 @@ export default function FlightCard({
            
             <button className="fc-view-btn" onClick={onViewPrices}>
               VIEW PRICES
+            </button>
+
+            {/* ✅ Selected button - redirects to /flights/booking */}
+            <button
+              className="fc-view-btn"
+              onClick={() => router.push("/flights/booking")}
+            >
+              Selected
             </button>
 
            
