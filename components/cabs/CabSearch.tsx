@@ -14,13 +14,6 @@ const HOURLY_PACKAGES = [
   '12 hrs · 120 kms',
 ]
 
-const MODES: { label: string; value: TripMode; badge?: boolean }[] = [
-  { label: 'One-Way', value: 'one-way' },
-  { label: 'Round-Trip', value: 'round-trip' },
-  { label: 'Airport', value: 'airport' },
-  { label: 'Hourly', value: 'hourly', badge: true },
-]
-
 const TABS: { label: string; value: TripMode; badge?: boolean }[] = [
   { label: 'Outstation One-Way', value: 'one-way' },
   { label: 'Outstation Round-Trip', value: 'round-trip' },
@@ -28,7 +21,7 @@ const TABS: { label: string; value: TripMode; badge?: boolean }[] = [
   { label: 'Hourly Rentals', value: 'hourly', badge: true },
 ]
 
-/* ─── Sub-components ─── */
+// ─── Small reusable UI pieces ────────────────────────────────────────────────
 
 function NewPill() {
   return (
@@ -61,15 +54,18 @@ function SwapButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="absolute right-[-15px] top-1/2 -translate-y-1/2 z-10
-        w-[30px] h-[30px] rounded-full bg-white border border-slate-200
-        shadow-sm flex items-center justify-center text-slate-400
-        hover:border-blue-500 hover:text-blue-600 hover:shadow-md transition-all duration-200"
+      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20
+        w-[32px] h-[32px] rounded-full bg-white border border-slate-200
+        shadow-md flex items-center justify-center text-slate-400
+        hover:border-blue-500 hover:text-blue-600 hover:shadow-lg transition-all duration-200"
     >
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
         <path
           d="M1 3.5h10M1 3.5l2.5-2.5M1 3.5l2.5 2.5M11 8.5H1M11 8.5L8.5 6M11 8.5L8.5 11"
-          stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"
+          stroke="currentColor"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </svg>
     </button>
@@ -302,9 +298,8 @@ function Footer({
   )
 }
 
-/* ══════════════════════════════════════
-   MAIN EXPORT
-══════════════════════════════════════ */
+// ─── Main Component ──────────────────────────────────────────────────────────
+
 export default function CabSearch() {
   const router = useRouter()
   const [mode, setMode] = useState<TripMode>('one-way')
@@ -322,38 +317,55 @@ export default function CabSearch() {
   const removeStop = (i: number) => setStops((s) => s.filter((_, idx) => idx !== i))
   const updateStop = (i: number, val: string) =>
     setStops((s) => s.map((v, idx) => (idx === i ? val : v)))
-  const swap = () => { setPickup(drop); setDrop(pickup) }
+  const swap = () => {
+    setPickup(drop)
+    setDrop(pickup)
+  }
 
   const handleSearch = () => {
+    if (!pickup || !drop) {
+      alert('Add pickup and drop location')
+      return
+    }
+    if (pickup === drop) {
+      alert('Do not enter pickup and drop location same ')
+      return
+    }
     const params = new URLSearchParams({
-      mode, from: pickup, to: drop,
-      date: departure, returnDate,
-      time: pickupTime, dropTime,
+      mode,
+      from: pickup,
+      to: drop,
+      date: departure,
+      returnDate,
+      time: pickupTime,
+      dropTime,
       package: hourlyPackage,
       stops: stops.join(','),
     })
     router.push(`/search?${params.toString()}`)
   }
 
-  const StopsSection = stops.length > 0 ? (
-    <div className="px-6 pb-3 flex flex-col gap-2">
-      {stops.map((stop, i) => (
-        <StopRow
-          key={i} index={i} value={stop}
-          onChange={(v) => updateStop(i, v)}
-          onRemove={() => removeStop(i)}
-        />
-      ))}
-    </div>
-  ) : null
+  const StopsSection =
+    stops.length > 0 ? (
+      <div className="px-6 pb-3 flex flex-col gap-2">
+        {stops.map((stop, i) => (
+          <StopRow
+            key={i}
+            index={i}
+            value={stop}
+            onChange={(v) => updateStop(i, v)}
+            onRemove={() => removeStop(i)}
+          />
+        ))}
+      </div>
+    ) : null
 
   return (
     <div className="w-full font-sans">
 
-   
+      {/* Tab Header */}
       <div className="relative bg-[#0E1E35] rounded-t-2xl px-9 pt-9 pb-0 overflow-hidden">
-
-       
+        {/* Decorative rings */}
         <div className="absolute -top-10 -right-10 w-64 h-64 rounded-full border border-amber-500/10 pointer-events-none" />
         <div className="absolute top-5 right-5 w-36 h-36 rounded-full border border-amber-500/[0.06] pointer-events-none" />
 
@@ -366,9 +378,10 @@ export default function CabSearch() {
                 onClick={() => setMode(tab.value)}
                 className={`flex items-center gap-2 px-5 py-2.5 text-[11px] font-medium tracking-[0.5px]
                   uppercase rounded-t-[10px] border select-none transition-all duration-200
-                  ${active
-                    ? 'bg-white border-slate-200 border-b-white text-slate-800 -mb-px pb-3 z-10 shadow-[0_-2px_10px_rgba(0,0,0,0.06)]'
-                    : 'bg-transparent border-transparent text-white/40 hover:text-white/70'
+                  ${
+                    active
+                      ? 'bg-white border-slate-200 border-b-white text-slate-800 -mb-px pb-3 z-10 shadow-[0_-2px_10px_rgba(0,0,0,0.06)]'
+                      : 'bg-transparent border-transparent text-white/40 hover:text-white/70'
                   }`}
               >
                 {tab.label}
@@ -379,9 +392,8 @@ export default function CabSearch() {
         </div>
       </div>
 
-     
+      {/* Form Body */}
       <div className="bg-white rounded-b-2xl border border-slate-200 border-t-0 shadow-xl shadow-slate-200/60 overflow-hidden">
-
         {/* ONE-WAY */}
         {mode === 'one-way' && (
           <>
@@ -412,7 +424,6 @@ export default function CabSearch() {
             <Footer onSearch={handleSearch} onAddStop={addStop} />
           </>
         )}
-
         {/* ROUND-TRIP */}
         {mode === 'round-trip' && (
           <>
@@ -443,7 +454,6 @@ export default function CabSearch() {
             <Footer onSearch={handleSearch} onAddStop={addStop} />
           </>
         )}
-
         {/* AIRPORT */}
         {mode === 'airport' && (
           <>
@@ -469,7 +479,6 @@ export default function CabSearch() {
             <Footer onSearch={handleSearch} centered disabled={!pickup || !drop} />
           </>
         )}
-
         {/* HOURLY */}
         {mode === 'hourly' && (
           <>
@@ -502,8 +511,10 @@ export default function CabSearch() {
                       <option key={pkg} value={pkg}>{pkg}</option>
                     ))}
                   </select>
-                  <svg className="absolute right-0 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
-                    width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <svg
+                    className="absolute right-0 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                    width="12" height="12" viewBox="0 0 12 12" fill="none"
+                  >
                     <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
@@ -512,7 +523,6 @@ export default function CabSearch() {
             <Footer onSearch={handleSearch} centered disabled={!pickup} />
           </>
         )}
-
       </div>
     </div>
   )

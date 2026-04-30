@@ -416,9 +416,7 @@ export default function TrainSearchForm() {
                                 </span>
                                 <span className="text-[0.98rem] font-semibold">Direct trains only</span>
                             </label>
-                            <p className="pl-7 pt-1 text-[0.92rem] leading-6 text-slate-500">
-                                Keep your results focused on simpler routes with fewer stop changes.
-                            </p>
+                            
                         </div>
 
                         <SelectChip

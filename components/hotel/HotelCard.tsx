@@ -32,71 +32,96 @@ export default function HotelCard({
 
     const detailUrl = `/hotels/${hotel.id}?${params.toString()}`;
 
-    // =====================================================
-    // ✅ FEATURED CARD (YOUR IMAGE STYLE)
-    // =====================================================
-    if (variant === "featured") {
-        return (
-            <Link href={detailUrl}>
-                <div className="relative h-[260px] rounded-2xl overflow-hidden group cursor-pointer">
+ 
+    if (variant === "featured" || variant === "search") {
+      return (
+        <Link href={detailUrl}>
+          <div className="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition p-4 flex gap-4">
+            {/* IMAGE */}
+            <div className="w-[180px] h-[180px] rounded-xl overflow-hidden shrink-0">
+              <img
+                src={hotel.images[0]}
+                alt={hotel.name}
+                className="w-full h-full object-cover"
+              />
+            </div>
 
-                    {/* IMAGE */}
-                    <img
-                        src={hotel.images[0]}
-                        alt={hotel.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    />
+            {/* MIDDLE */}
+            <div className="flex-1">
+              {/* TITLE */}
+              <h3 className="text-[18px] font-semibold text-gray-900">
+                {hotel.name}
+              </h3>
 
-                    {/* DARK OVERLAY */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+              {/* LOCATION + DISTANCE */}
+              <p className="text-sm text-gray-500 mt-1">
+                {hotel.location.distanceFromCenter || "0.4 km from city centre"}
+              </p>
 
-                    {/* ❤️ HEART */}
-                    <div className="absolute top-3 left-3 w-8 h-8 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center">
-                        <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                        </svg>
-                    </div>
+              {/* FEATURES */}
+              <p className="text-sm text-gray-500 mt-1">
+                {hotel.freeCancellation && "Free cancellation · "}
+                {hotel.breakfastIncluded && "Breakfast included"}
+              </p>
 
-                    {/* 💰 PRICE */}
-                    <div className="absolute top-3 right-3 text-white text-xs bg-white/20 backdrop-blur-md px-3 py-1 rounded-full">
-                        ${hotel.pricePerNight}/Per day
-                    </div>
+              {/* ROOM */}
+              <div className="mt-3 text-sm">
+                <p className="font-medium text-gray-800">Comfort room</p>
+                <p className="text-gray-500 text-xs">
+                  1x king size bed <br /> 1x bathroom
+                </p>
+              </div>
 
-                    {/* ========================= */}
-                    {/* 🔥 GLASS BOTTOM CARD */}
-                    {/* ========================= */}
-                    <div className="absolute bottom-3 left-3 right-3">
+              {/* TAGS */}
+              <div className="flex gap-2 mt-3">
+                <span className="text-xs border border-blue-500 text-blue-600 px-3 py-1 rounded-full">
+                  #Hot deal
+                </span>
+                <span className="text-xs border border-blue-500 text-blue-600 px-3 py-1 rounded-full">
+                  #Popular
+                </span>
+              </div>
+            </div>
 
-                        <div className="bg-white/20 backdrop-blur-xl rounded-2xl p-3 flex items-center justify-between">
+            {/* RIGHT SIDE */}
+            <div className="flex flex-col justify-between items-end min-w-[160px]">
+              {/* RATING */}
+              <div className="text-right">
+                <p className="text-green-600 text-sm font-semibold">
+                  {hotel.ratingLabel || "Excellent"}
+                </p>
 
-                            {/* TEXT */}
-                            <div>
-                                <p className="text-[11px] text-white/80 mb-1">
-                                    Hotel in {hotel.location.city}
-                                </p>
-                                <p className="text-white font-semibold text-sm leading-tight">
-                                    {hotel.name}
-                                </p>
-                            </div>
+                <div className="flex items-center justify-end gap-2 mt-1">
+                  <span className="text-xs text-gray-400">
+                    {hotel.reviewCount || 1900} reviews
+                  </span>
 
-                            {/* ➡️ ARROW */}
-                            <div className="w-9 h-9 bg-black rounded-full flex items-center justify-center">
-                                <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17L17 7M17 7H7M17 7V17" />
-                                </svg>
-                            </div>
-
-                        </div>
-                    </div>
-
+                  <span className="bg-green-500 text-white text-sm font-bold px-2 py-1 rounded-md">
+                    {hotel.rating || 9.5}
+                  </span>
                 </div>
-            </Link>
-        );
+              </div>
+
+              {/* PRICE + BUTTON */}
+              <div className="text-right">
+                <p className="text-2xl font-bold text-gray-900">
+                  ${hotel.pricePerNight}
+                </p>
+
+                <p className="text-xs text-gray-500">
+                  {nights} nights, {guests} guests
+                </p>
+
+                <button className="mt-3 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg text-sm font-semibold">
+                  View Booking
+                </button>
+              </div>
+            </div>
+          </div>
+        </Link>
+      );
     }
 
-    // =====================================================
-    // DEFAULT CARD (unchanged)
-    // =====================================================
     return (
         <div className="bg-white rounded-xl shadow p-3">
             <p>{hotel.name}</p>
