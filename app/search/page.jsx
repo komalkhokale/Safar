@@ -6,7 +6,6 @@ import {
   BenefitsBar,
   CabCard,
   Header,
-  PromotionBanner,
   Sidebar,
 } from '../../components/Shared'
 import { cabs } from '../../data/cabs'
@@ -202,10 +201,7 @@ function SearchPageContent() {
 
           <section className="space-y-6">
 
-            <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-              
-              <PromotionBanner />
-            </div>
+          
 
 
 
