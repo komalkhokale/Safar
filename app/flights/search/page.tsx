@@ -3,7 +3,7 @@ import React, { useState, useMemo } from "react";
 import FlightCard from "@/components/flight/FlightCard";
 import FlightFilterPanel, { FilterState } from "@/components/flight/FlightFilter";
 import { flightsData } from "@/data/FlightData";
-
+import Flightsearch from '@/components/flight/FlightSearch';
 // departure time slot helper
 function getTimeSlot(time: string): string {
   const [h] = time.split(":").map(Number);
@@ -37,8 +37,9 @@ export default function Page() {
     });
   }, [filters]);
 
-  return (
-    <div className="flights-page">
+  return (<>
+   <Flightsearch />
+  <div className="flights-page">
       <FlightFilterPanel
         airlines={uniqueAirlines}
         maxPriceLimit={25000}
@@ -61,5 +62,7 @@ export default function Page() {
         )}
       </div>
     </div>
+  </>
+    
   );
 }
