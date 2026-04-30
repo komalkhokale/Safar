@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import TripsterHero from '@/components/layout/TripsterHero';
 import DealsOffers from "@/components/home/DealsOffers ";
 import PromoSections from '@/components/promoadd/PromoSection';
-import Flightsearch from '@/components/flight/FlightSearch';
 import CabSearch from '@/components/cabs/CabSearch';
 
 const popularCities = [
@@ -153,8 +152,6 @@ export default function HomePage() {
   return (
   
   <>
-
-  
           <div>
 
              <div className="relative">

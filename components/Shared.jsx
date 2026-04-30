@@ -186,20 +186,6 @@ function FilterChevron({ open }) {
   )
 }
 
-function OfferIcon() {
-  return (
-    <svg className="h-12 w-12 text-[#1aa0ee]" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <path
-        d="M24 3.5 29 7l6.1-.4 2.7 5.5 5.6 2.6-.4 6.1 3.5 5-3.5 5 .4 6.1-5.6 2.6-2.7 5.5-6.1-.4-5 3.5-5-3.5-6.1.4-2.7-5.5L4.8 37l.4-6.1-3.5-5 3.5-5-.4-6.1 5.6-2.6 2.7-5.5L19 7l5-3.5Z"
-        fill="currentColor"
-      />
-      <path d="m18 30 12-12" stroke="white" strokeWidth="2.6" strokeLinecap="round" />
-      <circle cx="18" cy="18" r="2.4" fill="white" />
-      <circle cx="30" cy="30" r="2.4" fill="white" />
-    </svg>
-  )
-}
-
 function ChatBubbleIcon() {
   return (
     <svg className="h-8 w-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -514,9 +500,7 @@ export function Header({ form, onFieldChange, onSearch, onSwapLocations, onToggl
               {form.stop ? `Stop: ${form.stop}` : 'Add a stop'}
             </button>
 
-            <p className="text-[13px] text-[#4e7191]">
-              Update the route, use filters, then choose a cab to continue the booking flow.
-            </p>
+           
           </div>
 
           {form.stop ? (
@@ -624,63 +608,6 @@ export function Sidebar({
         )
       })}
     </aside>
-  )
-}
-
-export function BenefitsBar({ routeSummary }) {
-  const [activeMessage, setActiveMessage] = useState(0)
-  const [showModal, setShowModal] = useState(false)
-
-  function handleBenefitClick(index) {
-    setActiveMessage(index)
-  }
-
-  return (
-    <>
-      
-
-      <p className="mt-3 px-1 text-[14px] font-medium text-[#486783]">{routeSummary}</p>
-
-      {showModal ? (
-        <ConfidenceModal activeItem={benefitItems[activeMessage]} onClose={() => setShowModal(false)} />
-      ) : null}
-    </>
-  )
-}
-
-export function PromotionBanner() {
-  const [copied, setCopied] = useState(false)
-
-  async function handleCopy() {
-    try {
-      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(couponCode)
-      }
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 1800)
-    } catch {
-      setCopied(false)
-    }
-  }
-
-  return (
-    <div className="relative overflow-hidden rounded-[26px] border border-[#cfe6f7] bg-[linear-gradient(180deg,#ffffff_0%,#eff8ff_100%)] px-5 py-5 shadow-[0_18px_40px_rgba(21,89,143,0.06)]">
-      <div className="absolute right-4 top-4">
-        <OfferIcon />
-      </div>
-      <p className="text-[16px] font-bold text-[#145d8f]">Get up to Rs. 1000 off on this route</p>
-      <p className="mt-1 text-[13px] text-[#155f8d]">
-        Use coupon code: <span className="font-semibold">{couponCode}</span>
-      </p>
-      <p className="mt-1 text-[13px] text-[#477899]">Limited-time offer. Copy it before you continue.</p>
-      <button
-        type="button"
-        onClick={handleCopy}
-        className="mt-4 inline-flex rounded-full bg-[#0e80c3] px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-[#0a6da6]"
-      >
-        {copied ? 'Coupon copied' : 'Copy coupon'}
-      </button>
-    </div>
   )
 }
 
