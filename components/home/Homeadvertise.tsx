@@ -15,7 +15,7 @@ function Homeadvertise() {
         <img src="/media/home/home-advertisements.jpg" alt="" className='w-[90vw] flex items-center justify-center mx-auto rounded-2xl h-auto'/>
 </div>
     
-    </>
+    </> 
   )
 }
 
