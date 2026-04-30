@@ -1,12 +1,10 @@
 'use client'
 
-import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import TripsterHero from '@/components/layout/TripsterHero';
 import DealsOffers from "@/components/home/DealsOffers ";
 import PromoSections from '@/components/promoadd/PromoSection';
-import Flightsearch from '@/components/flight/FlightSearch';
 import CabSearch from '@/components/cabs/CabSearch';
 
 const popularCities = [
