@@ -622,7 +622,7 @@ export default function CabDetail() {
             href="/search"
             className="inline-flex w-fit items-center rounded-full border border-[#cfd8e3] bg-white px-4 py-2 text-[13px] font-bold text-[#245676] shadow-sm transition hover:border-[#8bcfff] hover:text-[#0b7cc4]"
           >
-            Back to cab list
+            Back
           </Link>
 
           <div className="rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-[#475569] shadow-sm ring-1 ring-black/5">
@@ -641,13 +641,7 @@ export default function CabDetail() {
               onSave={handleSaveTravelerDetails}
             />
 
-            <p id="policies" className="px-1 text-[12px] leading-6 text-[#0f172a]">
-              By proceeding to book, I agree to CognexiaSafer&apos;s{' '}
-              <Link href="#" className="text-[#008cff]">Privacy Policy</Link>,{' '}
-              <Link href="#" className="text-[#008cff]">User Agreement</Link>,{' '}
-              <Link href="#" className="text-[#008cff]">Terms of Service</Link>, &{' '}
-              <Link href="#" className="text-[#008cff]">Cancellation Rules</Link>
-            </p>
+            
           </div>
 
           <div className="space-y-5">
@@ -661,6 +655,7 @@ export default function CabDetail() {
               onPayNow={handlePayNow}
             />
           </div>
+          
         </main>
       </div>
 

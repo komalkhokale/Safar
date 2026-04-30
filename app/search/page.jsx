@@ -187,7 +187,7 @@ function SearchPageContent() {
       />
 
       <main className="mx-auto flex w-full max-w-[1280px] flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
-        <BenefitsBar routeSummary={routeSummary} />
+      
 
         <div className="grid gap-5 xl:grid-cols-[300px_minmax(0,1fr)]">
           <Sidebar
@@ -201,46 +201,7 @@ function SearchPageContent() {
           />
 
           <section className="space-y-6">
-            <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-              <div className="rounded-[28px] border border-[#cfe6f7] bg-[linear-gradient(180deg,#ffffff_0%,#eef8ff_100%)] px-6 py-6 text-[#12344a] shadow-[0_18px_50px_rgba(21,89,143,0.08)]">
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#1486d9]">
-                  Booking overview
-                </p>
-                <h1 className="mt-2 text-[28px] font-bold leading-tight">
-                  {filteredCabs.length} cabs ready for {form.from} to {form.to}
-                </h1>
-                
-
-                <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                  <div className="rounded-[20px] border border-[#dcebf6] bg-white px-4 py-3">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#1486d9]">
-                      Route
-                    </p>
-                    <p className="mt-2 text-[16px] font-semibold text-[#12344a]">
-                      {form.from} to {form.to}
-                    </p>
-                  </div>
-                  <div className="rounded-[20px] border border-[#dcebf6] bg-white px-4 py-3">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#1486d9]">
-                      Active filters
-                    </p>
-                    <p className="mt-2 text-[16px] font-semibold text-[#12344a]">
-                      {activeFilterCount > 0 ? activeFilterCount : 'None'}
-                    </p>
-                  </div>
-                  <div className="rounded-[20px] border border-[#dcebf6] bg-white px-4 py-3">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#1486d9]">
-                      Lowest fare
-                    </p>
-                    <p className="mt-2 text-[16px] font-semibold text-[#12344a]">
-                      {lowestFare ? `Rs ${lowestFare.toLocaleString('en-IN')}` : 'Unavailable'}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <PromotionBanner />
-            </div>
+           
 
 
 
