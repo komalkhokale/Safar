@@ -118,7 +118,7 @@ export default function PaymentSuccess({
   bookingId,
   amount,
   details,
-  onViewBooking,
+  onViewBooking, 
   onSearchMore,
 }: PaymentSuccessProps) {
   const router = useRouter();
