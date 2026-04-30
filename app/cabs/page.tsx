@@ -158,9 +158,9 @@ export default function HomePage() {
                       title="Travel by cab, travel smart"
                       backgroundImage="./media/cabs/cabs-banner.jpg"
                     />
-                    <div className="w-full max-w-4xl mx-auto px-4 -mt-16 relative z-10">
-                      <CabSearch />
-                    </div>
+                      <div className="w-full max-w-6xl mx-auto px-4 -mt-16 relative z-10">
+                        <CabSearch />
+                      </div>
                   </div>
 
 

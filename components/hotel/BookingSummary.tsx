@@ -33,7 +33,7 @@ export default function BookingSummary({
     const totalPrice = roomTotal + cityTax + serviceFee;
 
     return (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden sticky top-4">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden sticky top-4 mt-7">
             {/* Hotel image */}
             <div className="relative h-40">
                 <img
