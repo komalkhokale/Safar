@@ -11,7 +11,7 @@ interface Props {
 export default function PremiumHotelCard({ hotel }: Props) {
   if (!hotel) return null;
 
-  return (
+  return (  
     <Link href={`/hotels/${hotel.id}`}>
       <div className="relative w-[260px] h-[320px] rounded-2xl overflow-hidden group cursor-pointer">
         {/* IMAGE */}
