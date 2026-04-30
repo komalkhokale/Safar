@@ -726,6 +726,7 @@ body{
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
 
 .flights-page {
   display: flex;
