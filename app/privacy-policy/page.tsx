@@ -257,18 +257,7 @@ export default function PrivacyPolicy() {
                         how we handle your data when you book with us.
                     </p>
 
-                    <div className="flex flex-wrap gap-8 mt-8">
-                        {[
-                            { label: "Data encrypted", value: "256-bit SSL" },
-                            { label: "Retention max", value: "7 years" },
-                            { label: "Breach response", value: "72 hours" },
-                        ].map((s) => (
-                            <div key={s.label} className="flex flex-col gap-0.5">
-                                <span className="text-white font-semibold text-lg">{s.value}</span>
-                                <span className="text-blue-300 text-xs">{s.label}</span>
-                            </div>
-                        ))}
-                    </div>
+                    
                 </div>
             </div>
 
@@ -310,19 +299,7 @@ export default function PrivacyPolicy() {
                 {/* Main content */}
                 <main className="flex-1 min-w-0 space-y-3">
 
-                    {/* Notice */}
-                    <div className="flex gap-3 bg-amber-50 border border-amber-200 rounded-xl px-5 py-4">
-                        <Info size={17} className="text-amber-600 flex-shrink-0 mt-0.5" />
-                        <div>
-                            <p className="text-sm font-semibold text-amber-800 mb-0.5">
-                                Please read carefully
-                            </p>
-                            <p className="text-sm text-amber-700 leading-relaxed">
-                                This policy applies to all services offered by YourTravel Pvt. Ltd.
-                                By using our platform, you agree to the practices described here.
-                            </p>
-                        </div>
-                    </div>
+                    
 
                     {/* Sections */}
                     {sections.map((section) => {

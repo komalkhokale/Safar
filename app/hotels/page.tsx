@@ -32,9 +32,7 @@ export default function HotelsPage() {
             <h1 className="text-3xl font-bold drop-shadow-lg">
               Book your stay with Cognexia Safar
             </h1>
-            <p className="text-sm mt-2 text-white/80">
-              1,480,086 rooms around the world are waiting for you!
-            </p>
+           
           </div>
         </div>
 

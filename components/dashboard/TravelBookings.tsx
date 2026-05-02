@@ -1,6 +1,9 @@
-"use client"
-import { useState } from "react";
-import { Calendar, MapPin, Users, Info, Plane, Hotel, Train, Car } from "lucide-react";
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import { Calendar, MapPin, Users, Info, Plane, Hotel, Train, Car, ChevronDown } from "lucide-react";
+import BoardingPass from "@/components/flight/BoardingPass";
+// ─── Types ────────────────────────────────────────────────────────────────────
 
 type StatusType = "upcoming" | "completed" | "cancelled";
 type BookingType = "hotel" | "flight" | "train" | "cab";
@@ -16,6 +19,7 @@ interface Booking {
   extra: string;
   amount: string;
 }
+
 const BOOKINGS: Booking[] = [
   {
     id: "MUM2024001",
@@ -113,7 +117,7 @@ const STATUS_TABS: { key: StatusType; label: string }[] = [
   { key: "cancelled", label: "Cancelled" },
 ];
 
-const TYPE_TABS: { key: BookingType | "all"; label: string; Icon: React.ElementType }[] = [
+const TYPE_OPTIONS: { key: BookingType | "all"; label: string; Icon: React.ElementType }[] = [
   { key: "all", label: "All", Icon: () => <span className="text-sm">☰</span> },
   { key: "hotel", label: "Hotels", Icon: Hotel },
   { key: "flight", label: "Flights", Icon: Plane },
@@ -128,8 +132,6 @@ const TYPE_LABELS: Record<BookingType, string> = {
   cab: "Cab",
 };
 
-// ─── Badge ────────────────────────────────────────────────────────────────────
-
 const statusStyles: Record<StatusType, string> = {
   upcoming: "bg-blue-100 text-blue-700",
   completed: "bg-gray-100 text-gray-600",
@@ -138,15 +140,11 @@ const statusStyles: Record<StatusType, string> = {
 
 function StatusBadge({ status }: { status: StatusType }) {
   return (
-    <span
-      className={`px-3 py-1 text-xs font-medium rounded-full capitalize ${statusStyles[status]}`}
-    >
+    <span className={`px-3 py-1 text-xs font-medium rounded-full capitalize ${statusStyles[status]}`}>
       {status}
     </span>
   );
 }
-
-// ─── Booking Card ─────────────────────────────────────────────────────────────
 
 const typeIcons: Record<BookingType, React.ElementType> = {
   hotel: Hotel,
@@ -154,6 +152,72 @@ const typeIcons: Record<BookingType, React.ElementType> = {
   train: Train,
   cab: Car,
 };
+
+function TypeDropdown({
+  activeType,
+  onChange,
+}: {
+  activeType: BookingType | "all";
+  onChange: (type: BookingType | "all") => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const selected = TYPE_OPTIONS.find((o) => o.key === activeType)!;
+  const SelectedIcon = selected.Icon;
+
+  return (
+    <div className="relative" ref={ref}>
+      {/* Trigger Button */}
+      <button
+        onClick={() => setOpen((prev) => !prev)}
+        className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-gray-600 bg-white border border-gray-200 rounded-lg hover:border-gray-300 hover:text-gray-800 transition-all duration-150"
+      >
+        <SelectedIcon size={14} />
+        <span>{selected.label}</span>
+        <ChevronDown
+          size={14}
+          className={`ml-0.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {/* Dropdown Menu */}
+      {open && (
+        <div className="absolute right-0 mt-1.5 w-40 bg-white border border-gray-200 rounded-xl shadow-lg z-50 py-1 overflow-hidden">
+          {TYPE_OPTIONS.map(({ key, label, Icon }) => (
+            <button
+              key={key}
+              onClick={() => {
+                onChange(key);
+                setOpen(false);
+              }}
+              className={`w-full flex items-center gap-2.5 px-3.5 py-2 text-sm transition-colors duration-100 ${
+                activeType === key
+                  ? "bg-blue-50 text-blue-700 font-medium"
+                  : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+              }`}
+            >
+              <Icon size={14} />
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── Booking Card ─────────────────────────────────────────────────────────────
 
 function BookingCard({
   booking,
@@ -221,12 +285,17 @@ function BookingCard({
 
 function EmptyState({ type, status }: { type: string; status: string }) {
   const Icon = type === "all" ? Calendar : typeIcons[type as BookingType] ?? Calendar;
-  const label = type === "all" ? "bookings" : `${TYPE_LABELS[type as BookingType]?.toLowerCase()} bookings`;
+  const label =
+    type === "all"
+      ? "bookings"
+      : `${TYPE_LABELS[type as BookingType]?.toLowerCase()} bookings`;
 
   return (
     <div className="flex flex-col items-center justify-center py-16 text-gray-400">
       <Icon size={36} strokeWidth={1.2} className="mb-3" />
-      <p className="text-sm">No {status} {label}</p>
+      <p className="text-sm">
+        No {status} {label}
+      </p>
     </div>
   );
 }
@@ -250,42 +319,33 @@ export default function TravelBookings() {
 
   return (
     <div className="max-w-2xl px-2 py-6">
-     
-      <div className="flex gap-0 mb-6 border-b border-gray-200">
-        {STATUS_TABS.map(({ key, label }) => (
-          <button
-            key={key}
-            onClick={() => setActiveStatus(key)}
-            className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors duration-150 ${
-              activeStatus === key
-                ? "text-blue-600 border-blue-600"
-                : "text-gray-500 border-transparent hover:text-gray-700"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
+
+      {/* Status Tabs + Dropdown — same row */}
+      <div className="flex items-center justify-between border-b border-gray-200 mb-6">
+        {/* Left: Status Tabs */}
+        <div className="flex gap-0">
+          {STATUS_TABS.map(({ key, label }) => (
+            <button
+              key={key}
+              onClick={() => setActiveStatus(key)}
+              className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors duration-150 ${
+                activeStatus === key
+                  ? "text-blue-600 border-blue-600"
+                  : "text-gray-500 border-transparent hover:text-gray-700"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {/* Right: Type Dropdown */}
+        <div className="pb-1">
+          <TypeDropdown activeType={activeType} onChange={setActiveType} />
+        </div>
       </div>
 
-     
-      <div className="flex gap-2 mb-6 flex-wrap">
-        {TYPE_TABS.map(({ key, label, Icon }) => (
-          <button
-            key={key}
-            onClick={() => setActiveType(key)}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 text-sm rounded-full border transition-all duration-150 ${
-              activeType === key
-                ? "bg-blue-50 text-blue-700 border-blue-200 font-medium"
-                : "bg-white text-gray-500 border-gray-200 hover:border-gray-300 hover:text-gray-700"
-            }`}
-          >
-            <Icon size={14} />
-            {label}
-          </button>
-        ))}
-      </div>
-
- 
+      {/* Booking List */}
       {filtered.length === 0 ? (
         <EmptyState type={activeType} status={activeStatus} />
       ) : (

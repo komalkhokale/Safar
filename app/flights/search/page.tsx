@@ -38,7 +38,14 @@ export default function Page() {
   }, [filters]);
 
   return (<>
-   <Flightsearch />
+
+
+  <div className="w-full bg-slate-50 min-h-screen py-6">
+        
+        {/* Main centered wrapper */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          
+             <Flightsearch />
   <div className="flights-page">
       <FlightFilterPanel
         airlines={uniqueAirlines}
@@ -62,6 +69,10 @@ export default function Page() {
         )}
       </div>
     </div>
+  
+        </div>
+      </div>
+
   </>
     
   );

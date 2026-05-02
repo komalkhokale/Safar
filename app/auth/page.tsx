@@ -170,9 +170,10 @@ export default function AuthPage() {
 
     if (!signupName.trim()) { setSignupError("Please enter your full name."); return; }
     if (!signupEmail.trim() || !signupEmail.includes("@")) { setSignupError("Please enter a valid email."); return; }
+     if (!/^[0-9]{10}$/.test(signupPhone)) { setSignupError("Please enter a valid 10-digit mobile number."); return; }
     if (signupPassword.length < 6) { setSignupError("Password must be at least 6 characters."); return; }
     if (signupPassword !== signupConfirmPassword) { setSignupError("Passwords do not match."); return; }
-    if (!/^[0-9]{10}$/.test(signupPhone)) { setSignupError("Please enter a valid 10-digit mobile number."); return; }
+   
 
     saveUserToStorage(signupName.trim(), signupEmail.trim());
     router.push("/");
@@ -248,7 +249,7 @@ export default function AuthPage() {
                 icon={isPhone ? Phone : Mail}
               />
 
-              {loginInput.length > 0 && !isPhone && (
+              {/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginInput) && !isPhone && (
                 <>
                   <InputField
                     label="Password"
@@ -318,67 +319,84 @@ export default function AuthPage() {
           )}
 
           {activeTab === "signup" && (
-            <div className="flex flex-col gap-4 flex-1">
-              <InputField label="Full Name" type="text" placeholder="Your full name" value={signupName} onChange={(v) => { setSignupName(v); setSignupError(""); }} icon={User} />
-              <InputField label="Email Address" type="email" placeholder="you@example.com" value={signupEmail} onChange={(v) => { setSignupEmail(v); setSignupError(""); }} icon={Mail} />
-              <InputField
-                label="Password"
-                type={showSignupPwd ? "text" : "password"}
-                placeholder="Min. 6 characters"
-                value={signupPassword}
-                onChange={(v) => { setSignupPassword(v); setSignupError(""); }}
-                icon={Lock}
-                rightSlot={
-                  <button type="button" onClick={() => setShowSignupPwd(!showSignupPwd)} className="text-slate-400 hover:text-slate-600">
-                    {showSignupPwd ? <EyeOff size={16} /> : <Eye size={16} />}
-                  </button>
-                }
-              />
+  <div className="flex flex-col gap-4 flex-1">
+    
+    <InputField 
+      label="Full Name" 
+      type="text" 
+      placeholder="Your full name" 
+      value={signupName} 
+      onChange={(v) => { setSignupName(v); setSignupError(""); }} 
+      icon={User} 
+    />
+    
+    <InputField 
+      label="Email Address" 
+      type="email" 
+      placeholder="you@example.com" 
+      value={signupEmail} 
+      onChange={(v) => { setSignupEmail(v); setSignupError(""); }} 
+      icon={Mail} 
+    />
 
-              <InputField
-                label="Confirm Password"
-                type="password"
-                placeholder="Re-enter your password"
-                value={signupConfirmPassword}
-                onChange={(v) => { setSignupConfirmPassword(v); setSignupError(""); }}
-                icon={Lock}
-              />
+    <div className="flex flex-col gap-1.5">
+      <label className="text-sm font-medium text-slate-700">Mobile Number</label>
+      <div className="flex gap-2">
+        <div className="flex items-center gap-1.5 px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-600 font-medium flex-shrink-0">
+          🇮🇳 <span>+91</span>
+        </div>
+        <div className="relative flex-1 flex items-center">
+          <Phone size={16} className="absolute left-3.5 text-slate-400 pointer-events-none" />
+          <input
+            type="tel"
+            placeholder="10-digit number"
+            maxLength={10}
+            value={signupPhone}
+            onChange={(e) => { setSignupPhone(e.target.value.replace(/\D/g, "")); setSignupError(""); }}
+            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+          />
+        </div>
+      </div>
+    </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-slate-700">Mobile Number</label>
-                <div className="flex gap-2">
-                  <div className="flex items-center gap-1.5 px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-600 font-medium flex-shrink-0">
-                    🇮🇳 <span>+91</span>
-                  </div>
-                  <div className="relative flex-1 flex items-center">
-                    <Phone size={16} className="absolute left-3.5 text-slate-400 pointer-events-none" />
-                    <input
-                      type="tel"
-                      placeholder="10-digit number"
-                      maxLength={10}
-                      value={signupPhone}
-                      onChange={(e) => { setSignupPhone(e.target.value.replace(/\D/g, "")); setSignupError(""); }}
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
-                    />
-                  </div>
-                </div>
-              </div>
+    <InputField
+      label="Password"
+      type={showSignupPwd ? "text" : "password"}
+      placeholder="Min. 6 characters"
+      value={signupPassword}
+      onChange={(v) => { setSignupPassword(v); setSignupError(""); }}
+      icon={Lock}
+      rightSlot={
+        <button type="button" onClick={() => setShowSignupPwd(!showSignupPwd)} className="text-slate-400 hover:text-slate-600">
+          {showSignupPwd ? <EyeOff size={16} /> : <Eye size={16} />}
+        </button>
+      }
+    />
 
-              {signupError && (
-                <p className="text-xs text-red-500 bg-red-50 border border-red-100 rounded-lg px-3 py-2">
-                  {signupError}
-                </p>
-              )}
+    <InputField
+      label="Confirm Password"
+      type="password"
+      placeholder="Re-enter your password"
+      value={signupConfirmPassword}
+      onChange={(v) => { setSignupConfirmPassword(v); setSignupError(""); }}
+      icon={Lock}
+    />
 
-              <button
-                onClick={handleSignup}
-                className="mt-auto w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-sm font-semibold shadow-sm shadow-blue-200 transition-all"
-              >
-                Create Account
-                <ArrowRight size={16} />
-              </button>
-            </div>
-          )}
+    {signupError && (
+      <p className="text-xs text-red-500 bg-red-50 border border-red-100 rounded-lg px-3 py-2">
+        {signupError}
+      </p>
+    )}
+
+    <button
+      onClick={handleSignup}
+      className="mt-auto w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-sm font-semibold shadow-sm shadow-blue-200 transition-all"
+    >
+      Create Account
+      <ArrowRight size={16} />
+    </button>
+  </div>
+)}
         </div>
       </div>
     </div>
