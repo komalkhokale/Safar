@@ -13,7 +13,7 @@ export function savePendingTrainBooking(payload: BookingConfirmPayload) {
 export function loadPendingTrainBooking(): BookingConfirmPayload | null {
   if (typeof window === "undefined") {
     return null;
-  }
+  } 
 
   const raw = window.sessionStorage.getItem(PENDING_TRAIN_BOOKING_KEY);
 
