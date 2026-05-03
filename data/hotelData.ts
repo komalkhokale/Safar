@@ -58,9 +58,9 @@ export const HOTELS: Hotel[] = [
     description:
       "Experience the vibrant Nørrebro neighborhood from our boutique hotel. Blending Scandinavian design with warm hospitality, we offer a perfect base for exploring Copenhagen's culture, cafes, and nightlife. Our stylish rooms feature modern amenities while preserving the historic charm of the building.",
     location: {
-      city: "Copenhagen",
+      city: "Delhi",
       country: "Denmark",
-      address: "Nørrebrogade 9, 10115 Copenhagen, Denmark",
+      address: "Nørrebrogade 9, 10115 Delhi, Denmark",
       distanceFromCenter: "0.6 km from city centre",
       coordinates: { lat: 55.6867, lng: 12.5559 },
     },

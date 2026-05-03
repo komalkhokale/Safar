@@ -58,8 +58,9 @@ function useAuth() {
     }, []);
 
     const logout = () => {
-        localStorage.removeItem("navbar_user");
-        setUser(null);
+      localStorage.removeItem("navbar_user");
+      setUser(null);
+      window.location.href = "/"; // 🔥 ADD THIS LINE
     };
 
     return { user, logout };

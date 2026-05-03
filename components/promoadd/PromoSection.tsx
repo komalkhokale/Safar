@@ -20,8 +20,6 @@ interface PromoSectionData {
 interface PromoSectionsProps {
   type?: string; // Filter by type
 }
-
-// ─── Data ────────────────────────────────────────────────────────────────────
 const sections: PromoSectionData[] = [
   {
     title: "Hotel Offers",
@@ -104,8 +102,6 @@ const sections: PromoSectionData[] = [
     ],
   },
 ];
-
-// ─── Card ─────────────────────────────────────────────────────────────────────
 const PromoCardItem: React.FC<{ card: PromoCard }> = ({ card }) => {
   return (
     <div className="relative rounded-2xl overflow-hidden h-[200px]">
@@ -135,7 +131,6 @@ const PromoCardItem: React.FC<{ card: PromoCard }> = ({ card }) => {
   );
 };
 
-// ─── Section ──────────────────────────────────────────────────────────────────
 const PromoSection: React.FC<{ section: PromoSectionData }> = ({ section }) => {
   return (
     <div className="mb-10">

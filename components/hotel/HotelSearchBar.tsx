@@ -1,4 +1,3 @@
-
 "use client";
 // ============================================================
 // components/hotel/HotelSearchBar.tsx
@@ -120,7 +119,7 @@ export default function HotelSearchBar({
                                     <div className="flex items-center gap-2">
                                         <CiLocationOn /> {city}
                                     </div>
-                                    
+
                                 </div>
                             ))}
                         </div>
@@ -210,7 +209,7 @@ export default function HotelSearchBar({
                                     {city}
                                 </div>
                                 </div>
-                            
+
                         ))}
                     </div>
                 )}
