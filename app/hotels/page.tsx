@@ -18,7 +18,7 @@ export default function HotelsPage() {
   return (
   
   <>
-    <div className="min-h-screen mt-22">
+    <div className="min-h-screen">
       {/* ── Hero section ──────────────────────────────────── */}
       <section className="relative">
         {/* Background image */}
