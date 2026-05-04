@@ -284,8 +284,7 @@ export const BERTH_OPTIONS = [
 export const FOOD_OPTIONS = [
     "Regular",
     "Veg",
-    "Jain",
-    "Diabetic Friendly",
+    "Non-Veg",
 ] as const;
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────

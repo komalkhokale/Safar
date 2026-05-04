@@ -24,7 +24,7 @@ export default function Sidebar() {
 
   return (
     <aside className="sticky top-0 h-screen w-64 bg-white border-r border-gray-200 fixed left-0 h-screen overflow-y-auto">
-      {/* Profile Header */}
+      
       <div className="p-6 border-b border-gray-200">
         <div className="flex items-center gap-3">
           <div>
@@ -34,9 +34,9 @@ export default function Sidebar() {
         </div>
       </div>
 
-      {/* Navigation */}
+    
       <nav className="p-4">
-        {/* Dashboard */}
+       
         <Link
           href="/dashboard"
           className={`flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-colors ${
@@ -50,7 +50,7 @@ export default function Sidebar() {
           
         </Link>
 
-        {/* Bookings */}
+       
         <Link
           href="/dashboard/bookings"
           className={`flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-colors ${
@@ -64,7 +64,7 @@ export default function Sidebar() {
           
         </Link>
 
-        {/* Profile (Direct Link) */}
+        
         <Link
           href="/dashboard/profile/personal"
           className={`flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-colors ${
@@ -78,7 +78,7 @@ export default function Sidebar() {
          
         </Link>
 
-        {/* Support (Collapsible) */}
+       
         <div className="mb-2">
           <button
             onClick={() => setIsSupportOpen(!isSupportOpen)}
@@ -114,6 +114,7 @@ export default function Sidebar() {
             </div>
           )}
         </div>
+        
       </nav>
     </aside>
   );
