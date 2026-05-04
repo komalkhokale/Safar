@@ -8,7 +8,7 @@ function page() {
   return (
    <>
 
-   <div className="relative">
+   <div className="relative mt-5">
                <TripsterHero
                  title="Travel by cabs, travel smart"
                  backgroundImage="./media/cabs/cabs-banner.jpg"

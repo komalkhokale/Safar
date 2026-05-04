@@ -24,7 +24,7 @@ export default function FlightsPage() {
   return (
     <>
    
-      <div className="relative">
+      <div className="relative mt-5">
         <TripsterHero
           title="Travel by flight, travel smart"
           backgroundImage="./media/flights/flight-banner.jpg"/>

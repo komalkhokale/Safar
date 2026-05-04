@@ -18,7 +18,7 @@ export const metadata = {
 export default function TrainsPage() {
   return (
     <>
-     <div className="relative">
+     <div className="relative mt-5">
             <TripsterHero
               title="Travel by train, travel smart"
               backgroundImage="./media/trains/trains-banner.jpg"
