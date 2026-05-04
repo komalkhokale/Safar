@@ -68,7 +68,7 @@ function Page() {
         dateOfBirth: "06/06/1996",
         emailAddress: "thedummytestmail@gmail.com",
         countryCode: "+91",
-        phoneNumber: "8424906696",
+        phoneNumber: "1234567890",
     });
 
     const [saved, setSaved] = useState(false);
