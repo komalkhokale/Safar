@@ -15,7 +15,7 @@ export interface TravellerFormData {
 }
 
 const TravellerDetails: React.FC<TravellerDetailsProps> = ({
-  defaultPhone = "+91 - 8424906696",
+  defaultPhone = "+91 - 1234567890",
   onSubmit,
 }) => {
   const router = useRouter(); // ✅ component च्या आत

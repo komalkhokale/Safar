@@ -563,7 +563,7 @@ export default function TravellerDetailsForm() {
   const [hasGST, setHasGST] = useState<boolean>(false);
   const [booking, setBooking] = useState<BookingDetails>({
     countryCode: "91",
-    mobile: "8424906696",
+    mobile: "1234567890",
     email: "",
   });
 
