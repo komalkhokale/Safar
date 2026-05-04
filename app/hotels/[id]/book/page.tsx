@@ -1005,7 +1005,7 @@ function ConfirmStep({ data, hotel, room, checkIn, checkOut, nights, guests, tot
           alignItems: "center",
           marginBottom: 20,
         }}
-      >
+      >  
         <div>
           <div style={{ fontSize: 13, color: "#fff" }}>Total Amount Payable</div>
           <div style={{ fontSize: 28, fontWeight: 800, color: "#fff", marginTop: 2 }}>

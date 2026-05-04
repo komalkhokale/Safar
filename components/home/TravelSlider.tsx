@@ -115,13 +115,13 @@ export default function TravelSlider() {
           width: 100%;
           padding: 0 24px;
           box-sizing: border-box;
-          // margin-top:5rem;
+          margin-top:1rem;
         }
 
         /* ── Center wrapper with max-width ── */
         .ts-wrapper {
           max-width: 1400px;
-          width: 100%;
+          width: 100%;   
           margin: 0 auto;
         }
 
