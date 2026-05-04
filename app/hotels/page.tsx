@@ -79,7 +79,9 @@ export const metadata = {
 
 export default function HotelsPage() {
   return (
-    <>
+  <>
+  
+
       <div className="min-h-screen mt-[72px]">
 
         {/* ── Hero section ───────────────── */}
@@ -104,6 +106,8 @@ export default function HotelsPage() {
                 1,480,086 rooms around the world are waiting for you!
               </p>
             </div>
+
+
           </div>
 
           {/* SEARCH BAR */}

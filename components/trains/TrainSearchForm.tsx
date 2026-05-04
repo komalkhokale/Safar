@@ -282,10 +282,9 @@ export default function TrainSearchForm() {
                         key={mode}
                         type="button"
                         onClick={() => setSelectedTripMode(mode)}
-                        className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition ${selectedTripMode === mode
-                                ? "bg-blue-100 text-blue-700 shadow-sm"
-                                : "bg-slate-100 text-slate-800 hover:bg-slate-200"
-                            }`}
+                        className={`rounded-full px-5 py-2  text-[13px] font-semibold transition border ${selectedTripMode === mode
+  ? "bg-blue-100 border-blue-200  text-blue-600"
+  : "bg-white border-slate-200 text-slate-500 hover:border-blue-200 hover:text-blue-500"}`}
                     >
                         {mode}
                     </button>
@@ -435,9 +434,9 @@ export default function TrainSearchForm() {
                         />
                         <button
                             type="submit"
-                            className="inline-flex h-[52px] w-full items-center justify-center rounded-[18px] bg-[#2563eb] px-6 text-[0.98rem] font-semibold text-white shadow-[0_14px_28px_rgba(37,99,235,0.26)] transition hover:bg-[#1d4ed8] lg:min-w-[144px] lg:w-auto"
+                            className="inline-flex px-5 py-3 w-full items-center justify-center rounded-xl bg-[#2563eb] text-[0.98rem] font-semibold text-white shadow-[0_14px_28px_rgba(37,99,235,0.26)] transition hover:bg-[#1d4ed8] lg:w-auto"
                         >
-                            <Search className="mr-2 h-4 w-4" />
+                           
                             Search
                         </button>
                     </div>

@@ -30,7 +30,7 @@ export default function TrainsPage() {
           </div>
           <DealsOffers defaultCategory="train" />
            <PromoSections type="Train" />
-   
+    
     </>
      
   );

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 interface Cab {
   id: number;
@@ -225,7 +226,7 @@ export default function CabResult() {
   const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
   const [selectedModels, setSelectedModels] = useState<string[]>([]);
   const [selectedFuels, setSelectedFuels] = useState<string[]>([]);
-
+  const router = useRouter();
   const toggleItem = (
     list: string[],
     setList: (v: string[]) => void,
@@ -362,36 +363,7 @@ export default function CabResult() {
 
       {/* ── Main panel ── */}
       <div className="flex flex-col flex-1 min-w-0">
-        {/* Duration tabs */}
-        <div className="flex items-center gap-1.5 px-4 py-3 border-b border-gray-100 overflow-x-auto scrollbar-hide bg-white">
-          {DURATIONS.map((d, i) => (
-            <button
-              key={i}
-              onClick={() => setActiveDuration(i)}
-              className={`flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap ${
-                activeDuration === i
-                  ? "bg-blue-600 text-white shadow-sm shadow-blue-200"
-                  : "text-gray-500 hover:text-gray-800 hover:bg-gray-100 border border-gray-200"
-              }`}
-            >
-              {d.label}–{d.kms} Kms
-            </button>
-          ))}
-        </div>
-
-        {/* Rate info */}
-        <div className="px-4 py-2.5 bg-blue-50/60 border-b border-blue-100">
-          <p className="text-xs text-gray-500">
-            Rates for{" "}
-            <span className="font-semibold text-gray-700">{dur.kms} Kms</span>{" "}
-            approx distance &nbsp;|&nbsp;{" "}
-            <span className="font-semibold text-gray-700">
-              {dur.hrs} hr{dur.hrs > 1 ? "s" : ""}
-            </span>{" "}
-            approx time
-          </p>
-        </div>
-
+      
         {/* Cab cards */}
         <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3">
           {filteredCabs.length === 0 ? (
@@ -451,7 +423,7 @@ export default function CabResult() {
                     <p className="text-lg font-bold text-gray-900">₹{cab.price}</p>
                     <p className="text-xs text-gray-400">+ ₹{cab.tax} taxes & charges</p>
                   </div>
-                  <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-semibold rounded-lg transition-all duration-150 shadow-sm shadow-blue-200 whitespace-nowrap">
+                  <button onClick={() => router.push('/cabs/review')}  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-semibold rounded-lg transition-all duration-150 shadow-sm shadow-blue-200 whitespace-nowrap">
                     Select Cab
                   </button>
                 </div>

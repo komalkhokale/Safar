@@ -8,7 +8,7 @@ import DealsOffers from "@/components/home/DealsOffers ";
 import ImportantInformation from "@/components/flight/FlightInformation";
 import PartnerLogosSlider from '@/components/common/PartnerLogosSlider'
 import PromoSections from '@/components/promoadd/PromoSection';
-import BentoGrid, { hotelItems, flightItems, trainItems } from "@/components/layout/Bento";
+
 import FareSummary from '@/components/flight/Faresummary';
 import TravellerDetailsForm from '@/components/flight/TravellerDetails';
 
@@ -35,7 +35,7 @@ export default function FlightsPage() {
 
       <DealsOffers defaultCategory="flight"/>
       <PromoSections type="Flight" />
-      <BentoGrid items={flightItems} className="max-w-[1400px] mx-auto px-4 mt-10" />
+  
      
       <PartnerLogosSlider context="flights" />
     </>
