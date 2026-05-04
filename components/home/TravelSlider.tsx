@@ -124,7 +124,7 @@ export default function TravelSlider() {
           width: 100%;   
           margin: 0 auto;
         }
-
+  
         /* ── Rounded card wrapper ── */
         .ts-card {
           border-radius: 24px;

@@ -76,7 +76,7 @@ export default function DownloadSection() {
                 {/* RIGHT IMAGE */}
                 <div className="w-full lg:w-[35%] flex justify-center lg:justify-end">
                     <div className="relative w-[250px] sm:w-[320px] lg:w-[400px] h-[300px] sm:h-[380px] lg:h-[460px]">
-                        <Image
+                        <img
                             src="/media/home/app-banner.png"
                             alt="app"
                             fill

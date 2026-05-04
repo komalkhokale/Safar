@@ -1099,8 +1099,65 @@ export default function HotelBookPage() {
     setIsSubmitting(false);
   }
 
+  const selectedAddons = [
+    formData.breakfast && "Breakfast Included",
+    formData.airportPickup && "Airport Transfer",
+    formData.lateCheckout && "Late Check-out",
+    formData.spa && "Spa Package",
+  ].filter(Boolean);
+
   if (bookingRef) {
-    return <PaymentSuccess type="hotel" />;
+    return (
+      <PaymentSuccess
+        type="hotel"
+        details={[
+          { label: "Booking ID", value: bookingRef, mono: true, accent: true },
+          { label: "Hotel", value: hotel.name },
+          { label: "Check-in", value: formatDate(checkIn) },
+          { label: "Check-out", value: formatDate(checkOut) },
+          {
+            label: "Guests",
+            value: `${formData.adults} Adults, ${formData.children} Children`,
+          },
+
+          {
+            label: "Room Preference",
+            value:
+              formData.roomPreference === "high"
+                ? "High Floor"
+                : formData.roomPreference === "quiet"
+                  ? "Quiet Room"
+                  : formData.roomPreference === "sea"
+                    ? "Sea View"
+                    : formData.roomPreference === "ground"
+                      ? "Ground Floor"
+                      : "No Preference",
+          },
+
+          // ✅ ADD-ONS HERE
+          {
+            label: "Add-ons",
+            value:
+              selectedAddons.length > 0 ? selectedAddons.join(", ") : "None",
+          },
+
+          {
+            label: "Guest Name",
+            value: `${formData.firstName} ${formData.lastName}`,
+          },
+          { label: "Email", value: formData.email },
+          { label: "Phone", value: formData.phone },
+
+          {
+            separator: true,
+            label: "Amount Paid",
+            value: formatINR(totalPrice),
+            accent: true,
+          },
+          { label: "Status", value: "Confirmed" },
+        ]}
+      />
+    );
   }
 
   const summaryCard = (
@@ -1205,7 +1262,7 @@ export default function HotelBookPage() {
               onClick={handleNext}
               disabled={isSubmitting}
               style={{
-                width: "100%",
+                width: "20%",
                 padding: "16px",
                 borderRadius: 14,
                 background: isSubmitting ? "#e5e7eb" : "linear-gradient(135deg, #2563eb 0%, #1e40af 100%)",
@@ -1240,9 +1297,9 @@ export default function HotelBookPage() {
               ) : step === 2 ? (
                 "🔒 Confirm & Pay " + formatINR(totalPrice)
               ) : step === 1 ? (
-                "Review Booking →"
+                "Review Booking "
               ) : (
-                "Continue to Payment →"
+                "Continue"
               )}
             </button>
           </div>
