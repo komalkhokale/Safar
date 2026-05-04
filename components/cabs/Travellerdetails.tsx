@@ -1,9 +1,13 @@
-import React, { useState } from "react";
+"use client";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 interface TravellerDetailsProps {
   defaultPhone?: string;
   onSubmit?: (data: TravellerFormData) => void;
+  amount: number;           // amount in paise (₹500 = 50000)
+  currency?: string;
+  bookingId: string;        // unique booking reference
 }
 
 export interface TravellerFormData {
@@ -14,11 +18,22 @@ export interface TravellerFormData {
   emailId: string;
 }
 
+declare global {
+  interface Window {
+    Razorpay: any;
+  }
+}
+
 const TravellerDetails: React.FC<TravellerDetailsProps> = ({
   defaultPhone = "+91 - 1234567890",
   onSubmit,
+  amount,
+  currency = "INR",
+  bookingId,
 }) => {
-  const router = useRouter(); // ✅ component च्या आत
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<TravellerFormData>({
     pickupLocation: "",
@@ -28,6 +43,17 @@ const TravellerDetails: React.FC<TravellerDetailsProps> = ({
     emailId: "",
   });
 
+  // Razorpay script load करतो
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
@@ -35,10 +61,87 @@ const TravellerDetails: React.FC<TravellerDetailsProps> = ({
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const createOrder = async () => {
+    // तुमच्या backend API ला call करतो order create करायला
+    const res = await fetch("/api/razorpay/create-order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ amount, currency, bookingId }),
+    });
+
+    if (!res.ok) throw new Error("Order create failed");
+    const data = await res.json();
+    return data.orderId; // backend returns { orderId: "order_xxx" }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    onSubmit?.(formData);
-    router.push("/cabs/sucess"); 
+    setPaymentError(null);
+    setLoading(true);
+
+    try {
+      onSubmit?.(formData);
+
+      const orderId = await createOrder();
+
+      const options = {
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID, // .env.local मध्ये ठेवा
+        amount: amount,
+        currency: currency,
+        name: "Cab Booking",
+        description: `Booking ID: ${bookingId}`,
+        order_id: orderId,
+        prefill: {
+          name: formData.fullName,
+          email: formData.emailId,
+          contact: formData.mobileNo.replace(/\D/g, ""), // digits only
+        },
+        theme: {
+          color: "#2563EB",
+        },
+        handler: async (response: {
+          razorpay_payment_id: string;
+          razorpay_order_id: string;
+          razorpay_signature: string;
+        }) => {
+          // Payment successful — backend ला verify करा
+          const verifyRes = await fetch("/api/razorpay/verify-payment", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_signature: response.razorpay_signature,
+              bookingId,
+            }),
+          });
+
+          if (verifyRes.ok) {
+            router.push("/cabs/success");
+          } else {
+            setPaymentError("Payment verification failed. Please contact support.");
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            setLoading(false);
+            setPaymentError("Payment cancelled. Please try again.");
+          },
+        },
+      };
+
+      const razorpay = new window.Razorpay(options);
+
+      razorpay.on("payment.failed", (response: any) => {
+        setLoading(false);
+        setPaymentError(`Payment failed: ${response.error.description}`);
+      });
+
+      razorpay.open();
+    } catch (err) {
+      setLoading(false);
+      setPaymentError("Something went wrong. Please try again.");
+    }
   };
 
   return (
@@ -46,7 +149,6 @@ const TravellerDetails: React.FC<TravellerDetailsProps> = ({
       <h3 className="td-title">Traveller Details</h3>
 
       <form onSubmit={handleSubmit} className="td-form">
-        {/* Pickup Details */}
         <div className="td-section">
           <label className="td-section-label">Pickup Details</label>
           <input
@@ -56,10 +158,10 @@ const TravellerDetails: React.FC<TravellerDetailsProps> = ({
             placeholder="ENTER PICKUP LOCATION"
             value={formData.pickupLocation}
             onChange={handleChange}
+            required
           />
         </div>
 
-        {/* Traveller Contact Details */}
         <div className="td-section">
           <label className="td-section-label">Traveller Contact Details</label>
 
@@ -71,6 +173,7 @@ const TravellerDetails: React.FC<TravellerDetailsProps> = ({
               placeholder="FULL NAME"
               value={formData.fullName}
               onChange={handleChange}
+              required
             />
             <div className="td-select-wrapper">
               <select
@@ -78,6 +181,7 @@ const TravellerDetails: React.FC<TravellerDetailsProps> = ({
                 name="gender"
                 value={formData.gender}
                 onChange={handleChange}
+                required
               >
                 <option value="" disabled>GENDER</option>
                 <option value="male">Male</option>
@@ -98,6 +202,7 @@ const TravellerDetails: React.FC<TravellerDetailsProps> = ({
                 name="mobileNo"
                 value={formData.mobileNo}
                 onChange={handleChange}
+                required
               />
             </div>
             <input
@@ -107,12 +212,19 @@ const TravellerDetails: React.FC<TravellerDetailsProps> = ({
               placeholder="EMAIL ID"
               value={formData.emailId}
               onChange={handleChange}
+              required
             />
           </div>
         </div>
 
-        <button type="submit" className="td-submit-btn">
-          Continue
+        {paymentError && (
+          <p style={{ color: "red", fontSize: "14px", margin: "8px 0" }}>
+            {paymentError}
+          </p>
+        )}
+
+        <button type="submit" className="td-submit-btn" disabled={loading}>
+          {loading ? "Processing..." : "Continue & Pay"}
         </button>
       </form>
     </div>

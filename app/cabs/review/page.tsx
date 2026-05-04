@@ -51,7 +51,7 @@ const CabBookingPage: React.FC = () => {
 
           {/* Right Column */}
           <div className="cab-right-col">
-            <TravellerDetails defaultPhone="+91 - 8424906696" />
+            <TravellerDetails defaultPhone="+91 - 1234567890" />
           </div>
         </div>
       </div>
