@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 
 interface TravellerDetailsProps {
   defaultPhone?: string;
@@ -17,6 +18,8 @@ const TravellerDetails: React.FC<TravellerDetailsProps> = ({
   defaultPhone = "+91 - 8424906696",
   onSubmit,
 }) => {
+  const router = useRouter(); // ✅ component च्या आत
+
   const [formData, setFormData] = useState<TravellerFormData>({
     pickupLocation: "",
     fullName: "",
@@ -35,6 +38,7 @@ const TravellerDetails: React.FC<TravellerDetailsProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onSubmit?.(formData);
+    router.push("/cabs/sucess"); 
   };
 
   return (

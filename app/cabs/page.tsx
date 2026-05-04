@@ -11,7 +11,7 @@ function page() {
    <div className="relative">
                <TripsterHero
                  title="Travel by cabs, travel smart"
-                 backgroundImage="./media/flights/flight-banner.jpg"
+                 backgroundImage="./media/cabs/cabs-banner.jpg"
                />
                <div className="w-full max-w-4xl mx-auto px-4 -mt-16 relative z-10">
                <CabSearch/>

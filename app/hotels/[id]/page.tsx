@@ -53,7 +53,7 @@ function HotelDetail() {
   const nights = checkIn && checkOut ? calculateNights(checkIn, checkOut) : 1;
 
   return (
-    <div className="min-h-screen bg-[#f9f9f9] mt-20">
+    <div className="min-h-screen bg-[#f9f9f9]">
       {/* Breadcrumb */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center gap-2 text-sm text-gray-500">
