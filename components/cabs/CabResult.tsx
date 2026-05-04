@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 interface Cab {
   id: number;
@@ -225,7 +226,7 @@ export default function CabResult() {
   const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
   const [selectedModels, setSelectedModels] = useState<string[]>([]);
   const [selectedFuels, setSelectedFuels] = useState<string[]>([]);
-
+  const router = useRouter();
   const toggleItem = (
     list: string[],
     setList: (v: string[]) => void,
@@ -422,7 +423,7 @@ export default function CabResult() {
                     <p className="text-lg font-bold text-gray-900">₹{cab.price}</p>
                     <p className="text-xs text-gray-400">+ ₹{cab.tax} taxes & charges</p>
                   </div>
-                  <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-semibold rounded-lg transition-all duration-150 shadow-sm shadow-blue-200 whitespace-nowrap">
+                  <button onClick={() => router.push('/cabs/review')}  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-semibold rounded-lg transition-all duration-150 shadow-sm shadow-blue-200 whitespace-nowrap">
                     Select Cab
                   </button>
                 </div>

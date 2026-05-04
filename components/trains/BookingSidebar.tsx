@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { formatFareAmount } from "./helpers";
 import type { TrainFareOption } from "./helpers";
-
+import { useRouter } from "next/navigation";
 interface BookingSummaryRowProps {
     label: string;
     value: string;
@@ -56,8 +56,11 @@ export default function BookingSidebar({
     bookingError,
     onBookTicket,
 }: BookingSidebarProps) {
+    const router = useRouter();
     return (
-        <aside className="order-1 space-y-5 lg:order-2">
+        <>
+        
+          <aside className="order-1 space-y-5 lg:order-2">
             {/* Zero convenience fee */}
             <div className="rounded-2xl bg-[#DDF7F3] p-4 text-[#0B7E88]">
                 <div className="flex items-start justify-between gap-3">
@@ -79,7 +82,10 @@ export default function BookingSidebar({
                 <div className="border-b border-slate-200 p-4">
                     <button
                         type="button"
-                        onClick={onBookTicket}
+                       onClick={() => {
+    onBookTicket();
+    router.push("/trains/sucess");
+}}
                         disabled={isSubmitting}
                         className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-700 px-5 py-4 text-base font-semibold text-white shadow-[0_12px_28px_rgba(37,99,235,0.22)] disabled:cursor-not-allowed disabled:opacity-70"
                     >
@@ -146,6 +152,8 @@ export default function BookingSidebar({
             </div>
 
            
-        </aside>
+            </aside>
+        </>
+      
     );
 }

@@ -116,7 +116,7 @@ export default function Navbar() {
 
     return (
         <>
-            <nav className="fixed top-0 z-50 w-full backdrop-blur-xl bg-white/80 border-b border-slate-200/60 shadow-sm">
+            <nav className="fixed top-0 z-[9999] w-full backdrop-blur-xl bg-white/80 border-b border-slate-200/60 shadow-sm">
                 <div className="max-w-[1400px] mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-4">
 
                     {/* Logo */}

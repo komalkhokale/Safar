@@ -31,7 +31,7 @@ export default function TrainDetailHeader({
 
     return (
         <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_18px_48px_rgba(15,23,42,0.06)] sm:p-6">
-            <div className="grid gap-6 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_280px]">
+            <div className="grid gap-6 xl:grid-cols-2">
                 {/* Train Info */}
                 <div>
                     <div className="flex flex-wrap items-center gap-3">
@@ -122,19 +122,7 @@ export default function TrainDetailHeader({
                 </div>
 
                 {/* Zero convenience fee banner */}
-                <div className="rounded-2xl bg-[#DDF7F3] p-4 text-[#0B7E88]">
-                    <div className="flex items-start justify-between gap-3">
-                        <div className="flex gap-3">
-                            <BadgePercent className="mt-1 h-5 w-5 shrink-0" />
-                            <p className="text-[0.88rem] font-semibold leading-6 sm:text-[0.92rem]">
-                                Zero convenience fees for logged-in users
-                            </p>
-                        </div>
-                        <button type="button" className="text-sm font-semibold text-[#046C73] underline">
-                            Login
-                        </button>
-                    </div>
-                </div>
+                
             </div>
         </div>
     );
