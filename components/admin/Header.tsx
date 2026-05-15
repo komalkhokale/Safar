@@ -1,40 +1,26 @@
 "use client";
-
 import { Bell, Search } from "lucide-react";
 
 export default function Header() {
   return (
-    <div className="bg-white px-6 py-4 flex justify-between items-center rounded-xl shadow-sm">
-      {/* LEFT */}
-      <div>
-        <h1 className="text-lg font-semibold text-gray-900">Dashboard</h1>
+    <div className="h-16 bg-white shadow-sm flex items-center justify-between px-6">
+      <div className="flex items-center gap-3 w-full max-w-md">
+        <Search size={18} />
+        <input
+          type="text"
+          placeholder="Search anything..."
+          className="w-full outline-none text-sm"
+        />
       </div>
 
-      {/* RIGHT */}
-      <div className="flex items-center gap-4">
-        {/* SEARCH */}
-        <div className="flex items-center bg-gray-100 px-4 py-2 rounded-xl w-[220px]">
-          <Search size={16} className="text-gray-400" />
-          <input
-            placeholder="Search..."
-            className="bg-transparent outline-none ml-2 text-sm w-full"
-          />
-        </div>
+      <div className="flex items-center gap-5">
+        <Bell />
 
-        {/* BELL */}
-        <div className="bg-gray-100 p-2 rounded-full cursor-pointer hover:bg-gray-200 transition">
-          <Bell size={18} className="text-gray-600" />
-        </div>
-
-        {/* PROFILE */}
-        <div className="flex items-center gap-2 bg-gray-100 px-3 py-2 rounded-xl">
-          <div className="w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center text-sm font-semibold">
-            A
-          </div>
-
-          <div className="text-xs leading-tight">
-            <p className="font-medium text-gray-800">Admin</p>
-            <p className="text-gray-400">Super Admin</p>
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 bg-blue-500 rounded-full" />
+          <div>
+            <p className="text-sm font-medium">Admin User</p>
+            <p className="text-xs text-gray-500">Super Admin</p>
           </div>
         </div>
       </div>

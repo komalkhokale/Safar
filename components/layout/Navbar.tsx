@@ -324,7 +324,7 @@ export default function Navbar() {
         )}
       </nav>
 
-      <div className="h-[68px]" />
+      <div className="h-[68px]" /> 
     </>
   );
 }
