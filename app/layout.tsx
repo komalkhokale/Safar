@@ -1,8 +1,7 @@
+// app/layout.tsx
 import type { Metadata } from "next";
-
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import ClientLayout from "@/components/layout/ClientLayout";
 
 export const metadata: Metadata = {
   title: "Cognexia Safar",
@@ -15,15 +14,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-
-    <html
-      lang="en"
-      className={`h-full antialiased`}
-    ><head>
-        <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-        />
+    <html lang="en" className="h-full antialiased">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
           href="https://fonts.gstatic.com"
@@ -34,11 +27,8 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-
       <body className="min-h-full flex flex-col">
-        <Navbar />
-        <main   className="pt-[75px]">{children}</main>
-        <Footer />
+        <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
   );
