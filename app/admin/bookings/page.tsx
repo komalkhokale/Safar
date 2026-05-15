@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 
 type Booking = {
   id: number;
-  user: string;
+  user: string; 
   service: string;
   amount: string;
   status: "Confirmed" | "Pending" | "Cancelled";
