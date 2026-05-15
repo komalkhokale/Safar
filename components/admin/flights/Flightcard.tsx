@@ -506,20 +506,12 @@ export default function FlightDashboard() {
           marginBottom: "28px",
         }}
       >
+      
+
         <div>
-          <h1
-            style={{
-              fontSize: "22px",
-              fontWeight: "700",
-              color: "#0F172A",
-              margin: 0,
-              letterSpacing: "-0.3px",
-            }}
-          >
-            Flights Dashboard
-          </h1>
-          <p style={{ fontSize: "13px", color: "#64748B", margin: "4px 0 0" }}>
-            Flight booking analytics and partner performance overview
+          <h1 className="text-[22px] font-semibold text-gray-900">Flights Dashboard</h1>
+          <p className="text-gray-500 text-sm mt-1">
+             Flight booking analytics and partner performance overview
           </p>
         </div>
 

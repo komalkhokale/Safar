@@ -39,17 +39,20 @@ Transactions: 1,24,580
   };
 
   return (
-    <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6">
-      {/* Left */}
-      <div>
-        <h1 className="text-[42px] leading-tight font-bold text-gray-900 tracking-tight">
-          Payment Dashboard
-        </h1>
-
-        <p className="text-gray-500 mt-2 text-[17px]">
-          Monitor transactions, settlements and revenue
-        </p>
-      </div>
+    <div className="space-y-6">
+      
+      <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6">
+      
+       
+        <div>
+          <h1 className="text-[22px] font-semibold text-gray-900">
+               Payment Dashboard
+          </h1>
+          <p className="text-gray-500 text-sm mt-1">
+           Monitor transactions, settlements and revenue
+          </p>
+        </div>
+     
 
       {/* Right */}
       <div className="flex items-center gap-4 flex-wrap">
@@ -79,7 +82,9 @@ Transactions: 1,24,580
           Export PDF
         </button>
       </div>
+      </div>
     </div>
+    
   );
 };
 

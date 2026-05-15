@@ -18,7 +18,7 @@ import TopRoutes from "@/components/admin/TopRoutes";
 
 export default function Dashboard() {
   return (
-    <div className="space-y-8 max-w-[1320px] mx-auto px-4">
+    <div className="space-y-6">
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>

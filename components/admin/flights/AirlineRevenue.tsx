@@ -113,9 +113,9 @@ export default function TitanicPie(): React.ReactElement {
 
   return (
     <Box sx={{ width: "100%", textAlign: "center" }}>
-      <Typography variant="h5" gutterBottom>
+      {/* <Typography variant="h5" gutterBottom>
         Titanic survival statistics
-      </Typography>
+      </Typography> */}
       <Box sx={{ display: "flex", justifyContent: "center", height: 400 }}>
         <PieChart
           series={[

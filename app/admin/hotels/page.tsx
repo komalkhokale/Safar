@@ -249,14 +249,14 @@ export default function HotelsPage() {
   const data = periodStats[filter];
 
   return (
-    <div className="space-y-5 p-5 min-h-screen">
+    <div className="space-y-6">
       {/* Page header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-[22px] font-semibold text-gray-900">
             Hotels Dashboard
           </h1>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-gray-500 text-sm mt-1">
             Booking analytics and partner performance overview
           </p>
         </div>

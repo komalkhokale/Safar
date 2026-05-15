@@ -93,8 +93,8 @@ export default function UsersPage() {
       
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-lg font-semibold text-gray-900">Users</h1>
-          <p className="text-sm text-gray-400">Manage your users here</p>
+          <h1 className="text-[22px] font-semibold text-gray-900">Users</h1>
+          <p className="text-gray-500 text-sm mt-1">Manage your users here</p>
         </div>
 
         <button

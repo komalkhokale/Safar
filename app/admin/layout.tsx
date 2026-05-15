@@ -1,25 +1,3 @@
-// import Sidebar from "@/components/admin/Sidebar";
-// import Header from "@/components/admin/Header";
-
-// export default function AdminLayout({
-//   children,
-// }: {
-//   children: React.ReactNode;
-// }) {
-//   return (
-//     <div className="flex">
-//       {/* Sidebar */}
-//       <Sidebar />
-
-//       {/* Main */}
-//       <div className="flex-1 ml-64 bg-zinc-100 min-h-screen">
-//         <Header />
-
-//         <div className="p-6">{children}</div>
-//       </div>
-//     </div>
-//   );
-// }
 
 import Sidebar from "@/components/admin/Sidebar";
 import Header from "@/components/admin/Header";

@@ -88,14 +88,14 @@ export default function CabsPage() {
   const [timeFilter, setTimeFilter] = useState("today");
 
   return (
-    <div className="min-h-screen bg-[#f5f7fa] p-6">
+    <div className="space-y-6">
       {/* ── Page Header ── */}
       <div className="mb-7 flex items-start justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900">
+          <h1 className="text-[22px] font-semibold text-gray-900">
             Cab Dashboard
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="text-gray-500 text-sm mt-1">
             Cab booking analytics and trip management overview
           </p>
         </div>
