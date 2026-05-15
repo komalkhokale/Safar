@@ -230,5 +230,5 @@ const TravellerDetails: React.FC<TravellerDetailsProps> = ({
     </div>
   );
 };
-
+ 
 export default TravellerDetails;

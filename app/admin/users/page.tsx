@@ -51,12 +51,12 @@ export default function UsersPage() {
     u.name.toLowerCase().includes(search.toLowerCase()),
   );
 
-  // DELETE
+  
   const handleDelete = (id: number) => {
     setUsers(users.filter((u) => u.id !== id));
   };
 
-  // EDIT SAVE
+  
   const handleSave = () => {
     if (!selectedUser) return;
 
@@ -67,7 +67,7 @@ export default function UsersPage() {
     setSelectedUser(null);
   };
 
-  // ADD USER
+  
   const handleAddUser = () => {
     if (!newUser.name || !newUser.email) return;
 
@@ -90,7 +90,7 @@ export default function UsersPage() {
 
   return (
     <div className="space-y-6">
-      {/* HEADER */}
+      
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-lg font-semibold text-gray-900">Users</h1>
@@ -105,7 +105,7 @@ export default function UsersPage() {
         </button>
       </div>
 
-      {/* SEARCH */}
+  
       <div className="flex items-center bg-white px-4 py-2 rounded-xl shadow-sm w-[260px]">
         <Search size={16} className="text-gray-400" />
         <input
@@ -115,7 +115,7 @@ export default function UsersPage() {
         />
       </div>
 
-      {/* TABLE */}
+ 
       <div className="bg-white rounded-2xl shadow-sm p-4 space-y-2">
         <div className="grid grid-cols-5 text-xs text-gray-400 px-4 py-2">
           <span>User</span>
@@ -172,7 +172,7 @@ export default function UsersPage() {
         ))}
       </div>
 
-      {/* EDIT MODAL */}
+    
       {selectedUser && (
         <div className="fixed inset-0 bg-black/30 flex items-center justify-center">
           <div className="bg-white p-6 rounded-xl w-96 space-y-4">
@@ -224,7 +224,7 @@ export default function UsersPage() {
         </div>
       )}
 
-      {/* ADD USER MODAL */}
+     
       {isAddOpen && (
         <div className="fixed inset-0 bg-black/30 flex items-center justify-center">
           <div className="bg-white p-6 rounded-xl w-96 space-y-4">
