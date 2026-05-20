@@ -120,6 +120,7 @@ export default function Navbar() {
             <img
               src="/logoo.png"
               alt="Logo"
+              fill
               width={180}
               height={38}
               priority

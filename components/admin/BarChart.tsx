@@ -57,7 +57,7 @@ export default function CustomBarChart() {
 
   return (
     <div className="p-1">
-      {/* Header */}
+      
       <div className="flex items-start justify-between mb-8">
         <div>
           <h3 className="text-xl font-semibold text-gray-900">
@@ -83,7 +83,7 @@ export default function CustomBarChart() {
         </select>
       </div>
 
-      {/* Stats */}
+    
       <div className="flex items-center gap-10 mb-8">
         <div>
           <p className="text-xs text-gray-400 uppercase tracking-wide">
@@ -104,7 +104,7 @@ export default function CustomBarChart() {
         </div>
       </div>
 
-      {/* Chart */}
+  
       <ResponsiveContainer width="100%" height={340}>
         <AreaChart data={data}>
           {/* Gradient */}

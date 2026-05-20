@@ -491,13 +491,13 @@ export default function FlightDashboard() {
   return (
     <div
       style={{
-        minHeight: "100vh",
+        minHeight: "100%",
         background: "#F1F5F9",
         fontFamily: "'Nunito Sans', 'Segoe UI', sans-serif",
-        padding: "32px",
+        
       }}
     >
-      {/* ── Header ─────────────────────────────────────────────────────────── */}
+   
       <div
         style={{
           display: "flex",
@@ -597,7 +597,7 @@ export default function FlightDashboard() {
         </div>
       </div>
 
-      {/* ── Styles ─────────────────────────────────────────────────────────── */}
+    
       <style>{`
         .flight-grid {
           display: grid;
@@ -693,7 +693,7 @@ export default function FlightDashboard() {
         }
       `}</style>
 
-      {/* ── Cards Grid ─────────────────────────────────────────────────────── */}
+ 
       <div className="flight-grid">
         {cards.map((card, i) => {
           const isRoute = !!card.isRoute;

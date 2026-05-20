@@ -265,6 +265,7 @@ function OfferCard({ offer }: { offer: Offer }) {
           src={offer.image}
           alt={offer.title}
           fill
+           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover"
         />
       </div>

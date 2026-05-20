@@ -1,12 +1,12 @@
 "use client";
-
+import { useRouter } from "next/navigation";
 import { Bell, Search } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-
+const router = useRouter();
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) {
@@ -104,7 +104,7 @@ export default function Header() {
 
               {/* Logout */}
               <div className="border-t border-gray-100 py-2">
-                <button className="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-red-500 hover:bg-red-50 transition-colors">
+                <button  onClick={() => router.push("/")} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-red-500 hover:bg-red-50 transition-colors">
                   <LogoutIcon />
 
                   Log out
