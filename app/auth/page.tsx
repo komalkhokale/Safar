@@ -105,7 +105,7 @@ export default function AuthPage() {
 
   // ✅ AUTO SLIDER
   useEffect(() => {
-    const interval = setInterval(() => {
+    const interval = setInterval(() => { 
       setSlide((prev) => (prev + 1) % slides.length);
     }, 3000);
 
