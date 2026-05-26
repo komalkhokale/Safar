@@ -1,0 +1,115 @@
+
+> cognexia-safar-backend@0.1.0 start
+> nest start
+
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:04 PM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:04 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +17ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:04 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:04 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:04 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mRoomModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:04 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mInventoryModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:04 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPricingModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:04 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNotificationModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +12ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +39ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAdminModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSearchModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mBookingModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHotelModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFlightModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTrainModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mBusModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCabModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHolidayModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mReviewModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mOfferModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPaymentModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/auth}:[39m[38;5;3m +4ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/register, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/login, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/send-otp, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/verify-otp, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/admin/login, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/me, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/api/user}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/user/me, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/user/me, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/user/me/bookings, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/user/me, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/user, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mBookingController {/api/bookings}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/bookings, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/bookings/confirm-razorpay, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/bookings/my, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/bookings/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/bookings/:id/cancel, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/bookings, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mHotelController {/api/hotels}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/hotels, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/hotels, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/hotels/search, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/hotels/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/hotels/:id/rooms, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mFlightController {/api/flights}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/flights, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/flights/search, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/flights/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/flights/:id, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTrainController {/api/trains}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trains, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trains/search, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trains/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trains/:id, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mBusController {/api/buses}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/buses, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/buses/search, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/buses/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/buses/:id, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCabController {/api/cabs}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/cabs, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/cabs/search, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/cabs/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mHolidayController {/api/holidays}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/holidays, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/holidays, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/holidays/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/holidays/:id, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPaymentController {/api/payments}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/initiate, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/razorpay-order, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPaymentWebhookController {/api/payments}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/webhook, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSearchController {/api/search}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/search, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mReviewController {/api/reviews}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reviews, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reviews/:type/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reviews/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mOfferController {/api/offers}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/offers, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/offers/travel-deals, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/offers/apply, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/offers, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 14324  - [39m05/26/2026, 2:32:05 PM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +2ms[39m

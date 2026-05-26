@@ -42,6 +42,12 @@ type TravellerValidationErrors = Partial<Record<TravellerRequiredField, string>>
 
 export type TravellerDetailsFormHandle = {
   validate: () => boolean;
+  getPayload: () => TravellerDetailsPayload;
+};
+
+export type TravellerDetailsPayload = {
+  travellerDetails: Record<string, unknown>[];
+  contactDetails: Record<string, unknown>;
 };
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -653,8 +659,33 @@ const TravellerDetailsForm = forwardRef<TravellerDetailsFormHandle>(
         setShowValidationErrors(true);
         return !hasValidationErrors;
       },
+      getPayload: () => ({
+        travellerDetails: travellers.map((traveller) => ({
+          firstName: traveller.firstName.trim(),
+          lastName: traveller.lastName.trim(),
+          gender: traveller.gender,
+          countryCode: traveller.countryCode,
+          mobile: traveller.mobile.trim(),
+          email: traveller.email.trim(),
+          ...(traveller.showFF
+            ? {
+                frequentFlyer: {
+                  airline: traveller.ffAirline,
+                  number: traveller.ffNumber.trim(),
+                },
+              }
+            : {}),
+        })),
+        contactDetails: {
+          countryCode: booking.countryCode,
+          mobile: booking.mobile.trim(),
+          email: booking.email.trim(),
+          saveTravellers,
+          hasGST,
+        },
+      }),
     }),
-    [hasValidationErrors]
+    [booking, hasGST, hasValidationErrors, saveTravellers, travellers]
   );
 
   const addTraveller = (): void => {

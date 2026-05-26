@@ -1,4 +1,5 @@
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { timestampColumnType } from 'src/database/column-types';
 
 @Entity({ name: 'trains' })
 export class TrainEntity {
@@ -17,10 +18,10 @@ export class TrainEntity {
   @Column({ type: 'varchar', length: 120 })
   destination!: string;
 
-  @Column({ name: 'departure_time', type: 'timestamptz' })
+  @Column({ name: 'departure_time', type: timestampColumnType })
   departureTime!: Date;
 
-  @Column({ name: 'arrival_time', type: 'timestamptz' })
+  @Column({ name: 'arrival_time', type: timestampColumnType })
   arrivalTime!: Date;
 
   @Column({ type: 'double precision' })

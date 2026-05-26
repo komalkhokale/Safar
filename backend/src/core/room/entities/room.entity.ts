@@ -8,13 +8,14 @@ import {
 } from 'typeorm';
 import { HotelEntity } from 'src/core/hotel/entities/hotel.entity';
 import { InventoryEntity } from 'src/core/inventory/entities/inventory.entity';
+import { jsonArrayColumn, uuidColumnType } from 'src/database/column-types';
 
 @Entity({ name: 'rooms' })
 export class RoomEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ name: 'hotel_id', type: 'uuid' })
+  @Column({ name: 'hotel_id', type: uuidColumnType })
   hotelId!: string;
 
   @ManyToOne(() => HotelEntity, (hotel) => hotel.rooms, { onDelete: 'CASCADE' })
@@ -30,10 +31,10 @@ export class RoomEntity {
   @Column({ name: 'max_occupancy', type: 'int' })
   maxOccupancy!: number;
 
-  @Column({ type: 'jsonb', default: () => "'[]'" })
+  @Column(jsonArrayColumn())
   amenities!: string[];
 
-  @Column({ type: 'jsonb', default: () => "'[]'" })
+  @Column(jsonArrayColumn())
   images!: string[];
 
   @Column({ name: 'is_active', type: 'boolean', default: true })

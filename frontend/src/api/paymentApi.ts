@@ -1,4 +1,6 @@
-import { api, buildApiUrl } from "./apiClient";
+import { api, apiRequest, buildApiUrl, getToken } from "./apiClient";
+
+const AUTH_TOKEN_STORAGE_KEY = "token";
 
 export type RazorpayOrderRequest = {
   amount?: number;
@@ -73,16 +75,57 @@ export type ConfirmedRazorpayBooking = {
   };
 };
 
+function getBrowserToken() {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  return localStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
+}
+
+function getAuthToken(token?: string | null) {
+  return token || getBrowserToken() || getToken();
+}
+
+function getAuthorizationHeader(token?: string | null) {
+  const authToken = getAuthToken(token);
+  return authToken ? `Bearer ${authToken}` : null;
+}
+
+function getAuthHeaders(token?: string | null): Record<string, string> {
+  const authorization = getAuthorizationHeader(token);
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+
+  if (authorization) {
+    headers.Authorization = authorization;
+  }
+
+  return headers;
+}
+
 export function createBooking<TResponse>(payload: {
   bookingType: string;
   referenceId: string;
   totalAmount: number;
-}) {
-  return api.post<TResponse>("/bookings", payload);
+}, token?: string | null) {
+  return apiRequest<TResponse>("/bookings", {
+    method: "POST",
+    headers: getAuthHeaders(token),
+    body: payload,
+  });
 }
 
-export function confirmRazorpayBooking(payload: ConfirmRazorpayBookingPayload) {
-  return api.post<ConfirmedRazorpayBooking>("/bookings/confirm-razorpay", payload);
+export function confirmRazorpayBooking(
+  payload: ConfirmRazorpayBookingPayload,
+  token?: string | null
+) {
+  return apiRequest<ConfirmedRazorpayBooking>("/bookings/confirm-razorpay", {
+    method: "POST",
+    headers: getAuthHeaders(token),
+    body: payload,
+  });
 }
 
 export function initiatePayment<TResponse = unknown>(payload: {
@@ -111,10 +154,7 @@ function requestLocalRazorpayOrder(
 ) {
   return fetch(endpoint, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
+    headers: getAuthHeaders(token),
     body: JSON.stringify(payload),
   });
 }
@@ -139,12 +179,13 @@ export async function requestBackendRazorpayOrder(
   body: Record<string, unknown>,
   authorization?: string | null
 ) {
+  const resolvedAuthorization = authorization || getAuthorizationHeader();
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
   };
 
-  if (authorization) {
-    headers.Authorization = authorization;
+  if (resolvedAuthorization) {
+    headers.Authorization = resolvedAuthorization;
   }
 
   const response = await fetch(buildApiUrl("/payments/razorpay-order"), {

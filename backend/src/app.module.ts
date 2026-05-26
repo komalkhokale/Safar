@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { TypeOrmModule } from '@nestjs/typeorm';
+import { TypeOrmModule, TypeOrmModuleOptions } from '@nestjs/typeorm';
 import appConfig from './config/app.config';
 import databaseConfig from './config/database.config';
 import jwtConfig from './config/jwt.config';
@@ -34,22 +34,36 @@ import { UserModule } from './core/user/user.module';
     }),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (configService: ConfigService) => ({
-        type: 'postgres',
-        host: configService.getOrThrow<string>('database.host'),
-        port: configService.getOrThrow<number>('database.port'),
-        username: configService.getOrThrow<string>('database.username'),
-        password: configService.getOrThrow<string>('database.password'),
-        database: configService.getOrThrow<string>('database.database'),
-        autoLoadEntities: true,
-        synchronize: configService.get<boolean>('database.synchronize') ?? true,
-        logging: configService.get<boolean>('database.logging') ?? false,
-        ssl: configService.get<boolean>('database.ssl') ? { rejectUnauthorized: false } : false,
-        extra: {
-          max: Number(process.env.DATABASE_POOL_MAX ?? 5),
-          idleTimeoutMillis: 10000
+      useFactory: (configService: ConfigService): TypeOrmModuleOptions => {
+        const commonOptions = {
+          autoLoadEntities: true,
+          synchronize: configService.get<boolean>('database.synchronize') ?? true,
+          logging: configService.get<boolean>('database.logging') ?? false
+        };
+
+        if (configService.get<'sqlite' | 'postgres'>('database.type') === 'postgres') {
+          return {
+            type: 'postgres',
+            host: configService.getOrThrow<string>('database.host'),
+            port: configService.getOrThrow<number>('database.port'),
+            username: configService.getOrThrow<string>('database.username'),
+            password: configService.getOrThrow<string>('database.password'),
+            database: configService.getOrThrow<string>('database.database'),
+            ssl: configService.get<boolean>('database.ssl') ? { rejectUnauthorized: false } : false,
+            extra: {
+              max: Number(process.env.DATABASE_POOL_MAX ?? 5),
+              idleTimeoutMillis: 10000
+            },
+            ...commonOptions
+          };
         }
-      })
+
+        return {
+          type: 'sqlite',
+          database: configService.getOrThrow<string>('database.database'),
+          ...commonOptions
+        };
+      }
     }),
     AuthModule,
     UserModule,

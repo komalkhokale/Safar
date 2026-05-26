@@ -1556,7 +1556,9 @@ function HotelBookContent() {
       return;
     }
 
-    if (!getToken()) {
+    const token = getToken();
+
+    if (!token) {
       router.push("/auth");
       return;
     }
@@ -1590,7 +1592,7 @@ function HotelBookContent() {
         amountInPaise: payableAmountInPaise,
         bookingId: hotelReferenceIdRef.current,
         currency: HOTEL_PAYMENT_CURRENCY,
-      }, getToken());
+      }, token);
 
       const orderPayload = (await orderResponse.json()) as
         | RazorpayOrderResponse
@@ -1673,7 +1675,7 @@ function HotelBookContent() {
               razorpay_order_id: response.razorpay_order_id,
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_signature: response.razorpay_signature,
-            });
+            }, token);
 
             setBookingRef(confirmation.booking.id || generateRef());
           } catch (error) {

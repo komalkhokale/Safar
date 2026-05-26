@@ -150,11 +150,11 @@ const TravellerDetails: React.FC<TravellerDetailsProps> = ({
     setIsPickupDropdownOpen(false);
   };
 
-  const createOrder = async (appBookingId: string) => {
+  const createOrder = async (appBookingId: string, token: string) => {
     // तुमच्या backend API ला call करतो order create करायला
     const res = await requestCabRazorpayOrder(
       { amount, currency, bookingId: appBookingId },
-      getToken()
+      token
     );
 
     const data = (await res.json()) as RazorpayOrderResponse | { error?: string };
@@ -174,14 +174,16 @@ const TravellerDetails: React.FC<TravellerDetailsProps> = ({
     setLoading(true);
 
     try {
-      if (!getToken()) {
+      const token = getToken();
+
+      if (!token) {
         router.push("/auth");
         return;
       }
 
       const totalAmount = Math.max(1, Math.round(amount) / 100);
       await loadRazorpayScript();
-      const order = await createOrder(bookingReferenceIdRef.current);
+      const order = await createOrder(bookingReferenceIdRef.current, token);
 
       const options = {
         key: order.keyId,
@@ -232,7 +234,7 @@ const TravellerDetails: React.FC<TravellerDetailsProps> = ({
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_order_id: response.razorpay_order_id,
               razorpay_signature: response.razorpay_signature,
-            });
+            }, token);
 
             if (confirmation.booking.id) {
               if (onSubmit) {

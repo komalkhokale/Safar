@@ -10,6 +10,7 @@ import {
 import { BookingEntity } from 'src/core/booking/entities/booking.entity';
 import { PaymentEntity } from 'src/core/payment/entities/payment.entity';
 import { ReviewEntity } from 'src/core/review/entities/review.entity';
+import { enumColumnType, timestampColumnType } from 'src/database/column-types';
 import { Role } from 'src/enums/role.enum';
 
 @Entity({ name: 'users' })
@@ -38,7 +39,7 @@ export class UserEntity {
   password!: string | null;
 
   @Column({
-    type: 'enum',
+    type: enumColumnType,
     enum: Role,
     default: Role.USER
   })
@@ -47,7 +48,7 @@ export class UserEntity {
   @Column({ type: 'varchar', length: 6, nullable: true })
   otp!: string | null;
 
-  @Column({ name: 'otp_expires_at', type: 'timestamptz', nullable: true })
+  @Column({ name: 'otp_expires_at', type: timestampColumnType, nullable: true })
   otpExpiresAt!: Date | null;
 
   @Column({ name: 'is_verified', type: 'boolean', default: false })

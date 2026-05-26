@@ -1,0 +1,12 @@
+Booking error: UnauthorizedException: Authenticated user no longer exists
+    at BookingService.ensureUserExists (C:\Github\Cognexiasafar\backend\dist\core\booking\booking.service.js:339:19)
+    at async BookingService.confirmRazorpay (C:\Github\Cognexiasafar\backend\dist\core\booking\booking.service.js:63:9)
+    at async BookingController.confirmRazorpay (C:\Github\Cognexiasafar\backend\dist\core\booking\booking.controller.js:43:20) {
+  response: {
+    message: 'Authenticated user no longer exists',
+    error: 'Unauthorized',
+    statusCode: 401
+  },
+  status: 401,
+  options: {}
+}

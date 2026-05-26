@@ -417,7 +417,9 @@ export default function TrainDetailClient({
             return;
         }
 
-        if (!getToken()) {
+        const token = getToken();
+
+        if (!token) {
             router.push("/auth");
             return;
         }
@@ -440,7 +442,7 @@ export default function TrainDetailClient({
                 amount: Math.round(totalPayable * 100),
                 bookingId: trainReferenceIdRef.current,
                 currency: TRAIN_PAYMENT_CURRENCY,
-            }, getToken());
+            }, token);
 
             const orderPayload = (await orderResponse.json()) as
                 | RazorpayOrderResponse
@@ -523,7 +525,7 @@ export default function TrainDetailClient({
                             razorpay_order_id: response.razorpay_order_id,
                             razorpay_payment_id: response.razorpay_payment_id,
                             razorpay_signature: response.razorpay_signature,
-                        });
+                        }, token);
 
                         router.push("/trains/sucess");
                     } catch (error) {

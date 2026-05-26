@@ -7,6 +7,7 @@ import {
   UpdateDateColumn
 } from 'typeorm';
 import { Role } from 'src/enums/role.enum';
+import { enumColumnType } from 'src/database/column-types';
 
 @Entity({ name: 'admins' })
 export class AdminEntity {
@@ -24,7 +25,7 @@ export class AdminEntity {
   password!: string;
 
   @Column({
-    type: 'enum',
+    type: enumColumnType,
     enum: Role,
     default: Role.ADMIN
   })

@@ -9,6 +9,7 @@ import {
 } from 'typeorm';
 import { PaymentEntity } from 'src/core/payment/entities/payment.entity';
 import { UserEntity } from 'src/core/user/entities/user.entity';
+import { enumColumnType, jsonColumnType, uuidColumnType } from 'src/database/column-types';
 import { BookingStatus } from 'src/enums/booking-status.enum';
 import { BookingType } from 'src/enums/booking-type.enum';
 
@@ -17,21 +18,21 @@ export class BookingEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ name: 'user_id', type: 'uuid' })
+  @Column({ name: 'user_id', type: uuidColumnType })
   userId!: string;
 
   @ManyToOne(() => UserEntity, (user) => user.bookings, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'user_id' })
   user!: UserEntity;
 
-  @Column({ name: 'booking_type', type: 'enum', enum: BookingType })
+  @Column({ name: 'booking_type', type: enumColumnType, enum: BookingType })
   bookingType!: BookingType;
 
-  @Column({ name: 'reference_id', type: 'uuid' })
+  @Column({ name: 'reference_id', type: uuidColumnType })
   referenceId!: string;
 
   @Column({
-    type: 'enum',
+    type: enumColumnType,
     enum: BookingStatus,
     default: BookingStatus.PENDING
   })
@@ -40,10 +41,10 @@ export class BookingEntity {
   @Column({ name: 'total_amount', type: 'double precision' })
   totalAmount!: number;
 
-  @Column({ name: 'traveller_details', type: 'jsonb', nullable: true })
+  @Column({ name: 'traveller_details', type: jsonColumnType, nullable: true })
   travellerDetails!: Record<string, unknown>[] | null;
 
-  @Column({ name: 'contact_details', type: 'jsonb', nullable: true })
+  @Column({ name: 'contact_details', type: jsonColumnType, nullable: true })
   contactDetails!: Record<string, unknown> | null;
 
   @CreateDateColumn({ name: 'booked_at' })

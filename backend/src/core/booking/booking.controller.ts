@@ -1,4 +1,15 @@
-import { Body, Controller, Get, Param, Post, Put, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpException,
+  Param,
+  Post,
+  Put,
+  Res,
+  UseGuards
+} from '@nestjs/common';
+import { Response } from 'express';
 import { CurrentUser } from 'src/common/decorators/user.decorator';
 import { Roles } from 'src/common/decorators/roles.decorator';
 import { JwtAuthGuard } from 'src/common/guards/jwt-auth.guard';
@@ -16,26 +27,39 @@ export class BookingController {
   @Post()
   @UseGuards(JwtAuthGuard)
   create(@CurrentUser() user: AuthenticatedUser, @Body() payload: CreateBookingDto) {
-    return this.bookingService.create(user.id, payload);
+    return this.bookingService.create(user, payload);
   }
 
   @Post('confirm-razorpay')
   @UseGuards(JwtAuthGuard)
-  confirmRazorpay(
+  async confirmRazorpay(
     @CurrentUser() user: AuthenticatedUser,
-    @Body() payload: ConfirmRazorpayBookingDto
+    @Body() payload: ConfirmRazorpayBookingDto,
+    @Res({ passthrough: true }) res: Response
   ) {
-    console.log('[Bookings] POST /bookings/confirm-razorpay received', {
-      bookingType: payload.bookingType,
-      referenceId: payload.referenceId,
-      userId: user.id,
-      hasFlightDetails: Boolean(payload.flightDetails),
-      hasTrainDetails: Boolean(payload.trainDetails),
-      hasCabDetails: Boolean(payload.cabDetails),
-      hasHotelDetails: Boolean(payload.hotelDetails)
-    });
+    try {
+      console.log('[Bookings] POST /bookings/confirm-razorpay received', {
+        bookingType: payload.bookingType,
+        referenceId: payload.referenceId,
+        userId: user.id,
+        hasFlightDetails: Boolean(payload.flightDetails),
+        hasTrainDetails: Boolean(payload.trainDetails),
+        hasCabDetails: Boolean(payload.cabDetails),
+        hasHotelDetails: Boolean(payload.hotelDetails)
+      });
 
-    return this.bookingService.confirmRazorpay(user.id, payload);
+      return await this.bookingService.confirmRazorpay(user, payload);
+    } catch (error) {
+      console.error('Booking error:', error);
+
+      if (error instanceof HttpException) {
+        throw error;
+      }
+
+      return res.status(500).json({
+        message: error instanceof Error ? error.message : 'Internal server error'
+      });
+    }
   }
 
   @Get('my')

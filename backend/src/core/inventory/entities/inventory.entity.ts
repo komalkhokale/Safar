@@ -7,6 +7,7 @@ import {
   PrimaryGeneratedColumn
 } from 'typeorm';
 import { RoomEntity } from 'src/core/room/entities/room.entity';
+import { uuidColumnType } from 'src/database/column-types';
 
 @Entity({ name: 'inventory' })
 @Index('UQ_INVENTORY_ROOM_DATE', ['roomId', 'date'], { unique: true })
@@ -14,7 +15,7 @@ export class InventoryEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ name: 'room_id', type: 'uuid' })
+  @Column({ name: 'room_id', type: uuidColumnType })
   roomId!: string;
 
   @ManyToOne(() => RoomEntity, (room) => room.inventory, { onDelete: 'CASCADE' })
