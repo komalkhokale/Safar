@@ -1,0 +1,26 @@
+
+> cognexia-safar-frontend@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.29:3000
+- Environments: .env.local
+✓ Ready in 410ms
+Creating turbopack project { dir: 'C:\\Github\\Cognexiasafar', testMode: true }
+
+ GET /flights/booking?flightId=91b6c420-51a2-4447-8cef-6530e434636c&airline=Akasa+Air&flightNumber=QP+1822&origin=New+Delhi&destination=Bengaluru&departureTime=2026-04-28T11%3A10%3A00.000Z&arrivalTime=2026-04-28T14%3A00%3A00.000Z&amount=5696&currency=USD 200 in 579ms (next.js: 303ms, application-code: 276ms)
+ GET /flights/booking?flightId=91b6c420-51a2-4447-8cef-6530e434636c&airline=Akasa+Air&flightNumber=QP+1822&origin=New+Delhi&destination=Bengaluru&departureTime=2026-04-28T11%3A10%3A00.000Z&arrivalTime=2026-04-28T14%3A00%3A00.000Z&amount=5696&currency=USD 200 in 60ms (next.js: 5ms, application-code: 56ms)
+ POST /api/razorpay/create-order 500 in 72ms (next.js: 54ms, application-code: 19ms)
+ POST /api/razorpay/create-order 500 in 7ms (next.js: 2ms, application-code: 5ms)
+ GET / 200 in 159ms (next.js: 39ms, application-code: 120ms)
+ GET /flights 200 in 42ms (next.js: 23ms, application-code: 18ms)
+ GET /flights/search 200 in 43ms (next.js: 23ms, application-code: 21ms)
+ GET /flights/booking?flightId=91b6c420-51a2-4447-8cef-6530e434636c&airline=Akasa+Air&flightNumber=QP+1822&origin=New+Delhi&destination=Bengaluru&departureTime=2026-04-28T11%3A10%3A00.000Z&arrivalTime=2026-04-28T14%3A00%3A00.000Z&amount=5696&currency=USD 200 in 21ms (next.js: 3ms, application-code: 18ms)
+ POST /api/razorpay/create-order 500 in 7ms (next.js: 1938µs, application-code: 5ms)
+ GET / 200 in 100ms (next.js: 8ms, application-code: 93ms)
+ GET /flights 200 in 22ms (next.js: 4ms, application-code: 18ms)
+ GET /flights/search 200 in 22ms (next.js: 4ms, application-code: 18ms)
+ GET /flights/booking?flightId=91b6c420-51a2-4447-8cef-6530e434636c&airline=Akasa+Air&flightNumber=QP+1822&origin=New+Delhi&destination=Bengaluru&departureTime=2026-04-28T11%3A10%3A00.000Z&arrivalTime=2026-04-28T14%3A00%3A00.000Z&amount=5696&currency=USD 200 in 23ms (next.js: 5ms, application-code: 18ms)
+ POST /api/razorpay/create-order 500 in 8ms (next.js: 4ms, application-code: 4ms)
+ POST /api/razorpay/create-order 500 in 5ms (next.js: 1545µs, application-code: 4ms)

@@ -1,0 +1,490 @@
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackErrorBoundary pathname="/flights/b..." notFound={<NotAllowedRootHTTPFallbackError>} ...>
+      <RedirectBoundary>
+        <RedirectErrorBoundary router={{...}}>
+          <Head>
+          <__next_root_layout_boundary__>
+            <SegmentViewNode type="layout" pagePath="layout.tsx">
+              <SegmentTrieNode>
+              <link>
+              <script>
+              <script>
+              <script>
+              <script>
+              <script>
+              <script>
+              <RootLayout>
+                <html lang="en" className="h-full ant...">
+                  <head>
+                  <body className="min-h-full...">
+                    <AuthProvider>
+                      <Navbar>
+                        <nav className="fixed top-...">
+                          <div className="max-w-[140...">
+                            <LinkComponent>
+                            <div>
+                            <div className="flex items...">
+                              <button
+                                onClick={function onClick}
++                               className={"\n                    hidden sm:flex items-center gap-1.5 px-3 py-2 round..."}
+-                               className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text..."
+                              >
+                                <Briefcase size={16} className="text-slate...">
+                                  <svg
+                                    ref={null}
+                                    xmlns="http://www.w3.org/2000/svg"
++                                   width={16}
+-                                   width="15"
++                                   height={16}
+-                                   height="15"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth={2}
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
++                                   className="lucide lucide-briefcase text-slate-500"
+-                                   className="lucide lucide-user"
+                                    aria-hidden="true"
+                                  >
+                                    <path
++                                     d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"
+-                                     d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"
+                                    >
++                                   <rect width="20" height="14" x="2" y="6" rx="2">
+-                                   <circle cx="12" cy="7" r="4">
+                                ...
+                              ...
+                              ...
+                        ...
+                      ...
+          ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at rect (<anonymous>)
+    at Array.map (<anonymous>)
+    at Navbar (components/layout/Navbar.tsx:122:19)
+    at RootLayout (app\layout.tsx:41:11)
+  120 |                   `}
+  121 |                 >
+> 122 |                   <Briefcase
+      |                   ^
+  123 |                     size={16}
+  124 |                     className={
+  125 |                       pathname?.startsWith("/my-trips")
+[browser] Image with src "/logoo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackErrorBoundary pathname="/flights/b..." notFound={<NotAllowedRootHTTPFallbackError>} ...>
+      <RedirectBoundary>
+        <RedirectErrorBoundary router={{...}}>
+          <Head>
+          <__next_root_layout_boundary__>
+            <SegmentViewNode type="layout" pagePath="layout.tsx">
+              <SegmentTrieNode>
+              <link>
+              <script>
+              <script>
+              <script>
+              <script>
+              <script>
+              <script>
+              <RootLayout>
+                <html lang="en" className="h-full ant...">
+                  <head>
+                  <body className="min-h-full...">
+                    <AuthProvider>
+                      <Navbar>
+                        <nav className="fixed top-...">
+                          <div className="max-w-[140...">
+                            <LinkComponent>
+                            <div>
+                            <div className="flex items...">
+                              <button
+                                onClick={function onClick}
++                               className={"\n                    hidden sm:flex items-center gap-1.5 px-3 py-2 round..."}
+-                               className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text..."
+                              >
+                                <Briefcase size={16} className="text-slate...">
+                                  <svg
+                                    ref={null}
+                                    xmlns="http://www.w3.org/2000/svg"
++                                   width={16}
+-                                   width="15"
++                                   height={16}
+-                                   height="15"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth={2}
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
++                                   className="lucide lucide-briefcase text-slate-500"
+-                                   className="lucide lucide-user"
+                                    aria-hidden="true"
+                                  >
+                                    <path
++                                     d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"
+-                                     d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"
+                                    >
++                                   <rect width="20" height="14" x="2" y="6" rx="2">
+-                                   <circle cx="12" cy="7" r="4">
+                                ...
+                              ...
+                              ...
+                        ...
+                      ...
+          ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at rect (<anonymous>)
+    at Array.map (<anonymous>)
+    at Navbar (components/layout/Navbar.tsx:122:19)
+    at RootLayout (app\layout.tsx:41:11)
+  120 |                   `}
+  121 |                 >
+> 122 |                   <Briefcase
+      |                   ^
+  123 |                     size={16}
+  124 |                     className={
+  125 |                       pathname?.startsWith("/my-trips")
+[browser] Image with src "/logoo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+Razorpay order creation failed because credentials are invalid. { keyIdPreview: 'rzp_test_y...' }
+[browser] Flight payment order creation failed. {
+  bookingId: [32m'2b9cb707-0fad-4eda-9d90-0a4580f5b0cf'[39m,
+  paymentId: [32m'd159bcff-956a-47bb-84f4-c5a08bd32137'[39m,
+  response: {
+    error: [32m'Razorpay is using placeholder credentials. Replace NEXT_PUBLIC_RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET with real Razorpay test keys, then restart the Next.js app.'[39m
+  },
+  status: [33m500[39m
+} 
+    at handleSubmit (app/flights/booking/page.tsx:219:17)
+  217 |             ? orderPayload.error
+  218 |             : "Unable to create the payment order.";
+> 219 |         console.error("Flight payment order creation failed.", {
+      |                 ^
+  220 |           bookingId: booking.id,
+  221 |           paymentId: payment.id,
+  222 |           response: orderPayload, (app/flights/booking/page.tsx:219:17)
+[browser] Flight payment start failed. Error: Razorpay is using placeholder credentials. Replace NEXT_PUBLIC_RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET with real Razorpay test keys, then restart the Next.js app.
+    at handleSubmit (app/flights/booking/page.tsx:225:15)
+  223 |           status: orderResponse.status,
+  224 |         });
+> 225 |         throw new Error(errorMessage);
+      |               ^
+  226 |       }
+  227 |
+  228 |       const RazorpayConstructor = window.Razorpay as new ( (app/flights/booking/page.tsx:313:15)
+Razorpay order creation failed because credentials are invalid. { keyIdPreview: 'rzp_test_y...' }
+[browser] Flight payment order creation failed. {
+  bookingId: [32m'9d7d69f2-b627-4a66-b968-349b218f465a'[39m,
+  paymentId: [32m'bb46c52b-67b3-48f0-b8c8-a9f477008786'[39m,
+  response: {
+    error: [32m'Razorpay is using placeholder credentials. Replace NEXT_PUBLIC_RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET with real Razorpay test keys, then restart the Next.js app.'[39m
+  },
+  status: [33m500[39m
+} 
+    at handleSubmit (app/flights/booking/page.tsx:219:17)
+  217 |             ? orderPayload.error
+  218 |             : "Unable to create the payment order.";
+> 219 |         console.error("Flight payment order creation failed.", {
+      |                 ^
+  220 |           bookingId: booking.id,
+  221 |           paymentId: payment.id,
+  222 |           response: orderPayload, (app/flights/booking/page.tsx:219:17)
+[browser] Flight payment start failed. Error: Razorpay is using placeholder credentials. Replace NEXT_PUBLIC_RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET with real Razorpay test keys, then restart the Next.js app.
+    at handleSubmit (app/flights/booking/page.tsx:225:15)
+  223 |           status: orderResponse.status,
+  224 |         });
+> 225 |         throw new Error(errorMessage);
+      |               ^
+  226 |       }
+  227 |
+  228 |       const RazorpayConstructor = window.Razorpay as new ( (app/flights/booking/page.tsx:313:15)
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} forbidden={undefined} ...>
+      <RedirectBoundary>
+        <RedirectErrorBoundary router={{...}}>
+          <Head>
+          <__next_root_layout_boundary__>
+            <SegmentViewNode type="layout" pagePath="layout.tsx">
+              <SegmentTrieNode>
+              <link>
+              <script>
+              <script>
+              <script>
+              <script>
+              <script>
+              <script>
+              <RootLayout>
+                <html lang="en" className="h-full ant...">
+                  <head>
+                  <body className="min-h-full...">
+                    <AuthProvider>
+                      <Navbar>
+                        <nav className="fixed top-...">
+                          <div className="max-w-[140...">
+                            <LinkComponent>
+                            <div>
+                            <div className="flex items...">
+                              <button
+                                onClick={function onClick}
++                               className={"\n                    hidden sm:flex items-center gap-1.5 px-3 py-2 round..."}
+-                               className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text..."
+                              >
+                                <Briefcase size={16} className="text-slate...">
+                                  <svg
+                                    ref={null}
+                                    xmlns="http://www.w3.org/2000/svg"
++                                   width={16}
+-                                   width="15"
++                                   height={16}
+-                                   height="15"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth={2}
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
++                                   className="lucide lucide-briefcase text-slate-500"
+-                                   className="lucide lucide-user"
+                                    aria-hidden="true"
+                                  >
+                                    <path
++                                     d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"
+-                                     d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"
+                                    >
++                                   <rect width="20" height="14" x="2" y="6" rx="2">
+-                                   <circle cx="12" cy="7" r="4">
+                                ...
+                              ...
+                              ...
+                        ...
+                      ...
+          ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at rect (<anonymous>)
+    at Array.map (<anonymous>)
+    at Navbar (components/layout/Navbar.tsx:122:19)
+    at RootLayout (app\layout.tsx:41:11)
+  120 |                   `}
+  121 |                 >
+> 122 |                   <Briefcase
+      |                   ^
+  123 |                     size={16}
+  124 |                     className={
+  125 |                       pathname?.startsWith("/my-trips")
+[browser] Image with src "/media/home/offer/flight1.jpg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/media/home/offer/flight2.jpg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/media/home/offer/flight3.jpg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/media/home/offer/hotel1.jpg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/media/home/offer/hotel2.jpg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/media/home/offer/hotel3.jpg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/logoo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+Razorpay order creation failed because credentials are invalid. { keyIdPreview: 'rzp_test_y...' }
+[browser] Flight payment order creation failed. {
+  bookingId: [32m'9842883d-4f52-438c-9d95-124b8b54acab'[39m,
+  paymentId: [32m'e482dfbf-153d-4be4-a27b-3fc6a2c0153d'[39m,
+  response: {
+    error: [32m'Razorpay is using placeholder credentials. Replace NEXT_PUBLIC_RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET with real Razorpay test keys, then restart the Next.js app.'[39m
+  },
+  status: [33m500[39m
+} 
+    at handleSubmit (app/flights/booking/page.tsx:219:17)
+  217 |             ? orderPayload.error
+  218 |             : "Unable to create the payment order.";
+> 219 |         console.error("Flight payment order creation failed.", {
+      |                 ^
+  220 |           bookingId: booking.id,
+  221 |           paymentId: payment.id,
+  222 |           response: orderPayload, (app/flights/booking/page.tsx:219:17)
+[browser] Flight payment start failed. Error: Razorpay is using placeholder credentials. Replace NEXT_PUBLIC_RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET with real Razorpay test keys, then restart the Next.js app.
+    at handleSubmit (app/flights/booking/page.tsx:225:15)
+  223 |           status: orderResponse.status,
+  224 |         });
+> 225 |         throw new Error(errorMessage);
+      |               ^
+  226 |       }
+  227 |
+  228 |       const RazorpayConstructor = window.Razorpay as new ( (app/flights/booking/page.tsx:313:15)
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} forbidden={undefined} ...>
+      <RedirectBoundary>
+        <RedirectErrorBoundary router={{...}}>
+          <Head>
+          <__next_root_layout_boundary__>
+            <SegmentViewNode type="layout" pagePath="layout.tsx">
+              <SegmentTrieNode>
+              <link>
+              <script>
+              <script>
+              <script>
+              <script>
+              <script>
+              <script>
+              <RootLayout>
+                <html lang="en" className="h-full ant...">
+                  <head>
+                  <body className="min-h-full...">
+                    <AuthProvider>
+                      <Navbar>
+                        <nav className="fixed top-...">
+                          <div className="max-w-[140...">
+                            <LinkComponent>
+                            <div>
+                            <div className="flex items...">
+                              <button
+                                onClick={function onClick}
++                               className={"\n                    hidden sm:flex items-center gap-1.5 px-3 py-2 round..."}
+-                               className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text..."
+                              >
+                                <Briefcase size={16} className="text-slate...">
+                                  <svg
+                                    ref={null}
+                                    xmlns="http://www.w3.org/2000/svg"
++                                   width={16}
+-                                   width="15"
++                                   height={16}
+-                                   height="15"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth={2}
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
++                                   className="lucide lucide-briefcase text-slate-500"
+-                                   className="lucide lucide-user"
+                                    aria-hidden="true"
+                                  >
+                                    <path
++                                     d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"
+-                                     d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"
+                                    >
++                                   <rect width="20" height="14" x="2" y="6" rx="2">
+-                                   <circle cx="12" cy="7" r="4">
+                                ...
+                              ...
+                              ...
+                        ...
+                      ...
+          ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at rect (<anonymous>)
+    at Array.map (<anonymous>)
+    at Navbar (components/layout/Navbar.tsx:122:19)
+    at RootLayout (app\layout.tsx:41:11)
+  120 |                   `}
+  121 |                 >
+> 122 |                   <Briefcase
+      |                   ^
+  123 |                     size={16}
+  124 |                     className={
+  125 |                       pathname?.startsWith("/my-trips")
+[browser] Image with src "/media/home/offer/flight1.jpg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/media/home/offer/flight2.jpg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/media/home/offer/flight3.jpg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/media/home/offer/hotel1.jpg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/media/home/offer/hotel2.jpg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/media/home/offer/hotel3.jpg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/logoo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+Razorpay order creation failed because credentials are invalid. { keyIdPreview: 'rzp_test_y...' }
+[browser] Flight payment order creation failed. {
+  bookingId: [32m'54c2a373-8ca1-4a0a-9fe2-a3aac6e3beb9'[39m,
+  paymentId: [32m'80e6a593-067c-44d1-a1ad-a374c8336366'[39m,
+  response: {
+    error: [32m'Razorpay is using placeholder credentials. Replace NEXT_PUBLIC_RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET with real Razorpay test keys, then restart the Next.js app.'[39m
+  },
+  status: [33m500[39m
+} 
+    at handleSubmit (app/flights/booking/page.tsx:219:17)
+  217 |             ? orderPayload.error
+  218 |             : "Unable to create the payment order.";
+> 219 |         console.error("Flight payment order creation failed.", {
+      |                 ^
+  220 |           bookingId: booking.id,
+  221 |           paymentId: payment.id,
+  222 |           response: orderPayload, (app/flights/booking/page.tsx:219:17)
+[browser] Flight payment start failed. Error: Razorpay is using placeholder credentials. Replace NEXT_PUBLIC_RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET with real Razorpay test keys, then restart the Next.js app.
+    at handleSubmit (app/flights/booking/page.tsx:225:15)
+  223 |           status: orderResponse.status,
+  224 |         });
+> 225 |         throw new Error(errorMessage);
+      |               ^
+  226 |       }
+  227 |
+  228 |       const RazorpayConstructor = window.Razorpay as new ( (app/flights/booking/page.tsx:313:15)
+Razorpay order creation failed because credentials are invalid. { keyIdPreview: 'rzp_test_y...' }
+[browser] Flight payment order creation failed. {
+  bookingId: [32m'0a2689b6-01e6-4310-af4b-67463588a2b1'[39m,
+  paymentId: [32m'aaec7442-5c45-4ae8-bb7f-7a064e1ff0e4'[39m,
+  response: {
+    error: [32m'Razorpay is using placeholder credentials. Replace NEXT_PUBLIC_RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET with real Razorpay test keys, then restart the Next.js app.'[39m
+  },
+  status: [33m500[39m
+} 
+    at handleSubmit (app/flights/booking/page.tsx:219:17)
+  217 |             ? orderPayload.error
+  218 |             : "Unable to create the payment order.";
+> 219 |         console.error("Flight payment order creation failed.", {
+      |                 ^
+  220 |           bookingId: booking.id,
+  221 |           paymentId: payment.id,
+  222 |           response: orderPayload, (app/flights/booking/page.tsx:219:17)
+[browser] Flight payment start failed. Error: Razorpay is using placeholder credentials. Replace NEXT_PUBLIC_RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET with real Razorpay test keys, then restart the Next.js app.
+    at handleSubmit (app/flights/booking/page.tsx:225:15)
+  223 |           status: orderResponse.status,
+  224 |         });
+> 225 |         throw new Error(errorMessage);
+      |               ^
+  226 |       }
+  227 |
+  228 |       const RazorpayConstructor = window.Razorpay as new ( (app/flights/booking/page.tsx:313:15)

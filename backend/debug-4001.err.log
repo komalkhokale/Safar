@@ -1,0 +1,33 @@
+[31m[Nest] 2824  - [39m05/13/2026, 4:06:05 PM [31m  ERROR[39m [38;5;3m[TypeOrmModule] [39m[31mUnable to connect to the database. Retrying (1)...[39m
+error: sorry, too many clients already
+    at parseErrorMessage (C:\Github\Cognexiasafar\backend\node_modules\pg-protocol\src\parser.ts:394:9)
+    at Parser.handlePacket (C:\Github\Cognexiasafar\backend\node_modules\pg-protocol\src\parser.ts:212:19)
+    at Parser.parse (C:\Github\Cognexiasafar\backend\node_modules\pg-protocol\src\parser.ts:105:30)
+    at Socket.<anonymous> (C:\Github\Cognexiasafar\backend\node_modules\pg-protocol\src\index.ts:7:48)
+    at Socket.emit (node:events:509:28)
+    at addChunk (node:internal/streams/readable:563:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    at Readable.push (node:internal/streams/readable:394:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)
+[31m[Nest] 2824  - [39m05/13/2026, 4:06:08 PM [31m  ERROR[39m [38;5;3m[TypeOrmModule] [39m[31mUnable to connect to the database. Retrying (2)...[39m
+error: sorry, too many clients already
+    at parseErrorMessage (C:\Github\Cognexiasafar\backend\node_modules\pg-protocol\src\parser.ts:394:9)
+    at Parser.handlePacket (C:\Github\Cognexiasafar\backend\node_modules\pg-protocol\src\parser.ts:212:19)
+    at Parser.parse (C:\Github\Cognexiasafar\backend\node_modules\pg-protocol\src\parser.ts:105:30)
+    at Socket.<anonymous> (C:\Github\Cognexiasafar\backend\node_modules\pg-protocol\src\index.ts:7:48)
+    at Socket.emit (node:events:509:28)
+    at addChunk (node:internal/streams/readable:563:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    at Readable.push (node:internal/streams/readable:394:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)
+[31m[Nest] 2824  - [39m05/13/2026, 4:06:11 PM [31m  ERROR[39m [38;5;3m[TypeOrmModule] [39m[31mUnable to connect to the database. Retrying (3)...[39m
+error: sorry, too many clients already
+    at parseErrorMessage (C:\Github\Cognexiasafar\backend\node_modules\pg-protocol\src\parser.ts:394:9)
+    at Parser.handlePacket (C:\Github\Cognexiasafar\backend\node_modules\pg-protocol\src\parser.ts:212:19)
+    at Parser.parse (C:\Github\Cognexiasafar\backend\node_modules\pg-protocol\src\parser.ts:105:30)
+    at Socket.<anonymous> (C:\Github\Cognexiasafar\backend\node_modules\pg-protocol\src\index.ts:7:48)
+    at Socket.emit (node:events:509:28)
+    at addChunk (node:internal/streams/readable:563:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    at Readable.push (node:internal/streams/readable:394:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)

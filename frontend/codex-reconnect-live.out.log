@@ -1,0 +1,13 @@
+
+> cognexia-safar-frontend@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.29:3000
+- Environments: .env.local
+✓ Ready in 579ms
+Creating turbopack project { dir: 'C:\\Github\\Cognexiasafar\\frontend', testMode: true }
+
+ GET /auth 200 in 424ms (next.js: 194ms, application-code: 231ms)
+[?25h
