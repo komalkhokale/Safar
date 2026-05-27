@@ -1,76 +1,116 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import Link from "next/link";
 import {
   LayoutDashboard,
-  Users,
-  Hotel,
   Plane,
+  Hotel,
+  Train,
   Car,
-  CreditCard,
-  ClipboardList,
+  Users,
+  Settings,
 } from "lucide-react";
-
-const menu = [
-  { name: "Dashboard", path: "/admin", icon: LayoutDashboard },
-  { name: "Users", path: "/admin/users", icon: Users },
-  { name: "Bookings", path: "/admin/bookings", icon: ClipboardList },
-  { name: "Hotels", path: "/admin/hotels", icon: Hotel },
-  { name: "Flights", path: "/admin/flights", icon: Plane },
-  { name: "Cabs", path: "/admin/cabs", icon: Car },
-  { name: "Payments", path: "/admin/payments", icon: CreditCard },
-];
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Sidebar() {
-  const pathname = usePathname();
-
   return (
-    <div className="w-64 min-h-screen bg-gradient-to-b from-[#0f172a] via-[#020617] to-black text-white flex flex-col justify-between px-5 py-6">
-      {/* TOP */}
+    <div
+      className="w-64 fixed h-screen flex flex-col justify-between 
+    bg-gradient-to-b from-[#0B2A3C] to-[#0F3A52] text-white shadow-lg"
+    >
+      {/* Top */}
       <div>
-        {/* LOGO */}
-        <h2 className="text-lg font-semibold mb-10 tracking-wide">
-          Cognexia Safar
-        </h2>
-
-        {/* MENU */}
-        <ul className="space-y-2">
-          {menu.map((item, i) => {
-            const Icon = item.icon;
-           const active = pathname.startsWith(item.path);
-
-            return (
-              <li key={i}>
-                <Link
-                  href={item.path}
-                  className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm transition-all duration-200
-                  ${
-                    active
-                      ? "bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow-md"
-                      : "text-gray-400 hover:bg-white/5 hover:text-white"
-                  }`}
-                >
-                  <Icon size={18} />
-                  <span>{item.name}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      {/* BOTTOM PROFILE */}
-      <div className="bg-white/5 p-3 rounded-xl flex items-center gap-3">
-        <div className="w-9 h-9 bg-indigo-600 rounded-full flex items-center justify-center text-sm font-semibold">
-          A
+        {/* Logo */}
+        <div className="px-6 py-5 border-b border-white/10">
+          <h1 className="text-lg font-semibold tracking-tight">
+            Cognexia Safar
+          </h1>
+          <p className="text-xs text-white/60 mt-1">Travel Admin Panel</p>
         </div>
 
-        <div className="text-xs leading-tight">
-          <p className="font-medium text-white">Admin User</p>
-          <p className="text-gray-400">Super Admin</p>
+        {/* Menu */}
+        <nav className="mt-5 px-3 space-y-1">
+          <MenuItem
+            icon={<LayoutDashboard size={18} />}
+            label="Dashboard"
+            href="/admin"
+          />
+          <MenuItem
+            icon={<Plane size={18} />}
+            label="Flights"
+            href="/admin/flights"
+          />
+          <MenuItem
+            icon={<Hotel size={18} />}
+            label="Hotels"
+            href="/admin/hotels"
+          />
+          <MenuItem
+            icon={<Train size={18} />}
+            label="Trains"
+            href="/admin/trains"
+          />
+          <MenuItem icon={<Car size={18} />} label="Cabs" href="/admin/cabs" />
+
+          <MenuItem 
+          label="Payments"
+          icon={<Plane size={18} />}
+          href="/admin/payments"
+          />
+          <MenuItem
+            icon={<Users size={18} />}
+            label="Users"
+            href="/admin/users"
+          />
+          <MenuItem
+            icon={<Settings size={18} />}
+            label="Settings"
+            href="/admin/settings"
+          />
+        </nav>
+      </div>
+
+      {/* Bottom User */}
+      <div className="p-4">
+        <div className="flex items-center gap-3 bg-white/10 hover:bg-white/15 transition px-3 py-3 rounded-xl cursor-pointer">
+          {/* Avatar */}
+          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-sm font-semibold">
+            A
+          </div>
+
+          {/* Info */}
+          <div>
+            <p className="text-sm font-medium leading-none">Admin User</p>
+            <p className="text-xs text-white/60 mt-1">Super Admin</p>
+          </div>
         </div>
       </div>
     </div>
   );
 }
+
+/* Menu Item */
+function MenuItem({ icon, label, href = "#" }: any) {
+  const pathname = usePathname();
+
+  const active =
+    href === "/admin"
+      ? pathname === "/admin"
+      : pathname === href || pathname.startsWith(href + "/");
+
+  return (
+    <Link
+      href={href}
+      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200
+      ${
+        active
+          ? "bg-white/15 text-white shadow-inner"
+          : "text-white/70 hover:text-white hover:bg-white/10"
+      }`}
+    >
+      <span className="flex items-center">{icon}</span>
+      <span>{label}</span>
+    </Link>
+  );
+}
+ 
