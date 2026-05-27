@@ -304,6 +304,19 @@ export default function Navbar() {
   const [profileOpen, setProfileOpen] = useState(false);
 
   const profileRef = useRef<HTMLDivElement>(null);
+  
+  useEffect(() => {
+    function handleClick(e: MouseEvent) {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(e.target as Node)
+      ) {
+        setProfileOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, []);
 
   // ✅ Admin pages pe navbar hide
   if (pathname?.startsWith("/admin")) return null;
@@ -318,18 +331,6 @@ export default function Navbar() {
           ? "cabs"
           : null;
 
-  useEffect(() => {
-    function handleClick(e: MouseEvent) {
-      if (
-        profileRef.current &&
-        !profileRef.current.contains(e.target as Node)
-      ) {
-        setProfileOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, []);
 
   const userInitial = user?.name?.[0] ?? "U";
 

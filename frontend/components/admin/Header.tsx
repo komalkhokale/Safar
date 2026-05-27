@@ -22,7 +22,7 @@ const router = useRouter();
   }, []);
 
   return (
-    <div className="h-16 bg-white shadow-sm flex items-center justify-between px-6 -mt-10">
+    <div className="h-16 bg-white shadow-sm flex items-center justify-between px-6">
       
       {/* Search */}
       <div className="flex items-center gap-3 w-full max-w-md border border-gray-200 rounded-xl px-4 py-2">
