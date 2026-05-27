@@ -1,5 +1,10 @@
 import crypto from 'node:crypto';
-import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, EntityManager, Repository } from 'typeorm';
@@ -8,6 +13,7 @@ import { FlightEntity } from 'src/core/flight/entities/flight.entity';
 import { HotelEntity } from 'src/core/hotel/entities/hotel.entity';
 import { PaymentEntity } from 'src/core/payment/entities/payment.entity';
 import { TrainEntity } from 'src/core/train/entities/train.entity';
+import { UserEntity } from 'src/core/user/entities/user.entity';
 import { BookingStatus } from 'src/enums/booking-status.enum';
 import { BookingType } from 'src/enums/booking-type.enum';
 import { PaymentStatus } from 'src/enums/payment-status.enum';
@@ -27,7 +33,10 @@ export class BookingService {
     private readonly dataSource: DataSource
   ) {}
 
-  async create(userId: string, payload: CreateBookingDto) {
+  async create(user: AuthenticatedUser, payload: CreateBookingDto) {
+    const currentUser = await this.getAuthenticatedUser(user);
+    const userId = currentUser.id;
+
     const booking = this.bookingRepository.create({
       userId,
       bookingType: payload.bookingType,
@@ -41,7 +50,7 @@ export class BookingService {
     return this.bookingRepository.save(booking);
   }
 
-  async confirmRazorpay(userId: string, payload: ConfirmRazorpayBookingDto) {
+  async confirmRazorpay(user: AuthenticatedUser, payload: ConfirmRazorpayBookingDto) {
     console.log('[Bookings] Verifying Razorpay payment before DB save', {
       bookingType: payload.bookingType,
       bookingId: payload.bookingId,
@@ -50,6 +59,8 @@ export class BookingService {
       razorpayPaymentId: payload.razorpay_payment_id
     });
     this.verifyRazorpaySignature(payload);
+    const currentUser = await this.getAuthenticatedUser(user);
+    const userId = currentUser.id;
     console.log('[Bookings] Razorpay payment verified, starting DB transaction', {
       bookingType: payload.bookingType,
       referenceId: payload.referenceId
@@ -159,6 +170,12 @@ export class BookingService {
       bookingToSave.status = BookingStatus.CONFIRMED;
 
       const savedBooking = await manager.save(bookingToSave);
+      console.log('Saved booking:', {
+        bookingId: savedBooking.id,
+        bookingType: savedBooking.bookingType,
+        referenceId: savedBooking.referenceId,
+        status: savedBooking.status
+      });
       console.log('[Bookings] Booking row confirmed after Razorpay verification', {
         bookingId: savedBooking.id,
         referenceId: savedBooking.referenceId
@@ -384,5 +401,40 @@ export class BookingService {
     if (!isValid) {
       throw new BadRequestException('Invalid payment signature');
     }
+  }
+
+  private async getAuthenticatedUser(user: AuthenticatedUser) {
+    const userRepository = this.dataSource.getRepository(UserEntity);
+    const clauses: string[] = [];
+    const parameters: Record<string, string> = {};
+
+    if (user.id) {
+      clauses.push('user.id = :id');
+      parameters.id = user.id;
+    }
+
+    if (user.email?.trim()) {
+      clauses.push('LOWER(user.email) = LOWER(:email)');
+      parameters.email = user.email.trim();
+    }
+
+    if (user.phone?.trim()) {
+      clauses.push('user.phone = :phone');
+      parameters.phone = user.phone.trim();
+    }
+
+    const currentUser =
+      clauses.length > 0
+        ? await userRepository
+            .createQueryBuilder('user')
+            .where(clauses.join(' OR '), parameters)
+            .getOne()
+        : null;
+
+    if (!currentUser) {
+      throw new NotFoundException('User not found');
+    }
+
+    return currentUser;
   }
 }

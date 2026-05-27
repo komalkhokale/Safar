@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import MainWrapper from "@/components/layout/MainWrapper";
 import { AuthProvider } from "@/lib/AuthContext";
 
 export const metadata: Metadata = {
@@ -16,30 +16,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-
-    <html
-      lang="en"
-      className={`h-full antialiased`}
-    ><head>
-        <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin=""
-        />
+    <html lang="en" className="h-full antialiased">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@400;500;700;800;900&family=Open+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-
       <body className="min-h-full flex flex-col">
         <AuthProvider>
           <Navbar />
-          <main   className="pt-[75px]">{children}</main>
+          <MainWrapper>{children}</MainWrapper>
           <Footer />
         </AuthProvider>
       </body>

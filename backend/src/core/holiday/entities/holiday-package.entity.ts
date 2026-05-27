@@ -1,4 +1,5 @@
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { jsonArrayColumn } from 'src/database/column-types';
 
 @Entity({ name: 'holiday_packages' })
 export class HolidayPackageEntity {
@@ -20,10 +21,10 @@ export class HolidayPackageEntity {
   @Column({ type: 'double precision' })
   price!: number;
 
-  @Column({ type: 'jsonb', default: () => "'[]'" })
+  @Column(jsonArrayColumn())
   includes!: string[];
 
-  @Column({ type: 'jsonb', default: () => "'[]'" })
+  @Column(jsonArrayColumn())
   images!: string[];
 
   @Column({ name: 'is_active', type: 'boolean', default: true })

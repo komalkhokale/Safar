@@ -1,4 +1,5 @@
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { timestampColumnType } from 'src/database/column-types';
 
 @Entity({ name: 'offers' })
 export class OfferEntity {
@@ -20,10 +21,10 @@ export class OfferEntity {
   @Column({ name: 'min_booking_amount', type: 'double precision' })
   minBookingAmount!: number;
 
-  @Column({ name: 'valid_from', type: 'timestamptz' })
+  @Column({ name: 'valid_from', type: timestampColumnType })
   validFrom!: Date;
 
-  @Column({ name: 'valid_to', type: 'timestamptz' })
+  @Column({ name: 'valid_to', type: timestampColumnType })
   validTo!: Date;
 
   @Column({ name: 'is_active', type: 'boolean', default: true })

@@ -7,6 +7,7 @@ import {
   PrimaryGeneratedColumn,
 } from "typeorm";
 import { RoomEntity } from "src/core/room/entities/room.entity";
+import { jsonArrayColumn } from "src/database/column-types";
 
 @Index("UQ_hotels_name_city_address", ["name", "city", "address"], {
   unique: true,
@@ -37,10 +38,10 @@ export class HotelEntity {
   @Column({ name: "star_rating", type: "int", default: 0 })
   starRating!: number;
 
-  @Column({ type: "jsonb", default: () => "'[]'" })
+  @Column(jsonArrayColumn())
   amenities!: string[];
 
-  @Column({ type: "jsonb", default: () => "'[]'" })
+  @Column(jsonArrayColumn())
   images!: string[];
 
   @Column({ name: "is_active", type: "boolean", default: true })

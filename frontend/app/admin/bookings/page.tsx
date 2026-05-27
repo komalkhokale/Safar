@@ -4,9 +4,9 @@ import { useState } from "react";
 import { Search } from "lucide-react";
 
 type Booking = {
-  id: number;
-  user: string;
-  service: string; 
+  id: number; 
+  user: string; 
+  service: string;
   amount: string;
   status: "Confirmed" | "Pending" | "Cancelled";
 };

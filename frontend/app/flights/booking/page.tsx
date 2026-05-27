@@ -7,7 +7,8 @@ import TravellerDetailsForm, {
 import ImportantInformation from "@/components/flight/FlightInformation";
 import FlightFinal from "@/components/flight/FlightFinal";
 import {
-  confirmRazorpayBooking,
+  buildApiUrl,
+  type ConfirmedRazorpayBooking,
   getToken,
   requestFlightRazorpayOrder,
 } from "@/src/api";
@@ -228,7 +229,9 @@ function BookingPageContent() {
       return;
     }
 
-    if (!getToken()) {
+    const token = getToken();
+
+    if (!token) {
       router.push("/auth");
       return;
     }
@@ -236,6 +239,29 @@ function BookingPageContent() {
     setIsProcessing(true);
 
     try {
+      const readJson = async (response: Response) =>
+        (await response.json().catch(() => null)) as unknown;
+      const messageFrom = (value: unknown): string | null => {
+        if (typeof value === "string" && value.trim()) {
+          return value;
+        }
+
+        if (Array.isArray(value)) {
+          return messageFrom(value[0]);
+        }
+
+        if (value && typeof value === "object") {
+          const record = value as Record<string, unknown>;
+          return (
+            messageFrom(record.message) ??
+            messageFrom(record.error) ??
+            messageFrom(record.data)
+          );
+        }
+
+        return null;
+      };
+
       if (!window.Razorpay || !isRazorpayReady) {
         console.error("Razorpay SDK was not ready at payment click. Reloading script before proceeding.");
         await loadRazorpayScript(true);
@@ -243,40 +269,56 @@ function BookingPageContent() {
         await loadRazorpayScript();
       }
 
-      const orderResponse = await requestFlightRazorpayOrder({
+      const orderPayload = {
         amount: Math.round(payableAmount * 100),
         bookingId: bookingDetails.referenceId,
         currency: bookingDetails.currency,
-      }, getToken());
+      };
 
-      const orderPayload = (await orderResponse.json()) as
+      console.log("Flight Razorpay order request payload.", {
+        payload: orderPayload,
+        auth: {
+          hasToken: Boolean(token),
+          authorizationHeaderAttached: Boolean(token),
+        },
+      });
+
+      const orderResponse = await requestFlightRazorpayOrder(orderPayload, token);
+
+      const orderResponsePayload = (await readJson(orderResponse)) as
         | RazorpayOrderResponse
-        | { error?: string };
+        | { error?: unknown; message?: unknown };
+      const orderResponseRecord =
+        orderResponsePayload && typeof orderResponsePayload === "object"
+          ? (orderResponsePayload as Record<string, unknown>)
+          : {};
 
-      if (!orderResponse.ok || !("orderId" in orderPayload)) {
+      if (!orderResponse.ok || !("orderId" in orderResponseRecord)) {
         const errorMessage =
-          "error" in orderPayload && orderPayload.error
-            ? orderPayload.error
-            : "Unable to create the payment order.";
+          messageFrom(orderResponsePayload) ??
+          "Unable to create the payment order.";
         console.error("Flight payment order creation failed.", {
           referenceId: bookingDetails.referenceId,
-          response: orderPayload,
+          response: orderResponsePayload,
+          message: errorMessage,
           status: orderResponse.status,
         });
         throw new Error(errorMessage);
       }
+
+      const order = orderResponsePayload as RazorpayOrderResponse;
 
       const RazorpayConstructor = window.Razorpay as new (
         options: RazorpayOptions
       ) => RazorpayInstance;
 
       const razorpay = new RazorpayConstructor({
-        key: orderPayload.keyId,
-        amount: orderPayload.amount,
-        currency: orderPayload.currency,
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency,
         name: "Cognexia Safar",
         description: `Flight booking ${bookingDetails.flightNumber}`,
-        order_id: orderPayload.orderId,
+        order_id: order.orderId,
         prefill: {},
         theme: {
           color: "#1d4ed8",
@@ -292,10 +334,16 @@ function BookingPageContent() {
         },
         handler: async (response: RazorpayHandlerResponse) => {
           try {
-            const confirmation = await confirmRazorpayBooking({
+            const travellerPayload = travellerDetailsRef.current?.getPayload() ?? {
+              travellerDetails: [],
+              contactDetails: {},
+            };
+            const confirmationPayload = {
               bookingType: "flight",
               referenceId: bookingDetails.referenceId,
               totalAmount: payableAmount,
+              travellerDetails: travellerPayload.travellerDetails,
+              contactDetails: travellerPayload.contactDetails,
               flightDetails: {
                 flightNumber: bookingDetails.flightNumber,
                 airline: bookingDetails.airline,
@@ -312,7 +360,62 @@ function BookingPageContent() {
               razorpay_order_id: response.razorpay_order_id,
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_signature: response.razorpay_signature,
+            };
+
+            console.log("Flight booking confirmation request payload.", {
+              payload: confirmationPayload,
+              urlParams: {
+                flightId: bookingDetails.flightId,
+                airline: bookingDetails.airline,
+                flightNumber: bookingDetails.flightNumber,
+                origin: bookingDetails.origin,
+                destination: bookingDetails.destination,
+                departureTime: bookingDetails.departureTime,
+              },
+              auth: {
+                hasToken: Boolean(token),
+                authorizationHeaderAttached: Boolean(token),
+              },
             });
+
+            const confirmationResponse = await fetch(
+              buildApiUrl("/bookings/confirm-razorpay"),
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify(confirmationPayload),
+              }
+            );
+            const confirmationResponsePayload = await readJson(confirmationResponse);
+            const confirmationMessage =
+              messageFrom(confirmationResponsePayload) ??
+              "Payment verification failed.";
+
+            if (!confirmationResponse.ok) {
+              console.error("Flight payment verification API error.", {
+                status: confirmationResponse.status,
+                message: confirmationMessage,
+                response: confirmationResponsePayload,
+                requestPayload: confirmationPayload,
+              });
+              throw new Error(confirmationMessage);
+            }
+
+            console.log("Flight payment verification API success.", {
+              status: confirmationResponse.status,
+              response: confirmationResponsePayload,
+            });
+
+            const confirmationRecord =
+              confirmationResponsePayload &&
+              typeof confirmationResponsePayload === "object"
+                ? (confirmationResponsePayload as Record<string, unknown>)
+                : {};
+            const confirmation = (confirmationRecord.data ??
+              confirmationResponsePayload) as ConfirmedRazorpayBooking;
 
             const successParams = new URLSearchParams({
               bookingId: confirmation.booking.id,
